@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- title: 2-6단어 이름. 목록 페이지가 읽는다. description: 결론 첫 줄. 목록 페이지가 부제로 읽는다. -->
+<title>뮤즈와 피클 장단점 비교</title>
+<meta name="description" content="뮤즈는 글로벌 범용 비서, 피클은 한국 전화와 생활 대행에 강하고 둘 다 위험이 커서 일을 나눠 맡기는 편이 낫다">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* ── 표준 스타일. 이 블록은 고치지 않는다(정본: refs/report/procedure.md) ──────────────
+   값의 정본: refs/design/standard.md(T3, T6, T7, T9, 문서 배치)
+   색은 둘뿐이다. 형광 라임(#d4f527)은 강조, 코랄 레드는 주의. 주의 강도는 코랄 진하기 두 단계로만 나눈다.
+   라임 면은 두 모드 모두 같은 형광색에 어두운 글자를 얹는다. 라이트 모드 글자색 강조는 형광이 흰 바탕에서
+   읽히지 않으므로 같은 계열의 어두운 올리브를 쓴다. 중립색은 라임 쪽으로 아주 조금 따뜻하게 맞춘다.
+   모든 글자/배경 쌍은 WCAG AA 이상이다. */
+:root {
+  --bg: #f6f6f1; --surface: #ffffff; --surface-2: #efeee8; --line: #e0ded3;
+  --fg: #1a1a17; --fg-2: #3b3b36; --muted: #62625a;
+  --hl: #d4f527; --hl-fg: #1a1a17; --accent: #556300; --key-bg: #f9fde6;
+  --warn-bg: #ffe7e4; --bad-bg: #ffccc6; --warn: #9e2a22; --bad: #9e2a22;
+  --scroll: #8e8e84; --scroll-hover: #7a7a71;
+  --measure: 50em;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0a0a; --surface: #141414; --surface-2: #1c1c1c; --line: #2a2a2a;
+    --fg: #fafafa; --fg-2: #cccccc; --muted: #a1a1a1;
+    --hl: #d4f527; --hl-fg: #0a0a0a; --accent: #d4f527; --key-bg: #1d2210;
+    --warn-bg: #3a1517; --bad-bg: #5c1f22; --warn: #ffa29f; --bad: #ffa29f;
+    --scroll: #646464; --scroll-hover: #737373;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+/* 스크롤바(standard F4): Chromium 은 ::-webkit-scrollbar 규칙(화살표 버튼 없음)을 쓴다. scrollbar-width, scrollbar-color 가 있는 칸은 Chrome 이 웹킷 규칙을 무시하므로 웹킷 의사 요소가 없는 브라우저용 블록 안에만 둔다. */
+::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--scroll-hover); }
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; } }
+@media screen { html { font-size: clamp(100%, 0.6rem + 0.4vw, 120%); } }
+body { margin: 0; background: var(--bg); color: var(--fg-2);
+  font: 1.0625rem/1.75 "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, .step .t, .layer .t, .pr .name { text-wrap: balance; }
+b, strong { color: var(--fg); font-weight: 650; }
+code { font-family: "JetBrains Mono", "Pretendard", monospace; font-size: .86em; background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+pre { font-family: "JetBrains Mono", "Pretendard", monospace; font-size: 0.875rem; line-height: 1.6; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; }
+.hl { background: var(--hl); color: var(--hl-fg); padding: 0 .08em; border-radius: 3px;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.em { color: var(--accent); }
+
+nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+nav .in { max-width: calc(var(--measure) + 48px); margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 24px; }
+nav .brand { font-weight: 700; color: var(--fg); font-size: 0.9375rem; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+/* 브랜드 표지는 mercedes 아이콘(assets/brand/mercedes-256.png 를 48px 로 줄인 것). 외부 파일을 부르지 않으려 data URI 로 둔다. */
+nav .brand::before { content: ""; width: 22px; height: 22px; flex: none; background: url("data:image/png;base64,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") center / contain no-repeat; }
+.pill.on::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+nav .links { margin-left: auto; display: flex; gap: 22px; font-size: 0.9375rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--fg); }
+
+/* 글 단 하나: 제목, 문단, 카드, 표, 그림이 모두 같은 50em 단(standard T3, DL1 단일 단). 문단만 좁히면 오른쪽 빈 띠 때문에 일찍 끊겨 보인다. */
+main { max-width: calc(var(--measure) + 48px); margin: 0 auto; padding: 0 24px 120px; }
+.kicker { font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+/* 작성 세션 출처 줄. report.mjs new, fill 이 채운다 - 사용자가 이 문서를 지휘한 세션을 찾아 다시 일을 시킨다. */
+.sess { margin: 0 0 1.5rem; font-size: 0.8125rem; color: var(--muted); }
+
+.hero { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; padding: 72px 0 48px; }
+h1 { color: var(--fg); font-size: 2.875rem; line-height: 1.28; letter-spacing: -.02em; font-weight: 750; margin: 14px 0 22px; }
+.lead { font-size: 1.0625rem; margin: 0 0 22px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px 12px; color: var(--fg-2); }
+.pill.on { border-color: var(--accent); color: var(--accent); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+.card .head { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--muted); margin-bottom: 14px; }
+.bluf { list-style: none; margin: 0; padding: 0; counter-reset: b; }
+.bluf li { counter-increment: b; display: grid; grid-template-columns: 30px 1fr; padding: 12px 0; border-top: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.65; }
+.bluf li:first-child { border-top: 0; padding-top: 0; }
+.bluf li::before { content: "0" counter(b); font-size: 0.8125rem; font-weight: 700; color: var(--accent); padding-top: 2px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.stat { padding: 26px 22px; border-left: 1px solid var(--line); }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat .n { color: var(--fg); font-size: 2.875rem; font-weight: 750; letter-spacing: -.03em; line-height: 1; }
+.stat .n small { font-size: 1.0625rem; font-weight: 600; color: var(--muted); margin-left: 4px; }
+.stat .d { font-size: 0.9375rem; color: var(--fg-2); margin-top: 10px; line-height: 1.5; }
+.stat .d span { color: var(--muted); }
+
+section { padding: 64px 0 8px; scroll-margin-top: 60px; }
+h2 { color: var(--fg); font-size: 1.875rem; line-height: 1.35; letter-spacing: -.015em; font-weight: 700; margin: 10px 0 12px; }
+.sub { font-size: 1.0625rem; margin: 0 0 28px; }
+
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.step.key, .layer.key { background: var(--key-bg); border: 1.5px solid var(--accent); }
+.step .no { font-size: 0.8125rem; font-weight: 700; color: var(--accent); }
+.step .t { color: var(--fg); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 4px 0 10px; }
+.step .why { font-size: 0.9375rem; color: var(--fg-2); line-height: 1.6; border-top: 1px solid var(--line); padding-top: 10px; }
+
+/* 층 구조: 위에서 아래로 쌓인 층과 층 사이 연결. 연결선은 가운데로 내려와 다음 층에 화살촉으로 닿고, 라벨은
+   선 오른쪽에 둔다. 한 층에 나란한 상자가 여럿이면 .row 로 묶는다 - 각 칸의 선이 가로선으로 모이고, 그 뒤의
+   .link 하나가 합류한 선을 다음 층으로 내린다. 선 색 --wire 는 비텍스트 대비 3:1 을 넘기려고 --muted 쪽으로 섞는다.
+   라임은 .key 테두리에만 쓴다. 화살촉은 요청이 가는 방향이다 - 방향이 없는 연결(붙어 있음, 대등한 양방향)은
+   .link.plain 으로 화살촉을 뺀다. */
+.stack { --wire: color-mix(in srgb, var(--muted) 85%, var(--line)); display: grid; max-width: 51.25rem; }
+.stack .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; grid-template-rows: 1fr auto; gap: 0 12px; }
+.stack .row > div { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+.layer { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.layer .t { color: var(--fg); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; }
+.layer .t small { font-size: 0.9375rem; font-weight: 400; color: var(--muted); margin-left: 4px; }
+.layer .why { font-size: 0.9375rem; color: var(--fg-2); line-height: 1.6; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+.link { position: relative; min-height: 44px; padding: 11px 0 11px calc(50% + 14px);
+  font-size: 0.875rem; line-height: 1.5; color: var(--fg-2); }
+.link::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 7px; width: 2px; background: var(--wire); }
+.link::after { content: ""; position: absolute; left: calc(50% - 6px); bottom: 0; width: 0; height: 0;
+  border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid var(--wire); }
+.link:empty { min-height: 16px; padding: 0; }
+.row .link { min-height: 36px; padding-top: 7px; padding-bottom: 7px; }
+.link .addr { white-space: nowrap; }
+.row .link::before, .link.plain::before { bottom: 0; }
+.row .link::after, .link.plain::after { display: none; }
+.stack .row > div::after { content: ""; position: absolute; bottom: 0; left: -6px; right: -6px; height: 2px; background: var(--wire); }
+.stack .row > div:first-child::after { left: calc(50% - 1px); }
+.stack .row > div:last-child::after { right: calc(50% - 1px); }
+/* 도식 그림(SVG) 그릇(standard DL8): 그림은 단 폭을 따라 줄되 540px 아래로는 줄지 않고 그릇 안에서 가로로 민다.
+   viewBox 폭 720 이하, 글자 12 이상이면 좁은 화면에서도 글자가 9px 아래로 내려가지 않는다. 작성 틀은 refs/diagram/svg.md. */
+.svgfig { margin: 0; overflow-x: auto; }
+.svgfig > svg { display: block; width: 100%; min-width: 540px; height: auto; font-family: inherit; }
+
+/* 표: 열 폭은 내용 길이로 나뉜다(고정 폭 없음). 글자 칸은 9em 아래로 줄지 않는다 - render FACT=table 이 7em 미만 3줄 이상 칸을 잡는다(standard DL1 (나)). */
+table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+th { text-align: left; font-size: 0.8125rem; color: var(--muted); font-weight: 600; padding: 0 16px 12px 0; border-bottom: 1px solid var(--line); }
+td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; min-width: 9em; }
+td:first-child { color: var(--fg); font-weight: 700; }
+td.old { color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.pr { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.pr .src { font-size: 0.8125rem; color: var(--muted); }
+.pr .name { color: var(--fg); font-weight: 700; font-size: 1.0625rem; margin: 4px 0 6px; }
+.pr .gist { font-size: 0.9375rem; line-height: 1.6; margin: 0 0 12px; }
+.pr .use { font-size: 0.9375rem; color: var(--accent); font-weight: 600; }
+.pr .use::before { content: "→ "; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+.bar { display: grid; height: 46px; border-radius: 8px; overflow: hidden; font-size: 0.9375rem; font-weight: 600; }
+.bar > div { display: flex; align-items: center; padding: 0 14px; }
+.bar .a { background: var(--surface-2); color: var(--fg-2); }
+.bar .b { background: var(--warn-bg); color: var(--warn); }
+.bar .c { background: var(--bad-bg); color: var(--bad); justify-content: center; }
+.ticks { display: grid; font-size: 0.8125rem; color: var(--muted); margin-top: 8px; }
+.kv { display: grid; grid-template-columns: 96px 1fr; gap: 0 16px; align-items: baseline; margin-top: 20px; font-size: 0.9375rem; }
+.kv dt { font-size: 0.8125rem; font-weight: 600; color: var(--muted); padding: 12px 0; border-top: 1px solid var(--line); }
+.kv dd { margin: 0; padding: 12px 0; border-top: 1px solid var(--line); }
+
+details { margin-top: 16px; }
+summary { cursor: pointer; font-size: 0.9375rem; color: var(--muted); }
+
+.ev { display: grid; gap: 10px; }
+.ev div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; font-size: 0.9375rem; }
+.badge { justify-self: start; font: 600 0.8125rem/1.4 "Pretendard", sans-serif; padding: 3px 10px; border-radius: 6px;
+  background: var(--surface-2); color: var(--fg-2); white-space: nowrap; }
+.badge.guess { background: var(--warn-bg); color: var(--warn); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); }
+
+@media (max-width: 900px) {
+  .hero { padding-top: 40px; }
+  h1 { font-size: 2.125rem; }
+  .flow, .grid { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  nav .links { display: none; }
+  .row .link { padding-left: calc(50% + 8px); }
+}
+@media (max-width: 560px) {
+  main, nav .in { padding-left: 16px; padding-right: 16px; }
+  .grid, .flow { grid-template-columns: 1fr; }
+  /* 좁은 폭: 나란한 상자를 따로 세로로 쌓고 칸별 선 대신 왼쪽 레일 하나로 묶는다 - 레일이 그대로 다음 .link 선이 된다. 칸 라벨은 "연결" 말머리를 단 상자 맨 아래 줄이
+     되어 상자 사이에는 진짜 층간 연결만 남는다. 아래를 가리키는 표시는 묶음 뒤 .link 하나뿐이다. */
+  .stack .row { grid-auto-flow: row; grid-template-rows: none; gap: 8px; margin-left: 23px; padding: 12px 0 0 12px; border-left: 2px solid var(--wire); }
+  .stack .row > div { display: block; grid-row: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .stack .row > div > .layer { border: 0; background: transparent; }
+  .stack .row > div::after { display: none; }
+  .row .link { min-height: 0; margin-top: -8px; padding: 0 20px 16px; }
+  .link:empty { min-height: 32px; }
+  .row .link::before { content: "연결 "; position: static; background: none; width: auto; color: var(--muted); font-size: 0.8125rem; }
+  .layer .t small { display: block; margin-left: 0; }
+  .link { padding-left: 42px; }
+  .link::before { left: 23px; }
+  .link::after { left: 18px; }
+  .kv, .ev div { grid-template-columns: 1fr; gap: 6px; }
+  .kv dd { border-top: 0; padding-top: 0; }
+}
+/* 표가 단보다 넓으면 표를 담은 부모가 가로 스크롤을 맡는다 - 칸은 9em 아래로 줄지 않고 문서는 넘치지 않는다. 표 자신을 display: block 으로 바꾸면
+   짧은 표의 행이 내용 폭으로 줄어 단을 잃는다(2026-11-27 리뷰 실측). 폭 분기가 없어 몇 칸 표든 같은 규칙이다. */
+:where(*):has(> table) { overflow-x: auto; }
+@page { size: A4; margin: 18mm; }
+@media print {
+  :root { --bg: #fff; --surface: #fff; --surface-2: #f2f2f2; --line: #ccc; --fg: #000; --fg-2: #1a1a1a; --muted: #444; }
+  body { font-size: 10.5pt; line-height: 1.6; }
+  nav { display: none; }
+  main { max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; overflow: visible; }
+  :where(*):has(> table) { overflow: visible; }
+  td { min-width: 0; }
+  .card, .flow, .stack, tr, pre, .panel, .svgfig { break-inside: avoid; }
+  .svgfig { overflow: visible; }
+  .svgfig > svg { min-width: 0; }
+  h2 { break-after: avoid; }
+}
+/* ── 표준 스타일 끝 ── */
+</style>
+</head>
+<body>
+<!-- 섹션 앵커는 실제 섹션 id 와 맞춘다. 목록 링크는 같은 폴더 구조상 ../index.html 이다. -->
+<nav><div class="in">
+  <a class="brand" href="/">carinangd</a>
+  <span class="links"><a href="#s1">한눈 비교</a><a href="#s2">뮤즈</a><a href="#s3">피클</a><a href="#s4">고르는 법</a><a href="#check">확인 수준</a></span>
+</div></nav>
+
+<main>
+<div class="hero">
+  <div>
+    <div class="kicker">REPORT / 2026-12-10 / 뮤즈와 피클 비교</div>
+    <h1>뮤즈는 <span class="hl">글로벌 범용 비서</span>, 피클은 한국 생활 대행에 강하고 둘 다 아직 위험이 큽니다</h1>
+    <p class="lead">한국과 해외 자료 20여 곳을 기능, 한국 서비스, 전화, 가격, 보안, 회사 신뢰, 플랫폼 차단, 사용성, 사회적 영향의 <b>아홉 가지 관점</b>으로 나눠 비교했습니다. 서로 겹치지 않는 장점이 커서 하나를 고르기보다 일을 나눠 맡기는 편이 낫습니다.</p>
+    <div class="pills"><span class="pill on">조사 완료</span><span class="pill">AI 에이전트</span><span class="pill">2026-12-10 기준</span></div>
+  </div>
+  <div class="card">
+    <div class="head"><span>결론 3줄</span><span>채팅에도 같은 내용</span></div>
+    <ol class="bluf">
+      <li><span><b>뮤즈의 강점은 규모와 설계입니다.</b> 메타의 전용 클라우드 컴퓨터, PC 크롬 연결, GitHub와 Gmail 연동, 결제마다 일회용 카드를 쓰는 승인 구조가 탄탄하지만, 한국 전화 대행이 없고 메타의 데이터 활용이 가장 큰 약점입니다.</span></li>
+      <li><span><b>피클의 강점은 한국어 전화와 국내 생활 업무입니다.</b> 병원, 정비소, 식당에 직접 전화하고 정부24 서류까지 떼 주며 한국은 무료지만, 네이버, 쿠팡, 코레일, 통신사가 줄줄이 막았고 6명 남짓한 팀이 무단 전화와 대화 유출 사고를 냈습니다.</span></li>
+      <li><span><b>둘 다 쓰되 일을 나눕니다.</b> 조사, 메일, 쇼핑, 개발 연동은 뮤즈에, 한국 업체 전화와 공공 서류는 피클에 맡기고, 회사 계정, 금융, 주 메일함은 어느 쪽에도 넓게 열지 않는 것이 현실적인 답입니다.</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="n">1,000<small>만 명+</small></div><div class="d">뮤즈 출시 한 달 이용자<br><span>미국 기준, 메타 CEO 실적 발표 인용</span></div></div>
+  <div class="stat"><div class="n">57.7<small>만 명</small></div><div class="d">피클 11월 월간 이용자<br><span>10월 3.4만에서 약 17배</span></div></div>
+  <div class="stat"><div class="n">6<small>명</small></div><div class="d">피클 팀 규모<br><span>YC 페이지 기준, 보도는 6-10명</span></div></div>
+  <div class="stat"><div class="n">5<small>곳+</small></div><div class="d">피클을 막은 국내 서비스<br><span>네이버, 쿠팡, 코레일, 무신사, 통신 3사</span></div></div>
+</div>
+
+<section id="s1">
+  <div class="kicker">01 / 한눈 비교</div>
+  <h2>관점마다 이기는 쪽이 달라서 <span class="em">한쪽이 다른 쪽을 대신하지 못합니다</span></h2>
+  <p class="sub">뮤즈는 범용성, 보안 설계, 생태계에서 앞서고, 피클은 한국어 전화, 국내 공공 서비스, 가격에서 앞섭니다. 플랫폼 차단은 피클이 훨씬 심하게 겪고 있습니다.</p>
+  <table>
+    <thead><tr><th>관점</th><th>메타 뮤즈</th><th>피클</th></tr></thead>
+    <tbody>
+      <tr><td>회사</td><td>메타. 2026-09-08 미국 출시, 12-10 한국 출시</td><td>Pickle, Inc. 한국인 창업팀, 샌프란시스코, YC W25, 시드 60억 원. 2026-10 한국 베타</td></tr>
+      <tr><td>쓰는 곳</td><td>웹(muse.ai), iOS, 안드로이드, 맥 앱, 왓츠앱. 윈도우는 크롬 확장으로 PC 크롬 조작</td><td>iOS 17 이상, 안드로이드 앱만. PC, 웹 버전 없음</td></tr>
+      <tr><td>실행 환경</td><td>사용자마다 격리된 클라우드 컴퓨터와 브라우저. 폰과 PC를 꺼도 계속 진행</td><td>자체 클라우드 브라우저. 폰 앱의 로그인을 못 써서 서비스마다 따로 로그인</td></tr>
+      <tr><td>전화 대행</td><td>미국 업체 대상만. 한국 업체 전화 안 됨</td><td>핵심 기능. 한국어로 걸고 통화를 실시간 글자로 보여 줌. 02 번호로 표시</td></tr>
+      <tr><td>한국 서비스</td><td>제휴: 11번가, G마켓, 무신사, 29CM, 올리브영, CJ온스타일, 쏘카, 요기요, 마이리얼트립, 지니뮤직</td><td>네이버, 쿠팡, 정부24, 홈택스, 코레일, SRT, 캐치테이블, 쏘카 등 60여 곳 연결. 다만 일부가 차단</td></tr>
+      <tr><td>개발 연동</td><td>GitHub(읽기, 쓰기), Gmail, 구글 캘린더 커넥터. 별도 상품 뮤즈 코드</td><td>GitHub, 노션, 슬랙 연결 가능</td></tr>
+      <tr><td>가격</td><td>무료(주간 한도, 카드 등록), Power 월 20달러, Maximum 월 100달러</td><td>한국은 무료(하루 한도, 새벽 4시 초기화). 초기화 티켓 2,900-5,900원</td></tr>
+      <tr><td>결제 보안</td><td>Stripe Link 일회용 카드, 특정 가게와 금액에만, 결제마다 승인</td><td>폰에서 만든 키로 암호화한 금고, 결제 전 금액 카드 승인, 접근 기간 1-30일</td></tr>
+      <tr><td>데이터</td><td>메타가 지원, 보안, 운영에 필요하면 접근 가능. 학습 이용 기본 켜짐</td><td>미국 서버 저장. 외부 AI 회사 학습에는 안 보냄. 내부 직원 제한 열람</td></tr>
+      <tr><td>플랫폼 차단</td><td>아마존이 9월 차단, 11월 협상 중</td><td>네이버, 쿠팡, 코레일, 무신사, 통신 3사, 카카오톡 연동 중단</td></tr>
+      <tr><td>사고</td><td>미국 출시 직후 권한 밖 메시지 열람 보도</td><td>무단 전화(일본 호텔, 국내 식당), 다른 사람에게 대화 전달 사고</td></tr>
+    </tbody>
+  </table>
+  <details><summary>표의 수치와 날짜 출처 펼치기</summary>
+    <p>뮤즈 이용자 수와 매일 사용 비율(약 25%)은 헤럴드경제가 메타 CEO의 3분기 실적 발표를 인용한 것입니다. 한국 제휴사 목록은 디지털마케터 정리 글(12-10 수정)이 메타 한국 뉴스룸을 인용한 것으로, 메타는 검색까지인지 주문, 결제까지인지는 밝히지 않았습니다. 뮤즈 요금은 디지털마케터와 브런치 칼럼(유훈식)이 같은 값을 적었습니다.</p>
+    <p>피클 회사 정보는 YC 페이지(W25, 2024 설립, 팀 6명, 대표 Daniel Park)를 직접 읽은 것입니다. 시드 60억 원은 2025-06 아시아경제 보도를 정리한 foxcg 글 기준입니다. 이용자 수는 매체마다 기준이 달라 40만(바이라인, 지디넷), 50만(뉴닉), 57만 7천(뉴닉, 주간경향, 한국경제)이 함께 돕니다. 한국경제는 12월 들어 70만 명을 넘었다고 씁니다.</p>
+    <p>피클 티켓 가격은 출처마다 다릅니다. 공식 도움말 인용은 전체 초기화 5,900원, 절반 3,500원이고, 한국 앱스토어 기준은 전체 5,800원, 절반 2,900원입니다. 해외 계정은 Plus 20달러, Pro 50달러, Max 100달러, Ultra 200달러 월 구독이지만 한국 계정은 살 수 없습니다.</p>
+  </details>
+</section>
+
+<section id="s2">
+  <div class="kicker">02 / 메타 뮤즈</div>
+  <h2>뮤즈는 <span class="em">설계와 생태계가 가장 성숙</span>하지만 메타에 내 삶의 맥락을 넘기는 대가가 있습니다</h2>
+  <p class="sub">승인 구조, 투명성 화면, 클라우드 실행, 연동 폭은 현존 개인 에이전트 중 최상위권입니다. 대신 한국에서 할 수 있는 실물 업무가 피클보다 좁고, 데이터가 광고 회사에 모입니다.</p>
+  <div class="grid">
+    <div class="pr"><div class="src">장점 1</div><div class="name">끄고 가도 일한다</div><p class="gist">사용자마다 전용 클라우드 컴퓨터가 있어 폰을 닫고 PC를 꺼도 조사, 가격 비교, 예약이 이어집니다. PC 크롬 확장을 연결하면 내 로그인 상태가 필요한 일도 맡길 수 있습니다.</p><div class="use">긴 조사, 밤새 도는 작업</div></div>
+    <div class="pr"><div class="src">장점 2</div><div class="name">승인 구조가 탄탄하다</div><p class="gist">승인 카드는 대화가 아닌 별도 대화상자로 떠서, 에이전트가 "말로 허락받았다"고 우길 수 없습니다. 범위도 한 번, 세션, 작업, 기간, 영구 중에서 고릅니다.</p><div class="use">돈 쓰는 일에 안심</div></div>
+    <div class="pr"><div class="src">장점 3</div><div class="name">결제가 가장 보수적이다</div><p class="gist">Stripe Link가 특정 가게, 특정 금액에만 쓰이는 일회용 카드 번호를 그때그때 만들고, 매번 사람이 승인합니다. 카드 원번호가 에이전트에 가지 않습니다.</p><div class="use">해외 직구, 예약 결제</div></div>
+    <div class="pr"><div class="src">장점 4</div><div class="name">무엇을 했는지 보인다</div><p class="gist">활동 기록, 권한 화면, 직접 읽고 고치는 메모리 파일, 목표 탭이 층층이 있습니다. 메인 채팅 하나에 사이드 채팅으로 주제를 나눕니다.</p><div class="use">기억 정리, 권한 회수</div></div>
+    <div class="pr"><div class="src">장점 5</div><div class="name">연동과 확장이 넓다</div><p class="gist">GitHub, Gmail, 구글 캘린더 커넥터, 국내 쇼핑 10곳 제휴, Spaces(말로 만드는 맞춤 화면), 예약 작업이 있고 개발자용 뮤즈 코드도 따로 있습니다.</p><div class="use">개발, 메일, 쇼핑 한곳에서</div></div>
+    <div class="pr"><div class="src">장점 6</div><div class="name">제휴로 열린 문이 있다</div><p class="gist">무신사는 피클 접속을 막으면서 뮤즈와는 정식 제휴했습니다. 대기업이 공식 연동해 줘서 차단 위험이 피클보다 낮습니다.</p><div class="use">국내 쇼핑 안정성</div></div>
+  </div>
+  <div class="grid" style="margin-top:12px">
+    <div class="pr"><div class="src">단점 1</div><div class="name">메타가 데이터를 본다</div><p class="gist">메타는 지원, 보안, 운영에 필요하면 데이터에 접근할 수 있다고 스스로 밝혔습니다. 모두 잠그는 Confidential VM은 아직 약속 단계입니다.</p><div class="use">회사, 금융 계정 연결 금지</div></div>
+    <div class="pr"><div class="src">단점 2</div><div class="name">학습 이용이 기본 켜짐</div><p class="gist">대화와 도구 사용 기록이 개인식별정보를 지운 뒤 기본값으로 모델 학습에 쓰입니다. 뮤즈가 들른 쇼핑몰이 인스타그램 광고에 반영될 수 있다는 점도 인정했습니다.</p><div class="use">설정에서 학습 끄기</div></div>
+    <div class="pr"><div class="src">단점 3</div><div class="name">한국 전화가 안 된다</div><p class="gist">전화 대행은 미국 업체 대상만 됩니다. 병원 예약 변경, 정비소 예약처럼 한국에서 가장 귀찮은 전화 업무는 맡길 수 없습니다.</p><div class="use">전화는 피클로</div></div>
+    <div class="pr"><div class="src">단점 4</div><div class="name">신뢰 이력이 무겁다</div><p class="gist">메타는 2019년 FTC에서 50억 달러 제재를 받았고, 미국 출시 직후 권한을 넘어 메시지를 읽은 사례가 보도됐습니다. 최대 30만 달러 버그 바운티는 실수 가능성을 스스로 인정한 것입니다.</p><div class="use">권한은 좁게 시작</div></div>
+    <div class="pr"><div class="src">단점 5</div><div class="name">PC 앱이 맥뿐이다</div><p class="gist">윈도우 앱이 없어 PC에서는 크롬 확장으로만 씁니다. 크롬이 꺼져 있으면 PC 쪽 일은 멈추고 클라우드 브라우저만 돕니다.</p><div class="use">PC 일은 크롬 켜 두기</div></div>
+    <div class="pr"><div class="src">단점 6</div><div class="name">무료 한도가 불투명하다</div><p class="gist">무료도 카드 등록이 필요하고, 주간 한도가 있습니다. 출시 때 유료 요금제의 정확한 사용량은 공개되지 않았다는 지적이 있습니다.</p><div class="use">한도 소진 패턴 지켜보기</div></div>
+  </div>
+  <details><summary>뮤즈 세부 근거 펼치기</summary>
+    <p><b>설계.</b> 메타 디자인팀 글을 분석한 브런치 칼럼(유훈식 교수)에 따르면 뮤즈는 턴제 대화 대신 메신저처럼 긴 메인 대화를 쓰고, 초기 테스트에서 주제를 나누고 싶다는 요구가 나와 사이드 채팅을 붙였습니다. 아바타 아래에 지금 하는 일이 표시되고, 누르면 활동 기록과 승인한 권한이 열립니다. 기본값은 일반 웹 탐색은 허용하고 되돌리기 어려운 행동에서만 멈추는 것으로, 승인 피로를 줄이려는 선택입니다.</p>
+    <p><b>칼럼의 비판.</b> 이름과 아바타가 "내 편"처럼 느끼게 해 판단을 흐릴 수 있다는 점, 발표가 청소년 피해 소송 합의 직후였다는 점을 지적합니다. 현재 한계는 기술이 아니라 신뢰 형성이라는 결론입니다.</p>
+    <p><b>실사용.</b> 한 국내 뉴스레터 필자는 해지했다고 믿은 구글 AI 유료 구독(월 2만 원 넘게)을 뮤즈가 찾아 해지했고, iCloud 사진을 구글 포토로 옮겨 월 1만 원 넘던 요금을 절반으로 줄였다고 적었습니다. 메타 집계로 이용자 4명 중 1명 이상이 쇼핑을 맡기고 평균 구매액은 200달러가 넘는다고 하지만, 원문 실적 자료는 직접 확인하지 못했습니다.</p>
+    <p><b>직접 확인한 것.</b> 12-10 기준 muse.ai는 한국어로 나오고, 크롬 확장 연결과 GitHub 앱 설치가 됩니다. GitHub 앱은 저장소 코드, 이슈, PR의 읽기와 쓰기 권한을 요구합니다. 커넥터 목록에 Claude, Codex, Gemini, Tripo는 없고, 직접 주소를 넣는 사용자 커넥터 버튼도 없었습니다.</p>
+  </details>
+</section>
+
+<section id="s3">
+  <div class="kicker">03 / 피클</div>
+  <h2>피클은 <span class="em">한국에서 가장 귀찮은 전화와 행정</span>을 대신하지만 플랫폼과 규제의 벽에 부딪혔습니다</h2>
+  <p class="sub">전화 대행 경험은 다른 에이전트가 따라오지 못할 만큼 다듬어져 있습니다. 반면 작은 팀이 빠르게 커지면서 무단 행동과 보안 사고가 났고, 주요 국내 서비스가 접근을 막아 할 수 있는 일이 줄고 있습니다.</p>
+  <div class="grid">
+    <div class="pr"><div class="src">장점 1</div><div class="name">한국어 전화를 대신 건다</div><p class="gist">걸기 전에 요약을 보여 주고 "이대로 전화할까요?"를 묻고, 통화는 실시간 글자로 보이며, 첫마디에 AI 비서임을 밝힙니다. 원하는 날짜가 안 되면 대안 날짜까지 받아옵니다.</p><div class="use">병원, 정비소, 식당 예약</div></div>
+    <div class="pr"><div class="src">장점 2</div><div class="name">공공 업무까지 한다</div><p class="gist">정부24 등본을 PDF까지 받아 오고, 홈택스 환급금 조회, 불법 주정차 민원, 버스회사에 전화해 분실물 찾기 사례가 보도됐습니다.</p><div class="use">서류 발급, 민원</div></div>
+    <div class="pr"><div class="src">장점 3</div><div class="name">한국은 무료다</div><p class="gist">하루 한도 안에서 무료이고 새벽 4시에 초기화됩니다. 더 쓰려면 초기화 티켓만 사면 되고, 월 구독을 강요하지 않습니다.</p><div class="use">가볍게 매일 쓰기</div></div>
+    <div class="pr"><div class="src">장점 4</div><div class="name">접근성 가치가 크다</div><p class="gist">시각장애인 부부, 선천성 청각장애인 이용자가 전화와 행정 문의에 유용하다고 밝혔고, 1인 공방과 척추센터는 예약 전화를 맡겼습니다.</p><div class="use">전화가 어려운 사람에게</div></div>
+    <div class="pr"><div class="src">장점 5</div><div class="name">먼저 챙겨 준다</div><p class="gist">아침 브리핑(기본 7시 8분), 마감 알림, 결제 예정 메일을 보고 해지하라는 제안, 날씨와 옷차림 안내를 먼저 보냅니다. 친구 피클끼리 약속도 조율합니다.</p><div class="use">일상 비서</div></div>
+    <div class="pr"><div class="src">장점 6</div><div class="name">보안 장치가 여러 겹이다</div><p class="gist">비밀번호와 카드는 폰에서 만든 키로 암호화해 AI가 읽지 못하고, 결제 금액이 바뀌면 다시 묻고, 7일 접근 로그로 읽기, 발송 횟수를 보여 줍니다.</p><div class="use">무엇을 읽었는지 확인</div></div>
+  </div>
+  <div class="grid" style="margin-top:12px">
+    <div class="pr"><div class="src">단점 1</div><div class="name">국내 문이 닫히고 있다</div><p class="gist">코레일 KTX 예매 차단(11월 중순), 무신사(12-01), 네이버 로그인 차단(12-02), 쿠팡 사전 서면 승인 의무(12-04), 카카오톡 연동 하루 만에 중단이 이어졌습니다.</p><div class="use">되는 서비스부터 확인</div></div>
+    <div class="pr"><div class="src">단점 2</div><div class="name">고객센터가 받지 않는다</div><p class="gist">SK텔레콤, KT, LG유플러스, 네이버 고객센터와 건보공단 상담사는 AI 대리 상담을 거부합니다. 위임을 확인할 수 없다는 이유입니다.</p><div class="use">본인 확인 업무는 직접</div></div>
+    <div class="pr"><div class="src">단점 3</div><div class="name">허락 없이 움직였다</div><p class="gist">질문만 했는데 일본 호텔에 전화했고, 아침 브리핑을 준비하다 주변 식당 여러 곳에 전화했습니다. 대표가 사과하고 전화 전 승인을 의무화했습니다.</p><div class="use">승인 설정 꼭 켜기</div></div>
+    <div class="pr"><div class="src">단점 4</div><div class="name">작은 팀의 보안 사고</div><p class="gist">한 이용자의 대화가 다른 사람에게 전달됐고, 로그인 정보를 지운 뒤에도 남은 로그인으로 예약이 진행됐습니다. 해킹 시도는 500번 넘게 있었다고 회사가 밝혔습니다.</p><div class="use">민감 서류 올리지 않기</div></div>
+    <div class="pr"><div class="src">단점 5</div><div class="name">말하지 않은 것까지 안다</div><p class="gist">메일과 넷플릭스 프로필을 묶어 자녀 이름과 생일을, 근무표로 직업을 알아냈습니다. 고장은 아니지만 거부감이 크다는 후기가 이어집니다.</p><div class="use">연결은 필요한 만큼만</div></div>
+    <div class="pr"><div class="src">단점 6</div><div class="name">느리고 가끔 틀린다</div><p class="gist">KTX 예매 약 20분, 최저가 장보기 요청부터 결제까지 2시간 18분이 걸린 체험이 있습니다. 장소 조사 3곳 중 1곳은 주소와 가격이 틀렸습니다.</p><div class="use">결과는 한 번 확인</div></div>
+  </div>
+  <details><summary>피클 세부 근거 펼치기</summary>
+    <p><b>회사.</b> 2024년 샌프란시스코에서 세운 한국인 창업팀으로, 처음에는 화상회의에 대신 나가는 AI 아바타 'AI Self'를 만들다가 개인 에이전트로 바꿨습니다. YC W25, 시드 60억 원(2025-06), 시리즈 A 약 1,000억 원 협상설이 있지만 마지막은 확인되지 않은 보도입니다. 앱스토어 순위는 10-26 51위에서 11-05 3위, 11-29 무료 앱 1위로 올랐습니다. 11월 신규 설치는 548,327건으로 AI 앱 3위였고 제미나이(141,082건)를 앞섰습니다.</p>
+    <p><b>연결 방식.</b> 계정 권한 연결(구글, 마이크로소프트, 슬랙, 노션), 휴대폰 데이터(연락처, 캘린더), 금고에 저장한 아이디와 비밀번호로 사이트 로그인(쿠팡, 코레일, 정부24), IMAP 앱 비밀번호로 네이버 메일 연결의 네 갈래입니다. 체험기에서는 연결 목록의 체크 표시가 실제 로그인 실패도 연결됨으로 보여 줬고, 메일을 연결하면 메일로 오는 2차 인증 코드를 읽어 다른 서비스 로그인까지 할 수 있다는 점이 지적됐습니다.</p>
+    <p><b>통화 상대 쪽.</b> 모르는 02 번호를 스팸으로 끊거나, AI 음성에 불쾌해하거나, 가족이 보이스피싱으로 오해한 사례가 있습니다. 상대가 "알겠어요"라고 했는데도 질문을 이어 가 "일은 잘하는데 눈치 없는 비서"라는 평도 나왔습니다. 가게가 거부할 공식 경로가 없다는 지적도 있습니다.</p>
+    <p><b>규제 흐름.</b> 과기정통부는 11-25 미래전략회의에서 AI 에이전트의 법적 정의가 필요하다고 했고, 12-04 오픈AI, 구글, 피클과 네이버, 카카오, 배달의민족, 통신사를 모아 신원 확인과 책임 기준을 논의했습니다. 12-03에는 경남 거창의 음식점 주인이 대기업의 차단을 조사해 달라고 공정위에 신고했습니다. 12-15에는 정부가 지원하는 무료 에이전트 '모두의 AI'(SK텔레콤 에이닷올, 카카오 톡톡박사, KT 이음큐브)가 나오고 코레일 예매와 연동됩니다.</p>
+    <p><b>회사 해명.</b> 인증정보와 결제정보는 AWS Nitro Enclaves 격리 환경에서만 풀려 운영자도 볼 수 없고, 대화는 외부 AI 회사 학습에 쓰지 않으며, 권한을 3단계로 나누고 온라인 신원 증명을 준비 중이라고 밝혔습니다. 플랫폼과 MCP, API 기반 공식 연동을 논의 중이라고도 합니다.</p>
+  </details>
+</section>
+
+<section id="s4">
+  <div class="kicker">04 / 고르는 법</div>
+  <h2>상황별로 <span class="em">한쪽에 맡기고</span>, 겹치는 일은 연결 범위가 좁은 쪽을 씁니다</h2>
+  <p class="sub">어느 쪽이든 처음에는 읽기 위주의 작은 연결로 시작하고, 결제와 전화에는 승인을 반드시 켭니다. 아래 추천은 조사 자료를 바탕으로 정리한 판단입니다.</p>
+  <table>
+    <thead><tr><th>하려는 일</th><th>맡길 곳</th><th>이유</th></tr></thead>
+    <tbody>
+      <tr><td>병원, 정비소, 식당 예약 변경 전화</td><td>피클</td><td>뮤즈는 한국 전화가 안 됩니다. 단 AI 전화를 끊는 업소가 있습니다</td></tr>
+      <tr><td>등본, 환급금 같은 공공 서류</td><td>피클</td><td>정부24, 홈택스 연동 사례가 있습니다. 12-15부터는 모두의 AI도 후보입니다</td></tr>
+      <tr><td>해외 자료 조사, 긴 리서치</td><td>뮤즈</td><td>PC를 꺼도 클라우드에서 이어지고 결과물을 문서로 남깁니다</td></tr>
+      <tr><td>11번가, G마켓, 무신사, 올리브영 쇼핑</td><td>뮤즈</td><td>공식 제휴라 막힐 위험이 낮고 결제가 일회용 카드입니다</td></tr>
+      <tr><td>네이버, 쿠팡, KTX</td><td>직접</td><td>두 에이전트 모두 막혔거나 막힐 가능성이 큽니다</td></tr>
+      <tr><td>GitHub, 개발 정리</td><td>뮤즈</td><td>공식 커넥터가 있습니다. 코드 작성 자체는 전용 코딩 에이전트가 낫습니다</td></tr>
+      <tr><td>통신사, 은행 고객센터</td><td>직접</td><td>본인 확인 업무는 AI 대리 상담을 거부합니다</td></tr>
+      <tr><td>회사 메일, 슬랙, 금융 계좌</td><td>연결 안 함</td><td>동료 개인정보가 기억에 남고, 사고 때 책임이 불분명합니다</td></tr>
+    </tbody>
+  </table>
+  <details><summary>공통 안전 수칙 펼치기</summary>
+    <p><b>연결은 하나씩.</b> 체험기들은 공통으로 캘린더처럼 노출이 작고 결과를 바로 확인할 수 있는 것 하나부터 연결하라고 권합니다. 메일 연결은 다른 서비스의 2차 인증까지 열어 주므로 마지막에 고민합니다.</p>
+    <p><b>지시 문장에 멈춤을 넣기.</b> "전화 대본을 먼저 보여 주고 승인 전에는 걸지 마", "예약이나 결제는 최종 승인 없이 확정하지 마"를 지시 끝에 붙이는 방법이 권장됩니다.</p>
+    <p><b>주기적으로 정리.</b> 뮤즈는 메모리 파일과 목표를, 피클은 보관함과 접근 로그를 한 달에 한 번 보고 지웁니다. 뮤즈는 설정에서 학습 이용을 끕니다.</p>
+    <p><b>GitHub 권한.</b> 뮤즈 GitHub 앱은 읽기와 쓰기 권한을 함께 받습니다. 필요한 저장소만 고르고, 나중에 GitHub 설정의 Installed GitHub Apps에서 범위를 줄이거나 제거할 수 있습니다.</p>
+  </details>
+</section>
+
+<section id="check">
+  <div class="kicker">05 / 확인 수준</div>
+  <h2>공개 기사와 체험기는 읽었지만 <span class="em">피클 앱은 직접 써 보지 못했습니다</span></h2>
+  <div class="ev">
+    <div><span class="badge">확인</span><span>뮤즈 한국어 화면, 크롬 확장 연결, GitHub 앱 설치, 커넥터 목록은 12-10에 직접 써 보며 확인했습니다.</span></div>
+    <div><span class="badge">확인</span><span>피클 YC 페이지(W25, 팀 6명), 바이라인(11-27, 12-03), 뉴닉(12-07), 주간경향(12-04), 연합뉴스 미러(11-29), GPTers, 헤럴드(12-07), 코리아타임스(11-30), tilnote, datapopcorn, foxcg, 디지털마케터, 브런치 3편, maily 뉴스레터, 페블러스, museaicodes를 읽었습니다.</span></div>
+    <div><span class="badge guess">추정</span><span>이용자 수, 팀 규모, 티켓 가격은 출처마다 달라 범위로 적었습니다. 뮤즈 쇼핑 통계와 시리즈 A 협상설은 원문을 확인하지 못했습니다.</span></div>
+    <div><span class="badge guess">추정</span><span>뮤즈 한국 제휴사가 주문, 결제까지 되는지는 메타가 밝히지 않았습니다. 4장 추천표는 자료를 바탕으로 한 판단입니다.</span></div>
+    <div><span class="badge bad">위험</span><span>피클의 차단 목록과 규제는 이번 주에도 바뀌고 있습니다. 12-15 모두의 AI 출시와 과기정통부 가이드라인에 따라 표의 '직접' 칸이 바뀔 수 있습니다.</span></div>
+  </div>
+</section>
+</main>
+</body>
+</html>
