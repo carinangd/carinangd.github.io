@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- title: 문서 이름. description: 요지 한 문장. 목록 페이지가 부제로 읽는다. -->
+<title>여덟 면의 운명 주사위 상세 스토리</title>
+<meta name="description" content="종지기 소년 한새벽이 처형 법의 찢긴 둘째 줄을 되찾고 큰 던지기의 날 고정된 운명주를 다시 던지는 16장 이야기를 장, 인물, 적, 나라, 종족마다 풀어 쓴 읽기용 판.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* ── 표준 스타일. 이 블록은 고치지 않는다(정본: refs/report/procedure.md) ──────────────
+   값의 정본: refs/design/standard.md(T3, T6, T7, T9, 문서 배치)
+   색은 둘뿐이다. 형광 라임(#d4f527)은 강조, 코랄 레드는 주의. 주의 강도는 코랄 진하기 두 단계로만 나눈다.
+   라임 면은 두 모드 모두 같은 형광색에 어두운 글자를 얹는다. 라이트 모드 글자색 강조는 형광이 흰 바탕에서
+   읽히지 않으므로 같은 계열의 어두운 올리브를 쓴다. 중립색은 라임 쪽으로 아주 조금 따뜻하게 맞춘다.
+   모든 글자/배경 쌍은 WCAG AA 이상이다. */
+:root {
+  --bg: #f6f6f1; --surface: #ffffff; --surface-2: #efeee8; --line: #e0ded3;
+  --fg: #1a1a17; --fg-2: #3b3b36; --muted: #62625a;
+  --hl: #d4f527; --hl-fg: #1a1a17; --accent: #556300; --key-bg: #f9fde6;
+  --warn-bg: #ffe7e4; --bad-bg: #ffccc6; --warn: #9e2a22; --bad: #9e2a22;
+  --scroll: #8e8e84; --scroll-hover: #7a7a71;
+  --measure: 50em;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0a0a; --surface: #141414; --surface-2: #1c1c1c; --line: #2a2a2a;
+    --fg: #fafafa; --fg-2: #cccccc; --muted: #a1a1a1;
+    --hl: #d4f527; --hl-fg: #0a0a0a; --accent: #d4f527; --key-bg: #1d2210;
+    --warn-bg: #3a1517; --bad-bg: #5c1f22; --warn: #ffa29f; --bad: #ffa29f;
+    --scroll: #646464; --scroll-hover: #737373;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+/* 스크롤바(standard F4): Chromium 은 ::-webkit-scrollbar 규칙(화살표 버튼 없음)을 쓴다. scrollbar-width, scrollbar-color 가 있는 칸은 Chrome 이 웹킷 규칙을 무시하므로 웹킷 의사 요소가 없는 브라우저용 블록 안에만 둔다. */
+::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--scroll-hover); }
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; } }
+@media screen { html { font-size: clamp(100%, 0.6rem + 0.4vw, 120%); } }
+body { margin: 0; background: var(--bg); color: var(--fg-2);
+  font: 1.0625rem/1.75 "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, .step .t, .layer .t, .pr .name { text-wrap: balance; }
+b, strong { color: var(--fg); font-weight: 650; }
+code { font-family: "JetBrains Mono", "Pretendard", monospace; font-size: .86em; background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+pre { font-family: "JetBrains Mono", "Pretendard", monospace; font-size: 0.875rem; line-height: 1.6; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; }
+.hl { background: var(--hl); color: var(--hl-fg); padding: 0 .08em; border-radius: 3px;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.em { color: var(--accent); }
+
+nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+nav .in { max-width: calc(var(--measure) + 48px); margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 24px; }
+nav .brand { font-weight: 700; color: var(--fg); font-size: 0.9375rem; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+/* 브랜드 표지는 mercedes 아이콘(assets/brand/mercedes-256.png 를 48px 로 줄인 것). 외부 파일을 부르지 않으려 data URI 로 둔다. */
+nav .brand::before { content: ""; width: 22px; height: 22px; flex: none; background: url("data:image/png;base64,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") center / contain no-repeat; }
+.pill.on::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+nav .links { margin-left: auto; display: flex; gap: 22px; font-size: 0.9375rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--fg); }
+
+/* 글 단 하나: 제목, 문단, 카드, 표, 그림이 모두 같은 50em 단(standard T3, DL1 단일 단). 문단만 좁히면 오른쪽 빈 띠 때문에 일찍 끊겨 보인다. */
+main { max-width: calc(var(--measure) + 48px); margin: 0 auto; padding: 0 24px 120px; }
+.kicker { font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+/* 작성 세션 출처 줄. report.mjs new, fill 이 채운다 - 사용자가 이 문서를 지휘한 세션을 찾아 다시 일을 시킨다. */
+.sess { margin: 0 0 1.5rem; font-size: 0.8125rem; color: var(--muted); }
+
+.hero { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; padding: 72px 0 48px; }
+h1 { color: var(--fg); font-size: 2.875rem; line-height: 1.28; letter-spacing: -.02em; font-weight: 750; margin: 14px 0 22px; }
+.lead { font-size: 1.0625rem; margin: 0 0 22px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px 12px; color: var(--fg-2); }
+.pill.on { border-color: var(--accent); color: var(--accent); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+.card .head { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--muted); margin-bottom: 14px; }
+.bluf { list-style: none; margin: 0; padding: 0; counter-reset: b; }
+.bluf li { counter-increment: b; display: grid; grid-template-columns: 30px 1fr; padding: 12px 0; border-top: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.65; }
+.bluf li:first-child { border-top: 0; padding-top: 0; }
+.bluf li::before { content: "0" counter(b); font-size: 0.8125rem; font-weight: 700; color: var(--accent); padding-top: 2px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.stat { padding: 26px 22px; border-left: 1px solid var(--line); }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat .n { color: var(--fg); font-size: 2.875rem; font-weight: 750; letter-spacing: -.03em; line-height: 1; }
+.stat .n small { font-size: 1.0625rem; font-weight: 600; color: var(--muted); margin-left: 4px; }
+.stat .d { font-size: 0.9375rem; color: var(--fg-2); margin-top: 10px; line-height: 1.5; }
+.stat .d span { color: var(--muted); }
+
+section { padding: 64px 0 8px; scroll-margin-top: 60px; }
+h2 { color: var(--fg); font-size: 1.875rem; line-height: 1.35; letter-spacing: -.015em; font-weight: 700; margin: 10px 0 12px; }
+.sub { font-size: 1.0625rem; margin: 0 0 28px; }
+
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.step.key, .layer.key { background: var(--key-bg); border: 1.5px solid var(--accent); }
+.step .no { font-size: 0.8125rem; font-weight: 700; color: var(--accent); }
+.step .t { color: var(--fg); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 4px 0 10px; }
+.step .why { font-size: 0.9375rem; color: var(--fg-2); line-height: 1.6; border-top: 1px solid var(--line); padding-top: 10px; }
+
+/* 층 구조: 위에서 아래로 쌓인 층과 층 사이 연결. 연결선은 가운데로 내려와 다음 층에 화살촉으로 닿고, 라벨은
+   선 오른쪽에 둔다. 한 층에 나란한 상자가 여럿이면 .row 로 묶는다 - 각 칸의 선이 가로선으로 모이고, 그 뒤의
+   .link 하나가 합류한 선을 다음 층으로 내린다. 선 색 --wire 는 비텍스트 대비 3:1 을 넘기려고 --muted 쪽으로 섞는다.
+   라임은 .key 테두리에만 쓴다. 화살촉은 요청이 가는 방향이다 - 방향이 없는 연결(붙어 있음, 대등한 양방향)은
+   .link.plain 으로 화살촉을 뺀다. */
+.stack { --wire: color-mix(in srgb, var(--muted) 85%, var(--line)); display: grid; max-width: 51.25rem; }
+.stack .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; grid-template-rows: 1fr auto; gap: 0 12px; }
+.stack .row > div { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+.layer { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.layer .t { color: var(--fg); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; }
+.layer .t small { font-size: 0.9375rem; font-weight: 400; color: var(--muted); margin-left: 4px; }
+.layer .why { font-size: 0.9375rem; color: var(--fg-2); line-height: 1.6; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+.link { position: relative; min-height: 44px; padding: 11px 0 11px calc(50% + 14px);
+  font-size: 0.875rem; line-height: 1.5; color: var(--fg-2); }
+.link::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 7px; width: 2px; background: var(--wire); }
+.link::after { content: ""; position: absolute; left: calc(50% - 6px); bottom: 0; width: 0; height: 0;
+  border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid var(--wire); }
+.link:empty { min-height: 16px; padding: 0; }
+.row .link { min-height: 36px; padding-top: 7px; padding-bottom: 7px; }
+.link .addr { white-space: nowrap; }
+.row .link::before, .link.plain::before { bottom: 0; }
+.row .link::after, .link.plain::after { display: none; }
+.stack .row > div::after { content: ""; position: absolute; bottom: 0; left: -6px; right: -6px; height: 2px; background: var(--wire); }
+.stack .row > div:first-child::after { left: calc(50% - 1px); }
+.stack .row > div:last-child::after { right: calc(50% - 1px); }
+/* 도식 그림(SVG) 그릇(standard DL8): 그림은 단 폭을 따라 줄되 540px 아래로는 줄지 않고 그릇 안에서 가로로 민다.
+   viewBox 폭 720 이하, 글자 12 이상이면 좁은 화면에서도 글자가 9px 아래로 내려가지 않는다. 작성 틀은 refs/diagram/svg.md. */
+.svgfig { margin: 0; overflow-x: auto; }
+.svgfig > svg { display: block; width: 100%; min-width: 540px; height: auto; font-family: inherit; }
+
+/* 표: 열 폭은 내용 길이로 나뉜다(고정 폭 없음). 글자 칸은 9em 아래로 줄지 않는다 - render FACT=table 이 7em 미만 3줄 이상 칸을 잡는다(standard DL1 (나)). */
+table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+th { text-align: left; font-size: 0.8125rem; color: var(--muted); font-weight: 600; padding: 0 16px 12px 0; border-bottom: 1px solid var(--line); }
+td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; min-width: 9em; }
+td:first-child { color: var(--fg); font-weight: 700; }
+td.old { color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.pr { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.pr .src { font-size: 0.8125rem; color: var(--muted); }
+.pr .name { color: var(--fg); font-weight: 700; font-size: 1.0625rem; margin: 4px 0 6px; }
+.pr .gist { font-size: 0.9375rem; line-height: 1.6; margin: 0 0 12px; }
+.pr .use { font-size: 0.9375rem; color: var(--accent); font-weight: 600; }
+.pr .use::before { content: "→ "; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+.bar { display: grid; height: 46px; border-radius: 8px; overflow: hidden; font-size: 0.9375rem; font-weight: 600; }
+.bar > div { display: flex; align-items: center; padding: 0 14px; }
+.bar .a { background: var(--surface-2); color: var(--fg-2); }
+.bar .b { background: var(--warn-bg); color: var(--warn); }
+.bar .c { background: var(--bad-bg); color: var(--bad); justify-content: center; }
+.ticks { display: grid; font-size: 0.8125rem; color: var(--muted); margin-top: 8px; }
+.kv { display: grid; grid-template-columns: 96px 1fr; gap: 0 16px; align-items: baseline; margin-top: 20px; font-size: 0.9375rem; }
+.kv dt { font-size: 0.8125rem; font-weight: 600; color: var(--muted); padding: 12px 0; border-top: 1px solid var(--line); }
+.kv dd { margin: 0; padding: 12px 0; border-top: 1px solid var(--line); }
+
+details { margin-top: 16px; }
+summary { cursor: pointer; font-size: 0.9375rem; color: var(--muted); }
+
+.ev { display: grid; gap: 10px; }
+.ev div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; font-size: 0.9375rem; }
+.badge { justify-self: start; font: 600 0.8125rem/1.4 "Pretendard", sans-serif; padding: 3px 10px; border-radius: 6px;
+  background: var(--surface-2); color: var(--fg-2); white-space: nowrap; }
+.badge.guess { background: var(--warn-bg); color: var(--warn); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); }
+
+@media (max-width: 900px) {
+  .hero { padding-top: 40px; }
+  h1 { font-size: 2.125rem; }
+  .flow, .grid { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  nav .links { display: none; }
+  .row .link { padding-left: calc(50% + 8px); }
+}
+@media (max-width: 560px) {
+  main, nav .in { padding-left: 16px; padding-right: 16px; }
+  .grid, .flow { grid-template-columns: 1fr; }
+  /* 좁은 폭: 나란한 상자를 따로 세로로 쌓고 칸별 선 대신 왼쪽 레일 하나로 묶는다 - 레일이 그대로 다음 .link 선이 된다. 칸 라벨은 "연결" 말머리를 단 상자 맨 아래 줄이
+     되어 상자 사이에는 진짜 층간 연결만 남는다. 아래를 가리키는 표시는 묶음 뒤 .link 하나뿐이다. */
+  .stack .row { grid-auto-flow: row; grid-template-rows: none; gap: 8px; margin-left: 23px; padding: 12px 0 0 12px; border-left: 2px solid var(--wire); }
+  .stack .row > div { display: block; grid-row: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .stack .row > div > .layer { border: 0; background: transparent; }
+  .stack .row > div::after { display: none; }
+  .row .link { min-height: 0; margin-top: -8px; padding: 0 20px 16px; }
+  .link:empty { min-height: 32px; }
+  .row .link::before { content: "연결 "; position: static; background: none; width: auto; color: var(--muted); font-size: 0.8125rem; }
+  .layer .t small { display: block; margin-left: 0; }
+  .link { padding-left: 42px; }
+  .link::before { left: 23px; }
+  .link::after { left: 18px; }
+  .kv, .ev div { grid-template-columns: 1fr; gap: 6px; }
+  .kv dd { border-top: 0; padding-top: 0; }
+}
+/* 표가 단보다 넓으면 표를 담은 부모가 가로 스크롤을 맡는다 - 칸은 9em 아래로 줄지 않고 문서는 넘치지 않는다. 표 자신을 display: block 으로 바꾸면
+   짧은 표의 행이 내용 폭으로 줄어 단을 잃는다(2026-11-27 리뷰 실측). 폭 분기가 없어 몇 칸 표든 같은 규칙이다. */
+:where(*):has(> table) { overflow-x: auto; }
+@page { size: A4; margin: 18mm; }
+@media print {
+  :root { --bg: #fff; --surface: #fff; --surface-2: #f2f2f2; --line: #ccc; --fg: #000; --fg-2: #1a1a1a; --muted: #444; }
+  body { font-size: 10.5pt; line-height: 1.6; }
+  nav { display: none; }
+  main { max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; overflow: visible; }
+  :where(*):has(> table) { overflow: visible; }
+  td { min-width: 0; }
+  .card, .flow, .stack, tr, pre, .panel, .svgfig { break-inside: avoid; }
+  .svgfig { overflow: visible; }
+  .svgfig > svg { min-width: 0; }
+  h2 { break-after: avoid; }
+}
+/* ── 표준 스타일 끝 ── */
+/* ── 정리형 추가 ── */
+nav .links { flex-wrap: wrap; justify-content: flex-end; gap: 6px 22px; }
+main a { color: var(--accent); text-underline-offset: 3px; }
+.sh { color: var(--fg); font-size: 1.1875rem; line-height: 1.4; font-weight: 700; margin: 44px 0 10px; scroll-margin-top: 60px; }
+.kv dt { white-space: nowrap; }
+.kv { grid-template-columns: 112px 1fr; }
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="brand" href="#">Fatecast / 스토리</a>
+  <span class="links"><a href="#world">세계</a><a href="#plot">줄거리</a><a href="#flow">장 흐름</a><a href="#ch01">16장</a><a href="#cmd">지휘관</a><a href="#enemy">적</a><a href="#nation">나라</a><a href="#race">종족</a><a href="#ending">결말</a><a href="#truth">숨은 진실</a><a href="#open">미정</a></span>
+</div></nav>
+
+<main>
+<div class="hero">
+  <div>
+    <div class="kicker">DIGEST / 2026-12-10 / Fatecast 스토리 완성본 v0.1.119</div>
+    <h1>여덟 면의 운명 주사위: 상세 스토리</h1>
+    <p class="lead">종지기 소년 한새벽이 지워진 사당 새김을 따라 여덟 나라를 돌며, 빈 면의 아이를 죽여 온 처형 법의 찢긴 둘째 줄을 되찾고 큰 던지기의 날 고정된 운명주를 다시 던지는 이야기다.</p>
+    <div class="pills"><span class="pill">원문 docs/world/story.md (234줄)</span><span class="pill">16장, 지휘관 8, 적, 나라 8, 종족 6</span><span class="pill on">요약하지 않고 풀어 씀</span></div>
+  </div>
+  <div class="card">
+    <div class="head"><span>목차: 누르면 그 절로 간다</span></div>
+    <table>
+      <tr><th>묶음</th><th>바로 가기</th><th>상태</th></tr>
+      <tr><td>읽는 법</td><td><a href="#howto">원문, 「(풀어 쓴 부분)」 표시, 이 문서가 맞춘 결정</a></td><td><span class="badge">원문 그대로</span></td></tr>
+      <tr><td>세계</td><td><a href="#world">팔면계와 운명주, 눈 도장, 던지는 자, 빈 면, 백 년 전 재앙</a></td><td><span class="badge">원문 그대로</span></td></tr>
+      <tr><td>줄거리</td><td><a href="#plot">한 단락, 1부, 2부, 3부, 결말</a> / <a href="#flow">장 흐름 그림</a></td><td><span class="badge">원문 그대로</span></td></tr>
+      <tr><td>16장</td><td><a href="#ch01">1</a> <a href="#ch02">2</a> <a href="#ch03">3</a> <a href="#ch04">4</a> <a href="#ch05">5</a> <a href="#ch06">6</a> <a href="#ch07">7</a> <a href="#ch08">8</a> <a href="#ch09">9</a> <a href="#ch10">10</a> <a href="#ch11">11</a> <a href="#ch12">12</a> <a href="#ch13">13</a> <a href="#ch14">14</a> <a href="#ch15">15</a> <a href="#ch16">16</a></td><td><span class="badge">원문 + 표시한 풀어 씀</span></td></tr>
+      <tr><td>지휘관 8</td><td><a href="#c01">한새벽</a> <a href="#c02">강무진</a> <a href="#c03">오다래</a> <a href="#c04">도은솔</a> <a href="#c05">백두렁</a> <a href="#c06">구슬해</a> <a href="#c07">모아름</a> <a href="#c08">곽한수</a></td><td><span class="badge">원문 + 표시한 풀어 씀</span></td></tr>
+      <tr><td>적</td><td><a href="#vf">빈 면 세력</a> / <a href="#vfpeople">빈 면의 사람들</a> / <a href="#demo">데모 적 6</a> / <a href="#mb">막 보스 10</a></td><td><span class="badge">원문 그대로</span></td></tr>
+      <tr><td>나라 8</td><td><a href="#n1">연환</a> <a href="#n2">잠식</a> <a href="#n3">결계</a> <a href="#n4">일섬</a> <a href="#n5">권속</a> <a href="#n6">단련</a> <a href="#n7">정적</a> <a href="#n8">승부</a></td><td><span class="badge">원문 그대로</span></td></tr>
+      <tr><td>종족 6</td><td><a href="#sa">별뿔족</a> <a href="#sb">홍아족</a> <a href="#sc">가시등족</a> <a href="#sd">혼불족</a> <a href="#se">너울족</a> <a href="#sf">깃바람족</a></td><td><span class="badge">원문 그대로</span></td></tr>
+      <tr><td>결말과 진실</td><td><a href="#ending">결말(16장 뒤)</a> / <a href="#truth">찢긴 둘째 줄과 온새미의 정체</a></td><td><span class="badge">원문 + 표시한 풀어 씀</span></td></tr>
+      <tr><td>부록</td><td><a href="#art">그림과 맞물림</a> / <a href="#names">이름</a> / <a href="#picks">고른 권장과 이유 59항목</a> / <a href="#open">미정</a></td><td><span class="badge guess">사용자 미확인</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<section id="howto">
+  <div class="kicker">00 / 읽는 법</div>
+  <h2>이 문서를 읽는 법</h2>
+  <p>이 문서는 저장소의 스토리 완성본 <code>docs/world/story.md</code>(v0.1.119, 2026-12-10, ST-2)를 처음부터 끝까지 풀어 쓴 읽기용 판이다. 원문은 표 한 칸에 장 하나를 눌러 담았는데, 여기서는 장마다, 사람마다, 나라와 종족마다 절 하나씩을 두고 이야기 문장으로 풀었다.</p>
+  <p>원문 상태는 「권장안 완성본, 사용자 미확인」이다. ST-1 초안(<code>docs/world/st-1-story-draft.md</code>, 59항목)의 갈림마다 권장안을 하나씩 골라 하나로 이어 쓴 것이고, 초안은 갈래 기록으로 그대로 남아 있다. 이름은 모두 임시다. 원문의 출발점은 사용자 지시(2026-12-10) 「st-1 스토리 초안: 저장안함. 너가 권장하는대로 완성하고 보여줄 것.」이다.</p>
+  <p>풀어 쓸 때 쓴 사실은 다섯 문서에서만 가져왔다: <code>docs/world/story.md</code>, <code>docs/world/st-1-story-draft.md</code>, <code>docs/07-world.md</code>, <code>docs/art/char-identity.md</code>, <code>docs/art/enemy-identity.md</code>. 문서에 없는 장면의 이음이나 해석을 붙여야 했던 문단은 맨 앞에 <span class="badge guess">(풀어 쓴 부분)</span>을 달았다. 이 표시가 붙은 문단은 정해진 설정이 아니라 읽기 쉽게 이은 글이며, 새 설정 결정을 만들지 않는다. 표시가 없는 문단은 원문 문장을 그대로 옮기거나 원문 사실만 다시 엮은 것이다.</p>
+  <p>원문의 원칙은 셋이다. 옛 Ninefold 본편의 인물과 구도를 쓰지 않는다(07 0장). 세계는 어둡고 손맛은 가볍다(07:11). 결은 애니풍 소년만화 능력자 배틀이다(01:687). 07 0장의 사용자 결정 원문은 「세계관이 어둡지만 그건 그냥 어두울 뿐이야. 가볍게 반복하는 게임과 상관없는거야.」이고, 세계는 학살, 처형 법, 지워진 왕국처럼 어둡지만 짧은 판, 숫자 폭발, 찐막 같은 손맛은 그와 상관없이 가볍게 간다.</p>
+  <p class="sh">이 문서가 맞춘 결정</p>
+  <table>
+    <tr><th>결정</th><th>이야기에 들어간 모습</th><th>근거</th></tr>
+    <tr><td>사람 중심 캐릭터</td><td>지휘관, 막 보스와 장 보스는 15장 버린 판(그림자)을 빼고 모두 사람이다. 이름 있는 동물과 정령 모습은 종족마다 1-2명인 특수 캐릭터뿐이고 모두 조력자 자리에 둔다.</td><td>02 R-715, char-identity 「사람 개성 규칙」, 「CI-5 확정 명단」</td></tr>
+    <tr><td>적 개성표 답</td><td>적의 소속은 빈 면 핵심 세력(적 개성표 4절 A안)이고, 철갑의 고로와 정화의 시라누이는 빈 면 막 보스 둘(MB09, MB10)이다.</td><td>enemy-identity 4절, 6절, 8절 M3, 02 R-982</td></tr>
+    <tr><td>일러스트와 SD 구분</td><td>등장인물 그림은 일러스트와 판 위 3D(SD 약 2.5 등신)를 따로 두고 얼굴과 간판을 같게 한다. 일러스트 비율은 사람 약 3-7.5 등신, 적은 4.5-7.5 등신이다.</td><td>02 R-957, R-38, char-identity 「미형 축과 비율 상한」</td></tr>
+    <tr><td>종족 E, F</td><td>너울족(바다 사람)과 깃바람족(하늘 사람)이다. 나라 5-8에만 산다. CI-4 사용자 위임 확정(2026-12-10, 메인 세션 전달).</td><td>02 R-711, R-712, race-catalog 1절, CI-4</td></tr>
+  </table>
+</section>
+
+<section id="world">
+  <div class="kicker">01 / 세계</div>
+  <h2>세계: 팔면계와 운명주</h2>
+  <p class="sh">팔면계와 운명주</p>
+  <p>세계의 운명은 여덟 면을 가진 큰 주사위 <b>운명주</b>가 정한다. 백 년에 한 번 열리는 큰 던지기에서 위로 나온 면의 나라가 다음 시대를 이끈다. 면 하나가 나라 하나이고, 나라마다 면의 사당과 수호자가 있다. 세계의 이름은 팔면계다. 1의 면부터 8의 면까지 여덟 나라는 연환, 잠식, 결계, 일섬, 권속, 단련, 정적, 승부이고, 1-4의 나라를 시작 네 나라, 5-8의 나라를 영입할 네 나라로 부른다(나라 절).</p>
+  <p>07-world는 이 틀이 게임 시스템과 맞물리는 자리를 적어 두었다. 오토체스 시스템이 주인이고 세계관은 그 시스템에 이름과 이유를 준다. 나라마다 사당과 그것을 지키는 수호자가 장 보스가 되어 이야기의 장이 사당을 차례로 찾아가는 여정이 되고, 수호자를 이기면 그 나라 유닛을 영입한다. 한 판에는 왕국 주사위 5개가 그 판의 유닛 풀이 된다(07 1절, 2절).</p>
+  <p class="sh">눈 도장</p>
+  <p>아이는 태어날 때 한 면의 눈을 받는다. 어느 면의 눈도 받지 못한 아이가 「빈 면의 아이」이고, 여덟 나라는 저마다의 법으로 그 아이를 없애거나 내보낸다. 연환은 빈 면의 아이에게 종을 치지 않고 이름도 적지 않는다. 잠식은 안개 속 섬에 두고 돌아보지 않는다. 결계는 성문 밖으로 내보내고 문을 닫는다. 정적은 정한 날 정한 시각에 광장에서 처형하고, 처형 앞에는 정화 사제가 아이 이마를 흰 천으로 닦는다. 승부는 판에 걸 수 없는 「꽝」이라 부르며 섬으로 가는 배에 태워 보낸다(나라 표 관습 칸). 잠식에서는 산파가 아이 손등에 늪 먹물로 받은 눈을 찍는데, 오다래의 손등 도장은 이 풍습을 흉내 낸 가짜다.</p>
+  <p class="sh">던지는 자</p>
+  <p>쓰러져도 그 장의 처음에서 다시 깨어나는 사람들이다. 혼불족 길잡이 초롱의 불빛을 따라 돌아오며, 싸운 기억(영구 재화)만 조금 가지고 온다. 다른 던지는 자가 같은 장을 지나면 그 사람의 눈으로 같은 날을 다시 산다. 이것이 지휘관이 같은 장을 몇 번이고 다시 하는 세계 안의 까닭이다. 이 다시 던지기에는 대가가 있다. 던지는 자들이 다시 던질 때마다 버려진 운명이 운명주 밑에 쌓여 그림자가 되고, 빈 면은 그 무게로 운명주를 한쪽으로 기울여 왔다(15장).</p>
+  <p class="sh">빈 면</p>
+  <p>빈 면의 아이들과 그들을 숨겨 준 사람들의 무리다. 운명주를 깎아 한 면만 나오게 고정하려 한다. 그들의 말은 이렇다: 「굴리는 한 누군가는 또 빈 면으로 태어나 버려진다. 멈추면 아무도 버려지지 않는다.」 자세한 것은 <a href="#vf">적 절</a>에 있다.</p>
+  <p class="sh">백 년 전 재앙</p>
+  <p>여덟 나라가 배운 이야기는 「빈 면의 아이가 주사위를 멈추었다」 한 줄이다. 처형 법의 원본은 백 년 전 정적 사당에 처음 적혔고, 다른 일곱 나라는 첫 줄만 옮겨 적어 저마다의 법을 세웠다. 원본의 다음 줄 「멈춘 주사위를 다시 던진 것도 빈 면의 아이였다」는 사십 년 전 정적 왕정의 명으로 찢겨 나갔고, 그 뒤로 그 줄을 읽은 사람은 없다. 이 이야기는 그 줄을 되찾는 길이다. 줄이 어디를 거쳐 돌아오는지는 <a href="#truth">숨은 진실 절</a>에 따로 적었다.</p>
+</section>
+
+<section id="plot">
+  <div class="kicker">02 / 줄거리</div>
+  <h2>줄거리</h2>
+  <p class="sh">한 단락</p>
+  <p>큰 던지기를 한 해 앞둔 봄, 연환의 종지기 소년 한새벽은 종탑 계단에서 굴러떨어지고도 같은 아침 같은 계단 위에서 다시 눈을 뜨며 자기가 던지는 자임을 안다. 같은 무렵 여덟 사당의 주사위에서 새김이 하나씩 지워지고, 권속의 사냥꾼들이 범인을 찾는다며 시작 네 나라로 내려온다. 새벽은 동료 던지는 자를 모아 영입할 네 나라의 사당을 차례로 찾아가고, 빈 면이 운명주를 깎아 한 면에 고정하려 한다는 것을 알게 된다. 빈 면은 여덟 나라가 빈 면의 아이를 죽여 온 법과 종족 사이의 오래된 원한을 지렛대로 쓰고, 일행 가운데 약장수 오다래도 숨어 살아온 빈 면의 아이였다. 찢긴 처형 법의 둘째 줄을 되찾은 일행은 백 년 전 멈춘 운명주를 다시 던진 사람이 바로 빈 면의 우두머리 온새미였다는 것을 안다. 큰 던지기의 날 던지는 자들은 고정된 면을 깨고 운명주를 다시 던지고, 여덟 나라는 처형 법을 거둔다.</p>
+  <p class="sh">1부 다섯째 면을 찾아서 (1-4장)</p>
+  <p>권속의 사냥꾼들이 휘파람으로 들개 떼를 몰고 내려오자 한새벽은 연환 종탑을 떠나 초원으로 간다. 길목에서 먼저 칼을 뽑지 않는 검객 강무진을 만나고, 권속 사당 주사위의 다섯째 면 새김이 칼이 아니라 끌로 긁혀 나간 것을 본다. 끌 자국을 따라 단련의 대장간 골짜기에 가니, 여덟 사당의 주사위를 새긴 각수 길드의 끌 하나가 열 해 전에 사라졌다는 말을 듣는다. 단련 사당 앞 장터에서 아무 데나 값을 부르는 약장수 오다래가 「구경값은 받겠다」며 일행에 붙는다.</p>
+  <p class="sh">2부 지워진 눈 (5-8장)</p>
+  <p>정적 수도의 시계탑 광장에서 일행은 정한 시각에 빈 면의 아이를 처형하는 자리와 마주치고, 싸움이 끝났을 때 처형대의 아이는 끈만 남기고 사라져 있다. 늙은 각수 도은솔이 합류해 정적 사당의 기록을 읽고, 처형 법의 첫 문장 다음 줄이 찢겨 나간 것을 찾아낸다. 승부의 항구에서는 노름판 주사위마다 무늬 없는 흰 돌이 박혀 같은 눈만 나오고, 운명주도 같은 방식으로 깎이고 있음이 드러난다. 여덟 나라는 서로를 탓하다 큰 던지기까지만 임시 동맹을 맺고, 승부 사당의 수호자가 첫 빈 면 각성자로 돌아서며 2부가 끝난다.</p>
+  <p class="sh">3부 빈 면 (9-16장)</p>
+  <p>빈 면은 종족마다 가장 깊은 원한을 쥔 사람을 부관으로 세웠고, 일행은 별뿔족, 홍아족, 가시등족, 혼불족의 상처를 차례로 되짚으며 부관 넷을 쓰러뜨린다. 그 사이 천막 마을째 따라온 백두렁과 밤의 성채의 노름꾼 구슬해가 합류한다. 13장에서 운명주를 깎아 온 끌손이 나타나 다래의 손등 도장을 씻어 내고, 다래는 빈 면의 아이였음을 제 입으로 밝히고도 일행 쪽에 선다. 끌손의 연장통에서 찢긴 둘째 줄이 나온다. 큰 던지기를 앞두고 시작 네 나라의 사당 수호자들마저 자기 면을 고정해 준다는 약속에 넘어가고, 운명주 밑에서는 던지는 자들이 다시 던질 때마다 버리고 온 판들이 그림자로 일어선다.</p>
+  <p class="sh">결말 (16장)</p>
+  <p>큰 던지기의 날, 운명주는 한 면만 남기고 하얗게 깎여 있고 온새미가 그 위에 앉아 있다. 온새미는 백 년 전 멈춘 운명주를 다시 던진 첫 던지는 자가 자기였고, 그 대가로 여덟 나라가 빈 면의 아이를 죽이는 법을 만들었다고 말한다. 「한 번만 멈추면 아무도 버려지지 않는다.」 던지는 자들은 깎인 면을 깨고 운명주를 다시 던지며, 구르는 주사위 아래에서 여덟 나라의 사신과 빈 면의 아이들이 같은 하늘을 본다. 주사위가 멈춘 뒤 어느 면이 위로 왔는지는 아무도 말하지 않는다. 여덟 나라는 큰 던지기를 백 년에 한 번이 아니라 해마다 열기로 하고, 빈 면의 아이를 「아직 던지지 않은 아이」로 부르며 처형 법을 거둔다. 정적 사당의 기록에는 찢긴 둘째 줄이 다시 적힌다. 온새미는 깨진 흰 조각 하나를 쥔 채 백 년 만에 처음으로 나이를 먹기 시작하고, 다래는 손등에 아무 도장도 그리지 않은 채 장터로 돌아간다. 자세한 풀이는 <a href="#ending">결말 절</a>에 있다.</p>
+</section>
+
+<section id="flow">
+  <div class="kicker">03 / 장 흐름</div>
+  <h2>장 흐름</h2>
+  <p class="sub">1-8장은 영입할 네 나라를 두 장씩 돌고, 9-16장은 빈 면과 싸운다. 라임 테두리 두 칸은 숨은 진실이 드러나는 13장과 결말인 16장이다.</p>
+  <div class="flow">
+    <div class="step"><div class="no">01 / 1부 / 권속 영입</div><div class="t">다섯째 받침</div><div class="why">보스 노가람. 연환 종탑에서 빈 받침을 보고 떠남</div></div>
+    <div class="step"><div class="no">02 / 1부 / 권속 영입</div><div class="t">지워진 새김</div><div class="why">보스 너설. +강무진. 끌 자국 발견</div></div>
+    <div class="step"><div class="no">03 / 1부 / 단련 영입</div><div class="t">망치 소리가 없는 골짜기</div><div class="why">보스 무쇠돌. 끌 하나가 열 해 전 사라짐</div></div>
+    <div class="step"><div class="no">04 / 1부 / 단련 영입</div><div class="t">값을 부르는 아이</div><div class="why">보스 탁채. +오다래. 다래가 손등을 가림</div></div>
+    <div class="step"><div class="no">05 / 2부 / 정적 영입</div><div class="t">정한 시각</div><div class="why">보스 고단. 처형대의 아이가 사라짐</div></div>
+    <div class="step"><div class="no">06 / 2부 / 정적 영입</div><div class="t">감기를 멈추지 않는 시계</div><div class="why">보스 노엄. +도은솔. 찢긴 줄과 정화 사제 인장</div></div>
+    <div class="step"><div class="no">07 / 2부 / 승부 영입</div><div class="t">굴리기 전에 정해진 판</div><div class="why">보스 금말. 무늬 없는 흰 돌</div></div>
+    <div class="step"><div class="no">08 / 2부 / 승부 영입</div><div class="t">처음 깨어난 빈 면</div><div class="why">보스 진덕. 임시 동맹, 첫 빈 면 각성자</div></div>
+    <div class="step"><div class="no">09 / 3부 / 별뿔족 부관</div><div class="t">잘린 별</div><div class="why">보스 가온. +백두렁</div></div>
+    <div class="step"><div class="no">10 / 3부 / 홍아족 부관</div><div class="t">밤의 성채</div><div class="why">보스 시월</div></div>
+    <div class="step"><div class="no">11 / 3부 / 가시등족 부관</div><div class="t">붉게 그은 줄</div><div class="why">보스 엄돌. 무진이 장부 줄을 그음</div></div>
+    <div class="step"><div class="no">12 / 3부 / 혼불족 부관</div><div class="t">빼앗긴 묘지</div><div class="why">보스 하담. +구슬해</div></div>
+    <div class="step key"><div class="no">13 / 3부 / 빈 면의 손</div><div class="t">맨 손등</div><div class="why">보스 끌손. 다래의 정체, 찢긴 둘째 줄을 되찾음</div></div>
+    <div class="step"><div class="no">14 / 3부 / 타락한 수호자</div><div class="t">네 사당의 문지기</div><div class="why">보스 네 문지기. 새벽이 종을 한 번 더 침</div></div>
+    <div class="step"><div class="no">15 / 3부 / 그림자</div><div class="t">버린 판들</div><div class="why">보스 버린 판. 버린 운명이 기억으로 돌아감</div></div>
+    <div class="step key"><div class="no">16 / 3부 / 우두머리</div><div class="t">큰 던지기</div><div class="why">보스 온새미. 운명주를 다시 던짐</div></div>
+  </div>
+  <p>영입은 1-8장에 나라 넷, 두 장에 하나씩이다. 장 보스는 각 장 라운드 15에 나온다(01:419). 지휘관은 한새벽이 처음부터 있고, 강무진(2장), 오다래(4장), 도은솔(6장), 백두렁(9장), 구슬해(12장)가 본편에서 합류하며, 모아름과 곽한수는 엔드 콘텐츠(고난도 3단계, 끝없는 모드 라운드 30)에서 얻는다.</p>
+</section>
+
+<section id="ch01">
+  <div class="kicker">04 / 16장 / CH01 / 1부</div>
+  <h2>1장 다섯째 받침</h2>
+  <p class="sub">영입 권속(5의 나라), 합류 없음, 장 보스 휘파람 장수 노가람.</p>
+  <dl class="kv">
+    <dt>장 앞</dt><dd>연환 종탑 사당에서 한새벽이 네 나라의 주사위 넷을 받아 쥐는데, 다섯 칸짜리 받침 가운데 한 칸이 비어 있다. 산 아래에서 낯선 휘파람이 울리자 종탑의 종이 아무도 치지 않았는데 한 번 운다.</dd>
+    <dt>일어나는 일</dt><dd>큰 던지기를 한 해 앞둔 봄이다. 새벽은 종탑 계단에서 굴러떨어지고도 같은 아침 같은 계단 위에서 다시 눈을 뜨며 자기가 던지는 자임을 안다. 같은 무렵 여덟 사당의 주사위에서 새김이 하나씩 지워지고, 권속의 사냥꾼들이 범인을 찾는다며 휘파람으로 들개 떼를 몰고 시작 네 나라로 내려온다. 권속은 사당 새김이 지워진 것을 남의 짓으로 알고 내려와 1부의 적이 된다(N5). 새벽은 연환 종탑을 떠나 초원으로 간다.</dd>
+    <dt>영입과 합류</dt><dd>이 장과 2장에서 권속(5의 나라)을 영입한다. 수호자를 이기면 그 나라 유닛을 영입한다는 것이 07-world의 틀이다. 새로 합류하는 지휘관은 없고, 새벽 혼자 떠난다.</dd>
+    <dt>장 보스</dt><dd>휘파람 장수 노가람. 휘파람 하나로 들개 떼를 부리는 권속의 선봉장이다. 새김을 지운 범인을 잡아 오면 어린 아들을 사당지기로 올려 주겠다는 약속을 받고 내려왔다. 그림에서는 휘파람과 들개 떼를 행동으로 보인다(8절 흔한 NPC 금지). 들개 떼는 이름 없는 짐승 무리이고 사람이 부리는 배경이다.</dd>
+    <dt>싸움의 뜻</dt><dd>노가람은 범인을 잡으러 온 사람이고, 새벽은 그 범인이 아니다. 싸움이 끝난 뒤 노가람이 「우리 사당의 새김을 지운 게 너희 아니냐」고 묻는 데서, 이 싸움이 서로 모르는 채 벌어진 것이 드러난다.</dd>
+    <dt>장 뒤</dt><dd>선봉장이 쓰러지자 빈 받침을 채운 연두빛 주사위가 처음으로 환하게 빛난다. 선봉장은 「우리 사당의 새김을 지운 게 너희 아니냐」고 묻는다.</dd>
+    <dt>다음 고리</dt><dd>새김을 지운 범인을 찾는 일이 1부의 줄기가 된다. 2장은 초원 길목에서 시작한다.</dd>
+  </dl>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 연두는 권속의 색 방향이다(N5 옷과 색). 다섯 칸 받침의 빈 칸이 권속의 주사위로 채워지는 것은, 시작 네 나라 주사위 넷에 영입한 나라의 주사위가 더해지는 장면으로 읽힌다. 07-world 2절의 「한 판에 왕국 주사위 5개가 그 판의 유닛 풀」과 숫자가 같지만, 원문은 둘을 직접 잇는다고 적지 않았다.</p>
+</section>
+
+<section id="ch02">
+  <div class="kicker">04 / 16장 / CH02 / 1부</div>
+  <h2>2장 지워진 새김</h2>
+  <p class="sub">영입 권속(5의 나라), 합류 c_02 강무진, 장 보스 무리 어미 너설.</p>
+  <dl class="kv">
+    <dt>장 앞</dt><dd>초원 길목에서 일섬의 검객 강무진이 들개 떼에 둘러싸인 채 칼을 뽑지 않고 서 있다. 「먼저 물지 않았으니 먼저 벨 수 없다」던 그는 들개 하나가 소매를 무는 순간 한 칼에 떼를 흩어 놓는다.</dd>
+    <dt>일어나는 일</dt><dd>새벽은 길목에서 먼저 칼을 뽑지 않는 검객 강무진을 만나고, 권속 사당에 이르러 사당 주사위의 다섯째 면 새김이 칼이 아니라 끌로 긁혀 나간 것을 본다. 무진의 「먼저 물지 않았으니 먼저 벨 수 없다」는 가시등족 율법 「먼저 치지 않되 맞으면 반드시 갚는다」(s_c)를 그대로 보여 준다.</dd>
+    <dt>영입과 합류</dt><dd>권속 영입의 둘째 장이다. 강무진이 합류한다. 무진은 따라오라는 말도 없이 새벽 옆에서 걷기 시작한다.</dd>
+    <dt>장 보스</dt><dd>무리 어미 너설. 권속 사당을 쉰 해 지킨 할미다. 동무 짐승 백 마리의 이름을 다 외우며, 새김을 지운 자를 찾기 전에는 사당 문을 아무에게도 열지 않기로 했다.</dd>
+    <dt>싸움의 뜻</dt><dd>너설은 사당을 지키려고 문을 닫아건 수호자다. 권속에서는 열 살에 처음 따라오는 짐승을 동무로 삼고, 죽은 동무의 이름은 휘파람 가락으로 지어 남긴다(N5). 동무 백 마리의 이름을 외우는 할미는 그 풍습을 지켜 온 사람이다.</dd>
+    <dt>장 뒤</dt><dd>권속 사당 주사위의 다섯째 면에 긁혀 나간 자국이 있고, 무진이 손끝으로 쓸어 보며 「칼이 아니라 끌이다」라고 말한다. 무진은 따라오라는 말도 없이 새벽 옆에서 걷기 시작한다.</dd>
+    <dt>다음 고리</dt><dd>일행은 끌 자국을 따라 단련의 대장간 골짜기로 간다(2.2).</dd>
+  </dl>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 너설을 넘어서야 닫힌 사당 문 안의 주사위를 볼 수 있으므로, 이 싸움은 범인을 찾는 단서를 얻는 문을 여는 싸움으로 읽힌다. 원문은 싸움과 문 열림을 한 문장으로 잇지 않았다.</p>
+</section>
+
+<section id="ch03">
+  <div class="kicker">04 / 16장 / CH03 / 1부</div>
+  <h2>3장 망치 소리가 없는 골짜기</h2>
+  <p class="sub">영입 단련(6의 나라), 합류 없음, 장 보스 망치장 무쇠돌.</p>
+  <dl class="kv">
+    <dt>장 앞</dt><dd>한낮의 단련 대장간 거리에 망치 소리가 하나도 없다. 거리 끝에서는 가시성채 짐승 바우가 등에 모루를 얹은 채 엎드려 있고, 각수 길드 문에는 「새김 주문 받지 않음」이 붙어 있다. 사흘째 줄을 선 장인들과 순서를 가위바위보로 정하자는 말에 무진이 나섰다가 세 판을 내리 진다.</dd>
+    <dt>일어나는 일</dt><dd>단련은 용광로가 쉬지 않는 대장간 골짜기이고, 여덟 사당의 주사위를 모두 이 나라 각수 길드가 새겼다(N6). 그런 골짜기에서 망치 소리가 그쳤다. 칼은 누구보다 빠른데 가위바위보는 한 번도 이긴 적이 없다는 무진의 버릇(c_02)이 여기서 처음 웃음거리로 나온다.</dd>
+    <dt>영입과 합류</dt><dd>단련 영입의 첫 장이다. 합류는 없다. 가시성채 짐승 바우가 배경 조력자로 나온다. 바우는 단련 대장간 거리에서 백 년 동안 모루 노릇을 해 온 늙은 짐승이고, 등에 떨어진 망치질을 하나하나 기억한다(s_c).</dd>
+    <dt>장 보스</dt><dd>망치장 무쇠돌. 쉰 해 동안 같은 칼 한 자루를 해마다 다시 벼려 얼마나 늘었는지 재 온 대장장이 우두머리다. 사당 일을 들추는 외지인을 쇠값을 떨어뜨릴 골칫거리로 본다. 해마다 같은 날 같은 칼을 다시 벼려 얼마나 늘었는지 재는 것은 단련의 관습이다(N6).</dd>
+    <dt>싸움의 뜻</dt><dd>단련은 모든 나라에 쇠를 팔아 어느 편에도 서지 않아 왔다(N6). 무쇠돌이 외지인을 막는 것은 그 중립과 쇠값을 지키려는 것이다.</dd>
+    <dt>장 뒤</dt><dd>장인 우두머리가 망치를 내려놓고 「여덟 사당의 주사위를 새긴 끌 가운데 하나가 열 해 전에 없어졌다」고 털어놓는다. 바우가 그날 밤 끌을 들고 골짜기를 나간 사람의 발소리를 기억한다는 듯 등을 한 번 떤다.</dd>
+    <dt>다음 고리</dt><dd>사라진 끌은 13장 끌손에게 이어진다. 끌손은 각수 길드의 옛 우두머리이고, 사라진 끌 하나로 운명주를 깎아 왔다(CH13). 4장은 단련 사당 앞 장터에서 이어진다.</dd>
+  </dl>
+</section>
+
+<section id="ch04">
+  <div class="kicker">04 / 16장 / CH04 / 1부</div>
+  <h2>4장 값을 부르는 아이</h2>
+  <p class="sub">영입 단련(6의 나라), 합류 c_03 오다래, 장 보스 모루지기 탁채.</p>
+  <dl class="kv">
+    <dt>장 앞</dt><dd>단련 사당 앞 장터에서 잠식의 약장수 오다래가 「사당 수호자 이기는 약, 한 병에 영혼 셋」을 외친다. 무진이 한 병 사서 마셔 보니 그냥 쓴 풀물이고, 다래는 「쓴맛이 이기는 맛」이라며 값은 돌려주지 않는다.</dd>
+    <dt>일어나는 일</dt><dd>아무 데나 값을 부르는 약장수 오다래가 「구경값은 받겠다」며 일행에 붙는다(2.2). 다래가 들고 다니는 쓴 풀물은 13장에서 다시 나온다.</dd>
+    <dt>영입과 합류</dt><dd>단련 영입의 둘째 장이다. 오다래가 합류한다. 4장으로 1부가 끝난다.</dd>
+    <dt>장 보스</dt><dd>모루지기 탁채. 사당 모루 옆에서 태어나 모루 옆에서 늙은 수호자다. 지워진 새김을 다시 새길 손을 찾지 못해 스스로 사당을 닫아걸었다.</dd>
+    <dt>싸움의 뜻</dt><dd>탁채가 찾지 못한 「다시 새길 손」은 6장에서 스스로 찾아온다. 도은솔은 「여덟 사당의 주사위를 새긴 게 내 손이다. 지워진 것도 내 손으로 고쳐야지.」라고 말한다(CH06).</dd>
+    <dt>장 뒤</dt><dd>단련 사당 주사위에도 같은 끌 자국이 있고, 다래는 그 자국을 보자마자 손등의 눈 도장을 소매로 덮는다. 그것을 본 사람은 일행 가운데 아무도 없다.</dd>
+    <dt>다음 고리</dt><dd>다래가 손등을 가린 것은 13장 「맨 손등」의 첫 복선이다. 2부는 정적 수도의 시계탑 광장에서 시작한다.</dd>
+  </dl>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 다래가 끌 자국을 보자마자 손등을 가리는 것은, 새김이 지워진 주사위가 눈 없이 태어난 자기 손등과 겹쳐 보였기 때문으로 읽을 수 있다. 원문은 그 까닭을 적지 않고, 아무도 보지 못했다는 사실만 적었다.</p>
+</section>
+
+<section id="ch05">
+  <div class="kicker">04 / 16장 / CH05 / 2부</div>
+  <h2>5장 정한 시각</h2>
+  <p class="sub">영입 정적(7의 나라), 합류 없음, 장 보스 정시 처형관 고단.</p>
+  <dl class="kv">
+    <dt>장 앞</dt><dd>정적 수도 시계탑 광장에 정오 종이 울리자 모든 사람이 한꺼번에 숨을 멈추는 「멈춤의 한 숨」이 지나간다. 광장 가운데 높은 단에 손이 묶인 아이가 서 있고, 처형관이 회중시계를 보며 바늘이 정오에 닿기를 기다린다.</dd>
+    <dt>일어나는 일</dt><dd>일행은 정한 시각에 빈 면의 아이를 처형하는 자리와 마주치고, 싸움이 끝났을 때 처형대의 아이는 끈만 남기고 사라져 있다(2.3). 정적은 빈 면의 아이 처형을 정한 날 정한 시각에 광장에서 하고, 처형 법을 가장 굳게 지키는 나라다(N7). 이 사라진 아이가 데모 적 m_4 「처형대에서 사라진 아이」다(5.1). 아이를 데려가 살린 것은 빈 면이었다(회색 지대).</dd>
+    <dt>영입과 합류</dt><dd>정적 영입의 첫 장이다. 합류는 없다.</dd>
+    <dt>장 보스</dt><dd>정시 처형관 고단. 정한 시각에 한 번도 늦은 적 없는 처형관이다. 자기가 처형한 빈 면의 아이 수를 회중시계 뚜껑 안쪽에 새겨 두고 밤마다 센다. 그림 간판은 회중시계다(8절). 처형 앞에 아이 이마를 닦는 정화 사제와는 다른 사람이고, 그 사제가 MB10 시라누이다(10절 MB10).</dd>
+    <dt>싸움의 뜻</dt><dd>고단은 법을 믿고 그 법대로 사는 사람이다. 쓰러지며 「저 아이를 살리면 백 년 전 재앙이 다시 온다고 배웠다」고 말한다. 그가 배운 것은 처형 법의 첫 줄뿐이다.</dd>
+    <dt>장 뒤</dt><dd>처형관이 쓰러지는 사이 처형대의 아이는 사라지고 묶였던 끈만 남는다. 처형관이 「저 아이를 살리면 백 년 전 재앙이 다시 온다고 배웠다」고 말하고, 다래는 처음으로 아무 값도 부르지 않는다.</dd>
+    <dt>다음 고리</dt><dd>아이를 데려간 자들이 누구인지는 6장 사당 기록에서 드러난다. 6장은 정적 사당으로 가는 눈길에서 시작한다.</dd>
+  </dl>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 늘 값을 부르던 다래가 이 장면에서 말이 없는 것은, 자기도 눈 없이 태어난 아이라 처형대의 아이가 남의 일이 아니기 때문으로 읽힌다. 원문은 「처음으로 아무 값도 부르지 않는다」까지만 적었다.</p>
+</section>
+
+<section id="ch06">
+  <div class="kicker">04 / 16장 / CH06 / 2부</div>
+  <h2>6장 감기를 멈추지 않는 시계</h2>
+  <p class="sub">영입 정적(7의 나라), 합류 c_04 도은솔, 장 보스 태엽지기 노엄.</p>
+  <dl class="kv">
+    <dt>장 앞</dt><dd>정적 사당으로 가는 눈길에서 단련의 늙은 각수 도은솔이 혼불족 초롱 하나를 들고 일행을 기다리고 있다. 「여덟 사당의 주사위를 새긴 게 내 손이다. 지워진 것도 내 손으로 고쳐야지.」</dd>
+    <dt>일어나는 일</dt><dd>도은솔이 합류해 정적 사당의 기록을 읽고, 처형 법의 첫 문장 다음 줄이 찢겨 나간 것을 찾아낸다(2.3). 은솔이 든 초롱에는 먼저 간 남편의 넋불이 들어 있다(c_04).</dd>
+    <dt>영입과 합류</dt><dd>정적 영입의 둘째 장이다. 도은솔이 합류한다.</dd>
+    <dt>장 보스</dt><dd>태엽지기 노엄. 사당의 큰 시계를 쉰 해 동안 하루도 멈추지 않게 감아 온 수호자다. 시계가 멈추면 세상의 운명도 멈춘다고 믿어 싸우는 중에도 태엽에서 손을 떼지 않는다.</dd>
+    <dt>싸움의 뜻</dt><dd>멈춤의 한 숨을 지키는 나라에서 노엄은 멈추지 않는 것을 지킨다. 운명이 멈추는 것을 두려워하는 그의 믿음은 운명을 멈추려는 빈 면과 정반대 자리에 있다.</dd>
+    <dt>장 뒤</dt><dd>수호자가 남긴 사당 기록에서 일행은 5장의 아이를 데려간 자들이 스스로를 「빈 면」이라 부른다는 것을 읽는다. 처형 법의 첫 문장 「빈 면의 아이가 주사위를 멈추었다」 다음 줄은 찢겨 나가 있고, 찢긴 자리 옆에 정화 사제의 인장이 찍혀 있다.</dd>
+    <dt>다음 고리</dt><dd>정화 사제의 인장은 MB10 정화의 시라누이로 이어지는 실마리다(10절 CH06). 찢긴 줄 자체는 13장에서 돌아온다. 다음은 승부 항구다.</dd>
+  </dl>
+</section>
+
+<section id="ch07">
+  <div class="kicker">04 / 16장 / CH07 / 2부</div>
+  <h2>7장 굴리기 전에 정해진 판</h2>
+  <p class="sub">영입 승부(8의 나라), 합류 없음, 장 보스 판주 금말.</p>
+  <dl class="kv">
+    <dt>장 앞</dt><dd>승부 항구의 운하에서 너울족 해달 뱃사공 몽돌이 일행을 태우며 「이 도시 주사위가 요즘 너무 잘 맞아」라고 투덜댄다. 운하 양옆 노름판마다 같은 눈만 나와 노름꾼들이 판을 엎고 있다.</dd>
+    <dt>일어나는 일</dt><dd>승부의 항구에서는 노름판 주사위마다 무늬 없는 흰 돌이 박혀 같은 눈만 나오고, 운명주도 같은 방식으로 깎이고 있음이 드러난다(2.3). 승부는 운하마다 노름판이 서고 나라 살림의 큰일도 판돈으로 정하는 나라라(N8), 주사위가 늘 같은 눈을 내는 것은 나라가 흔들리는 일이다.</dd>
+    <dt>영입과 합류</dt><dd>승부 영입의 첫 장이다. 합류는 없다. 몽돌은 너울족의 특수 캐릭터인 해달 조력자다(s_e).</dd>
+    <dt>장 보스</dt><dd>판주 금말. 운하 위 가장 큰 노름판의 주인이다. 한 번도 진 적 없다는 소문을 지키려고 빈 면에게서 흰 돌 주사위를 샀다. 그 흰 돌 주사위를 깎은 손은 데모 적 m_2 「꽝 세공사」다(5.1).</dd>
+    <dt>싸움의 뜻</dt><dd>금말은 빈 면의 사람이 아니라 빈 면에게서 물건을 산 승부 사람이다. 빈 면이 여덟 나라 사람의 욕심과 사연을 파고드는 방식이 여기서 처음 보인다.</dd>
+    <dt>장 뒤</dt><dd>노름판 주인의 금빛 주사위를 쪼개자 무게추 자리에 무늬 없는 흰 돌 조각이 박혀 있다. 도은솔이 그 돌을 보고 「운명주도 이렇게 깎을 수 있다」고 낮게 말한다.</dd>
+    <dt>다음 고리</dt><dd>흰 돌은 16장에서 하얗게 깎인 운명주와 온새미 손의 깨진 흰 조각으로 다시 나온다. 8장은 같은 승부 사당의 사신 회의로 이어진다.</dd>
+  </dl>
+</section>
+
+<section id="ch08">
+  <div class="kicker">04 / 16장 / CH08 / 2부</div>
+  <h2>8장 처음 깨어난 빈 면</h2>
+  <p class="sub">영입 승부(8의 나라), 합류 없음, 장 보스 사당 판지기 진덕.</p>
+  <dl class="kv">
+    <dt>장 앞</dt><dd>여덟 나라의 사신들이 승부 사당에 모여 서로를 탓하다가 「큰 던지기까지만」 임시 동맹을 맺는다. 정적과 결계의 사신이 같은 탁자에 앉지 않겠다고 버텨 탁자 두 개를 붙여 놓고 회의를 한다.</dd>
+    <dt>일어나는 일</dt><dd>승부는 모든 나라와 빚과 내기로 얽혀 있어 임시 동맹의 회의 자리가 된다(N8). 여덟 나라는 서로를 탓하다 큰 던지기까지만 임시 동맹을 맺고, 승부 사당의 수호자가 첫 빈 면 각성자로 돌아서며 2부가 끝난다(2.3).</dd>
+    <dt>영입과 합류</dt><dd>승부 영입의 둘째 장이자 영입의 마지막 장이다. 이 장으로 영입할 네 나라가 모두 모인다. 합류는 없다.</dd>
+    <dt>장 보스</dt><dd>사당 판지기 진덕. 승부 사당의 판을 사십 년 지킨 수호자다. 자기도 빈 면의 아이였다는 것을 숨겨 오다 싸움 중에 첫 빈 면 각성자로 깨어난다.</dd>
+    <dt>싸움의 뜻</dt><dd>수호자를 이겨 나라를 영입하는 싸움이 수호자를 빈 면에 잃는 싸움이 된다. 사당을 지키던 사람마저 빈 면의 아이였다는 것은 여덟 나라의 법이 무엇을 숨겨 왔는지를 보여 준다.</dd>
+    <dt>장 뒤</dt><dd>싸움 중에 수호자의 눈 도장이 녹아내려 맨살이 드러나고, 그는 「사십 년 동안 승부의 눈을 받은 척 살았다」며 빈 면 쪽으로 걸어간다. 깃바람족 바람 새 높새가 하늘에서 내려와 빈 면 무리가 북쪽 빈 땅으로 모인다고 알린다.</dd>
+    <dt>다음 고리</dt><dd>높새의 소식으로 3부가 시작된다. 눈 도장이 녹아 맨살이 드러나는 장면은 13장 다래의 손등에서 다시 일어난다.</dd>
+  </dl>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 정적과 결계의 사신이 같은 탁자에 앉지 않으려는 까닭을 원문은 적지 않았다. 결계는 일섬과는 「창과 방패」로 겨루고 홍아족과는 밤의 성채 일로 원한이 깊으며, 정적은 다른 나라들을 시각과 법으로 묶으려 한다(N3, N7). 두 나라 사이의 불화는 이 사실들 밖의 이야기로 남아 있다.</p>
+</section>
+
+<section id="ch09">
+  <div class="kicker">04 / 16장 / CH09 / 3부</div>
+  <h2>9장 잘린 별</h2>
+  <p class="sub">영입 없음, 합류 c_05 백두렁, 장 보스 빈 면 부관 잘린뿔 가온(별뿔족).</p>
+  <dl class="kv">
+    <dt>장 앞</dt><dd>권속 초원의 천막 마을에서 백두렁이 아이 일곱과 동무 짐승 열둘을 데리고 천막째 일행에 붙으며 「사람은 많을수록 좋다」고 한다. 등에 이끼 정원을 지고 가지 뿔에 별 열매를 단 이끼나무지기 흰별이 뿌리 발을 끌며 다가와 별뿔족 마을의 별 관측소가 불탔다고 알린다.</dd>
+    <dt>일어나는 일</dt><dd>3부는 빈 면이 종족마다 가장 깊은 원한을 쥔 사람을 부관으로 세웠다는 데서 시작한다. 일행은 별뿔족, 홍아족, 가시등족, 혼불족의 상처를 차례로 되짚으며 부관 넷을 쓰러뜨리는데, 이 장은 그 첫째인 별뿔족의 상처다. 별뿔족의 뿔은 값비싼 마력 결정이라 대대로 다른 종족에게 사냥당했다(s_a, R-204).</dd>
+    <dt>영입과 합류</dt><dd>3부에는 영입이 없다. 백두렁이 천막 마을째 합류한다. 흰별은 별뿔족 특수 캐릭터 이끼나무지기(ci5c_a3)이고 별 관측소 숲을 지켜 온 조력자다.</dd>
+    <dt>장 보스</dt><dd>빈 면 부관 잘린뿔 가온. 별뿔족이고, 뿔 사냥에 가족을 잃은 별 관측소의 마지막 관측사다. 운명주가 멈추면 다시는 사냥이 오지 않는다는 말에 관측소에 스스로 불을 놓았다.</dd>
+    <dt>싸움의 뜻</dt><dd>부관 넷은 모두 자기 종족의 원한을 운명이 굴러서 생긴 상처로 믿고, 고정된 운명을 그 상처를 끝내는 약으로 받아들인 사람들이다(5.1). 가온에게 운명이 멈추는 것은 사냥이 멈추는 것이다.</dd>
+    <dt>장 뒤</dt><dd>부관은 어릴 때 뿔 사냥꾼에게 별 결정 장식을 머리카락째 뜯긴 흉터를 보이며 「운명이 멈추면 사냥도 멈춘다」고 말한다. 새벽은 대답하지 못하고 흰별의 그을린 가지만 쓰다듬는다.</dd>
+    <dt>다음 고리</dt><dd>새벽도 별뿔족이다(c_01). 다음 원한은 홍아족이고, 10장은 결계 성벽 밖 밤의 성채에서 이어진다.</dd>
+  </dl>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 새벽이 대답하지 못하는 것은 같은 별뿔족으로서 가온의 상처를 부정할 수 없기 때문으로 읽힌다. 원문은 새벽의 속마음을 적지 않았다.</p>
+</section>
+
+<section id="ch10">
+  <div class="kicker">04 / 16장 / CH10 / 3부</div>
+  <h2>10장 밤의 성채</h2>
+  <p class="sub">영입 없음, 합류 없음, 장 보스 빈 면 부관 밤잔 주인 시월(홍아족).</p>
+  <dl class="kv">
+    <dt>장 앞</dt><dd>결계 성벽 밖 밤의 성채의 문이 처음으로 낮에 열리고, 부엉이 단장 달무리가 이끄는 홍아족 곡예단이 줄 위에 거꾸로 매달린 채 일행을 맞는다. 달무리의 실크 모자 위에서 풍선 박쥐 몽실이 부풀었다 꺼지며 박수를 친다. 성채 사람들은 빈 면이 약속한 「다시는 쫓겨나지 않는 운명」을 반기는 쪽과 두려워하는 쪽으로 갈라져 있다.</dd>
+    <dt>일어나는 일</dt><dd>홍아족은 남의 생기를 마셔야 몸이 식지 않아, 빼앗길까 두려워한 다른 종족이 그들을 밤의 성채로 몰아냈다(s_b, R-205). 성채는 결계 성벽 밖 밤 땅에 있고 홍아족이 가장 많이 모여 사는 곳이다(N3).</dd>
+    <dt>영입과 합류</dt><dd>합류는 없다. 달무리(부엉이단장, ci5c_b3)와 몽실(풍선 박쥐, ci5i_bt3)은 홍아족 특수 캐릭터 둘이고 앞 장면에 나온다.</dd>
+    <dt>장 보스</dt><dd>빈 면 부관 밤잔 주인 시월. 홍아족이고, 성채의 생기병을 모두 쥐고 나눠 주는 자다. 다시는 성채로 쫓겨나지 않게 운명을 고정해 주겠다는 빈 면의 말에 성채 문을 안에서 잠갔다.</dd>
+    <dt>싸움의 뜻</dt><dd>시월은 생기를 쥔 사람이다. 홍아족은 생기를 나눠 준 사람의 이름을 병에 새기는 관습이 있다(s_b). 싸움이 끝난 뒤 생기를 나누는 것은 시월이 아니라 성채 아이들이다.</dd>
+    <dt>장 뒤</dt><dd>부관이 쓰러지며 진홍 생기병들이 깨지고, 성채 아이들이 깨진 병 조각에 남은 생기를 모아 다친 일행에게 나눠 준다. 아이 하나가 무진에게 「먼저 준 거니까 갚아야 해」라고 하고, 무진은 진지하게 고개를 끄덕인다.</dd>
+    <dt>다음 고리</dt><dd>「갚아야 해」는 다음 장 가시등족의 갚음 장부로 넘어가는 말이다. 11장은 무진의 고향 일섬의 결투장이다. 구슬해도 이 밤의 성채 출신이고 12장에서 합류한다.</dd>
+  </dl>
+</section>
+
+<section id="ch11">
+  <div class="kicker">04 / 16장 / CH11 / 3부</div>
+  <h2>11장 붉게 그은 줄</h2>
+  <p class="sub">영입 없음, 합류 없음, 장 보스 빈 면 부관 장부지기 엄돌(가시등족).</p>
+  <dl class="kv">
+    <dt>장 앞</dt><dd>일섬의 결투장에서 가시등족 심판들이 백 년 묵은 갚음 장부를 펼쳐 놓고, 무진의 집안 이름 옆에 아직 긋지 않은 줄 하나를 짚는다. 무진의 할아버지가 남긴 빚이다.</dd>
+    <dt>일어나는 일</dt><dd>가시등족은 「먼저 치지 않되 맞으면 반드시 갚는다」는 율법 때문에 받은 상처를 대를 이어 갚는 싸움이 끊이지 않는다(s_c, R-206). 일섬의 결투 심판은 대대로 가시등족이 맡는다(N4). 무진은 할아버지가 남긴 갚음 장부의 마지막 줄을 긋기 전에는 고향에 돌아가지 않겠다며 떠난 사람이고(c_02), 이 장에서 고향 결투장으로 돌아온다.</dd>
+    <dt>영입과 합류</dt><dd>영입과 합류는 없다.</dd>
+    <dt>장 보스</dt><dd>빈 면 부관 장부지기 엄돌. 가시등족이고, 대대로 갚음 장부를 지켜 온 집안의 마지막 사람이다. 운명이 멈추면 아무도 먼저 치지 못해 갚음도 끝난다는 빈 면의 말을 믿었다.</dd>
+    <dt>싸움의 뜻</dt><dd>엄돌은 갚음을 끝내려고 장부를 태우려 하고, 무진은 갚음을 제 손으로 끝낸다. 가시등족은 갚은 날 장부의 그 줄을 붉게 긋는다(s_c).</dd>
+    <dt>장 뒤</dt><dd>부관이 장부를 불태우려 하자 무진이 칼을 거꾸로 쥐고 칼집으로 막은 뒤 그 줄을 제 손으로 붉게 긋는다. 「갚을 건 갚는다. 멈추는 건 안 받는다.」</dd>
+    <dt>다음 고리</dt><dd>무진의 떠난 까닭이 여기서 닫힌다. 다음 원한은 혼불족이고, 12장은 결계 성벽 위다.</dd>
+  </dl>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 무진이 칼날이 아니라 칼집으로 막는 것은 「끝내 뽑지 않은 칼」(c_02 이야기 조각 8)과 같은 결로 읽힌다. 원문은 조각의 본문을 적지 않았으므로 둘이 같은 장면인지는 정해지지 않았다.</p>
+</section>
+
+<section id="ch12">
+  <div class="kicker">04 / 16장 / CH12 / 3부</div>
+  <h2>12장 빼앗긴 묘지</h2>
+  <p class="sub">영입 없음, 합류 c_06 구슬해, 장 보스 빈 면 부관 묘지기 하담(혼불족).</p>
+  <dl class="kv">
+    <dt>장 앞</dt><dd>결계 성벽 위에서 밤의 성채 출신 노름꾼 구슬해가 혼불족 묘지 땅문서를 걸고 빈 면의 부관과 주사위 판을 벌이고 있다. 「이 판 이기면 묘지는 돌려받는 거다. 지면? 지면 그때 생각하지.」 성벽 아래 빼앗긴 묘지 어귀에는 석등 거인 돌등이 불 꺼진 채 서 있다.</dd>
+    <dt>일어나는 일</dt><dd>혼불족은 죽은 이의 넋을 거둔다고 꺼린 다른 종족에게 묘지와 땅을 빼앗겨 왔다(s_d, R-207). 그래서 대부분 셋방과 길 위에서 산다.</dd>
+    <dt>영입과 합류</dt><dd>구슬해가 합류한다. 돌등은 혼불족 특수 캐릭터 석등 거인(ci5c_d3)이고 빼앗긴 묘지 어귀를 지키던 석등이다.</dd>
+    <dt>장 보스</dt><dd>빈 면 부관 묘지기 하담. 혼불족이고, 빼앗긴 묘지에서 거둔 넋불 수천 개를 초롱에 가둬 메고 다니는 자다. 운명을 고정하면 묘지를 영원히 돌려받는다는 약속을 받았다.</dd>
+    <dt>싸움의 뜻</dt><dd>혼불족은 쓰러진 동료의 넋불을 초롱에 거두어 함께 걷고, 한 해가 지나면 바람 좋은 날 놓아 보낸다(s_d). 하담은 넋불을 놓아 보내지 않고 가둬 메고 다닌다. 싸움이 끝나야 넋불이 풀려난다.</dd>
+    <dt>장 뒤</dt><dd>부관이 쓰러지며 초롱 수십 개에 갇혀 있던 넋불이 한꺼번에 풀려 하늘로 오르고, 돌등의 등불 창에 다시 불이 든다. 도은솔이 그 사이에서 옛 동료의 불 하나를 알아보고 오래 서 있다. 슬해는 딴 땅문서를 은솔의 초롱에 꽂아 주고 판돈은 받지 않는다.</dd>
+    <dt>다음 고리</dt><dd>은솔의 「옛 동료」는 그의 이야기 조각 「두고 온 동료」와 이어진다(c_04). 13장에서 은솔의 또 다른 옛 동료인 끌손이 나타난다.</dd>
+  </dl>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 판돈을 받지 않는 슬해는 「모으지 않는 버릇」, 「이긴 돈을 버린 이유」(c_06 이야기 조각 3, 6)와 결이 같다. 원문은 조각 본문을 적지 않았다.</p>
+</section>
+
+<section id="ch13">
+  <div class="kicker">04 / 16장 / CH13 / 3부</div>
+  <h2>13장 맨 손등</h2>
+  <p class="sub">영입 없음, 합류 없음, 장 보스 빈 면의 손 끌손. 숨은 진실이 드러나는 장이다.</p>
+  <dl class="kv">
+    <dt>장 앞</dt><dd>빈 면의 손이 일행 앞에 나타나 「너희 가운데 하나는 우리와 같은 피다」라며 늪물을 뿌리고, 다래의 손등 눈 도장이 씻겨 아무 눈도 없는 맨살이 드러난다. 다래는 「엄마가 약값 대신 산파한테 산 도장이야. 봄마다 내가 덧그렸어」라고 말한다.</dd>
+    <dt>일어나는 일</dt><dd>운명주를 깎아 온 끌손이 나타나 다래의 손등 도장을 씻어 내고, 다래는 빈 면의 아이였음을 제 입으로 밝히고도 일행 쪽에 선다. 끌손의 연장통에서 찢긴 둘째 줄이 나온다(2.4).</dd>
+    <dt>영입과 합류</dt><dd>영입과 합류는 없다. 다래는 이미 일행이지만, 이 장에서 다시 제 뜻으로 일행 쪽을 고른다.</dd>
+    <dt>장 보스</dt><dd>빈 면의 손 끌손. 여덟 사당의 주사위를 새긴 각수 길드의 옛 우두머리이자 도은솔의 옛 동료다. 빈 면의 아이로 태어난 딸을 정적 광장에서 잃은 뒤 사라진 끌 하나로 운명주를 깎아 왔다. 찢긴 줄은 정화 사제 시라누이에게서 받았다. 그림 간판은 끌이다(8절).</dd>
+    <dt>싸움의 뜻</dt><dd>3장에서 열 해 전 사라졌다던 끌, 2장과 4장의 끌 자국, 7장의 흰 돌이 모두 이 사람에게 모인다. 끌손은 은솔과 같은 작업대에서 젊은 날을 보낸 사람이라(c_04), 새긴 손과 깎은 손이 마주 선다.</dd>
+    <dt>장 뒤</dt><dd>빈 면의 손이 「돌아오면 다시는 숨지 않아도 된다」며 손을 내밀자, 다래는 그 손에 쓴 풀물 한 병을 쥐여 주고 일행 쪽에 선다. 「값은 내가 정해.」 끌손이 쓰러진 자리의 연장통에서 도은솔이 정적 사당 기록의 찢긴 조각을 찾아 읽는다: 「멈춘 주사위를 다시 던진 것도 빈 면의 아이였다.」</dd>
+    <dt>다음 고리</dt><dd>둘째 줄의 「빈 면의 아이」가 누구인지는 16장에서 온새미가 밝힌다. 14장은 큰 던지기 사흘 전이다.</dd>
+  </dl>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 다래가 끌손에게 쥐여 주는 쓴 풀물은 4장에서 무진에게 판 「쓴맛이 이기는 맛」의 그 병으로 읽힌다. 「값은 내가 정해」는 다래 이야기 조각 8 「값은 내가 정한다」와 같은 말이다. 끌손이 딸을 잃은 정적 광장은 5장의 그 광장이지만, 원문은 시기와 장면을 더 적지 않았다.</p>
+</section>
+
+<section id="ch14">
+  <div class="kicker">04 / 16장 / CH14 / 3부</div>
+  <h2>14장 네 사당의 문지기</h2>
+  <p class="sub">영입 없음, 합류 없음, 장 보스 타락한 사당 수호자 연합 네 문지기.</p>
+  <dl class="kv">
+    <dt>장 앞</dt><dd>큰 던지기 사흘 전, 시작 네 나라의 사당 수호자들이 한꺼번에 사당 문을 닫고 「우리 면이 위로 오면 다른 나라는 필요 없다」는 빈 면의 약속을 받아들였다고 알린다. 새벽은 그 가운데 고향 종탑의 종지기장이 서 있는 것을 본다.</dd>
+    <dt>일어나는 일</dt><dd>큰 던지기를 앞두고 시작 네 나라의 사당 수호자들마저 자기 면을 고정해 준다는 약속에 넘어간다(2.4). 1장에서 새벽이 받아 쥔 네 나라의 주사위가 그 네 나라다.</dd>
+    <dt>영입과 합류</dt><dd>영입과 합류는 없다. 시작 네 나라의 사당 이야기는 이 장으로 본편에 나오므로 지휘관 이야기 조각에 따로 넣지 않는다(4.1).</dd>
+    <dt>장 보스</dt><dd>네 문지기: 종지기장 울대(연환), 약당 할미 이끼네(잠식), 성문장 겹돌(결계), 칼집지기 홍매(일섬). 시작 네 나라의 수호자들이고, 자기 나라 면이 영원히 위로 오게 고정해 준다는 빈 면의 말에 넘어갔다. 겹돌은 철갑의 고로가 성문을 버리고 떠난 뒤 그 자리를 이은 옛 부관이다. 14장 네 문지기를 넣어 장 보스는 16장에 19명이다(8절).</dd>
+    <dt>싸움의 뜻</dt><dd>원문 10절은 이 선택의 까닭을 「시작 나라에 본편 보상(14장 뒤 장면 종소리)이 생긴다」고 적었다. 새벽에게는 고향의 어른과 싸우는 장이다.</dd>
+    <dt>장 뒤</dt><dd>넷이 모두 쓰러진 뒤 종지기장이 새벽에게 종 치는 줄을 건네며 「한 번 더 쳐라. 내가 못 친 만큼.」이라고 말한다. 새벽은 처음으로 꾸중 없이 종을 한 번 더 친다.</dd>
+    <dt>다음 고리</dt><dd>15장은 운명주가 놓인 하늘 사당 계단이다.</dd>
+  </dl>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 시키지 않아도 종을 한 번 더 쳐서 늘 꾸중을 듣던 새벽(c_01)이 꾸중 없이 종을 치는 것은, 「한 번 더 치면 혼나는 종」(조각 3)에서 「내 종소리가 닿는 데까지」(조각 8)로 가는 그의 길이 본편에서 닫히는 장면으로 읽힌다. 울대가 「못 친」 것이 무엇인지 원문은 적지 않았다.</p>
+</section>
+
+<section id="ch15">
+  <div class="kicker">04 / 16장 / CH15 / 3부</div>
+  <h2>15장 버린 판들</h2>
+  <p class="sub">영입 없음, 합류 없음, 장 보스 큰 주사위의 그림자 버린 판.</p>
+  <dl class="kv">
+    <dt>장 앞</dt><dd>운명주가 놓인 하늘 사당 계단에서 일행의 그림자가 하나씩 발밑에서 떨어져 나와 일어선다. 길잡이 초롱이 「너희가 다시 던질 때마다 버리고 온 판들이야」라고 속삭인다.</dd>
+    <dt>일어나는 일</dt><dd>운명주 밑에서는 던지는 자들이 다시 던질 때마다 버리고 온 판들이 그림자로 일어선다(2.4). 길잡이 초롱은 혼불족의 등불 정령이고, 던지는 자가 쓰러질 때마다 그 장의 처음 자리를 비추는 조력자다(s_d). 그 초롱이 이 장에서 처음 말한다.</dd>
+    <dt>영입과 합류</dt><dd>영입과 합류는 없다.</dd>
+    <dt>장 보스</dt><dd>큰 주사위의 그림자 버린 판. 던지는 자들이 다시 던질 때마다 버려진 운명이 운명주 밑에 쌓여 생긴 그림자이고, 빈 면이 그 무게로 운명주를 한쪽으로 기울여 왔다. 장 보스 가운데 유일하게 사람이 아니다(8절).</dd>
+    <dt>싸움의 뜻</dt><dd>플레이어가 지고 다시 한 판들이 세계 안에서 무게를 가진 것으로 나타난다. 지휘관이 같은 장을 몇 번이고 다시 하는 까닭(1절 던지는 자)에 값이 붙는 장이다.</dd>
+    <dt>장 뒤</dt><dd>그림자들이 흩어지며 저마다 졌던 날의 마지막 순간을 한 번씩 보여 주고, 무진은 자기 그림자에게 처음으로 먼저 고개를 숙인다. 버린 판들은 기억이 되어 던지는 자들의 발밑으로 돌아간다.</dd>
+    <dt>다음 고리</dt><dd>그림자의 무게가 기억으로 돌아가며 운명주를 기울이던 힘 하나가 빠진다. 16장은 큰 던지기의 날이다.</dd>
+  </dl>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 「기억이 되어 돌아간다」는 던지는 자가 싸운 기억(영구 재화)만 조금 가지고 온다는 1절의 규칙과 맞물린다. 먼저 치지 않는 무진이 처음으로 「먼저」 고개를 숙이는 것은 자기 진 날들을 받아들이는 몸짓으로 읽힌다. 「빈 면이 그 무게로 기울여 왔다」는 원문 문장이지만, 그림자가 흩어진 뒤 기울기가 어떻게 되는지는 원문에 없다.</p>
+</section>
+
+<section id="ch16">
+  <div class="kicker">04 / 16장 / CH16 / 3부</div>
+  <h2>16장 큰 던지기</h2>
+  <p class="sub">영입 없음, 합류 없음, 장 보스 빈 면의 우두머리 온새미.</p>
+  <dl class="kv">
+    <dt>장 앞</dt><dd>큰 던지기의 날, 운명주는 한 면만 남기고 모두 하얗게 깎여 있고 온새미가 그 위에 앉아 「백 년 전 이걸 다시 던진 게 나였다. 그 값으로 너희는 우리를 죽였지」라고 말한다. 여덟 나라의 사신들이 사당 계단 아래에서 숨을 죽이고 올려다본다.</dd>
+    <dt>일어나는 일</dt><dd>온새미는 백 년 전 멈춘 운명주를 다시 던진 첫 던지는 자가 자기였고, 그 대가로 여덟 나라가 빈 면의 아이를 죽이는 법을 만들었다고 말한다. 「한 번만 멈추면 아무도 버려지지 않는다.」 던지는 자들은 깎인 면을 깨고 운명주를 다시 던진다(2.5).</dd>
+    <dt>영입과 합류</dt><dd>영입과 합류는 없다.</dd>
+    <dt>장 보스</dt><dd>빈 면의 우두머리 온새미. 백 년 전 멈춘 운명주를 다시 던진 첫 던지는 자이자 그날 처형을 피한 빈 면의 아이다. 늙지 않는 몸으로 백 년 동안 빈 면의 아이들이 죽는 것을 보아 와 이번에는 운명을 멈추려 한다.</dd>
+    <dt>싸움의 뜻</dt><dd>세계를 구하려고 다시 던졌던 사람이 이번에는 멈추려 하고, 던지는 자들은 다시 던지려 한다. 마지막 싸움은 멈춤과 다시 던지기 사이의 싸움이다.</dd>
+    <dt>장 뒤</dt><dd>깎인 면이 깨져 나가고 새벽이 종을 치듯 운명주를 다시 던진다. 주사위가 구르는 동안 여덟 나라 사람들과 빈 면의 아이들이 같은 하늘을 올려다보고, 온새미의 손에 남은 흰 조각 위로 처음으로 그림자가 진다.</dd>
+    <dt>다음 고리</dt><dd>이야기의 끝이다. 그 뒤는 <a href="#ending">결말 절</a>에 있다.</dd>
+  </dl>
+</section>
+
+<section id="cmd">
+  <div class="kicker">05 / 지휘관 8명</div>
+  <h2>지휘관 8명</h2>
+  <p>모두 사람이다. 그림은 일러스트(약 3-7.5 등신, 사람 비율 상한)와 판 위 SD(약 2.5 등신)를 따로 두고 얼굴과 간판을 같게 한다(R-957, R-38). 이야기 조각은 그 지휘관으로 장 보스를 잡을 때마다 장과 무관하게 순서대로 열리므로(01:240, 01:468, 01:694) 장의 사건에 기대지 않는 그 인물의 과거와 대사로 쓰고, 8을 보면 그 인물 이야기가 끝난다. 조각은 제목만 정해져 있고 본문은 아직 없다.</p>
+  <p>생김새는 원문이 사람마다 얼굴과 머리, 키를 정하지 않았다. 아래 「생김새」 칸은 원문이 정한 것(나이, 종족, 출신)과 종족 표지(char-identity 「사람 개성 규칙」, 종족 절), 출신 나라의 옷과 색(나라 절)을 모은 재료이고, 그 재료를 이 사람이 어떻게 입는지는 그림 단위가 정한다. 같은 나라 사람끼리는 실루엣, 체형과 나이, 간판 하나 과장, 주색과 포인트 색, 피부와 얼굴의 다섯 가지로 가른다.</p>
+  <table>
+    <tr><th>번호</th><th>이름</th><th>종족, 출신</th><th>나이</th><th>비틀기</th><th>합류</th></tr>
+    <tr><td><a href="#c01">c_01</a></td><td>한새벽</td><td>별뿔족, 1의 나라 연환</td><td>15</td><td>균형형</td><td>처음</td></tr>
+    <tr><td><a href="#c02">c_02</a></td><td>강무진</td><td>가시등족, 4의 나라 일섬</td><td>24</td><td>정예형</td><td>2장</td></tr>
+    <tr><td><a href="#c03">c_03</a></td><td>오다래</td><td>홍아족, 2의 나라 잠식에서 자란 숨은 빈 면의 아이</td><td>16</td><td>상인형</td><td>4장</td></tr>
+    <tr><td><a href="#c04">c_04</a></td><td>도은솔</td><td>혼불족, 6의 나라 단련</td><td>67</td><td>수련형</td><td>6장</td></tr>
+    <tr><td><a href="#c05">c_05</a></td><td>백두렁</td><td>가시등족, 5의 나라 권속</td><td>38</td><td>대군형</td><td>9장</td></tr>
+    <tr><td><a href="#c06">c_06</a></td><td>구슬해</td><td>홍아족, 3의 나라 결계(성벽 밖 밤의 성채)</td><td>19</td><td>승부사형</td><td>12장</td></tr>
+    <tr><td><a href="#c07">c_07</a></td><td>모아름</td><td>별뿔족, 7의 나라 정적</td><td>12</td><td>수집가형</td><td>엔드(고난도 3단계)</td></tr>
+    <tr><td><a href="#c08">c_08</a></td><td>곽한수</td><td>혼불족, 8의 나라 승부</td><td>45</td><td>외길형</td><td>엔드(끝없는 모드 라운드 30)</td></tr>
+  </table>
+
+  <p class="sh" id="c01">c_01 한새벽</p>
+  <dl class="kv">
+    <dt>생김새</dt><dd>열다섯 살 소년, 별뿔족, 연환 출신. 별뿔족 사람 표지는 작은 뿔이나 잎 장식과 별 결정이고, 민족 차림은 별자리를 수놓은 띠와 머리의 작은 뿔이나 별 결정 장식이다. 연환의 옷은 노랑 방향에 고리가 이어진 사슬 무늬, 놋쇠 방울 단추, 산바람 막는 두꺼운 어깨 망토다. 지휘관 색은 금빛 노랑이다(enemy-identity 7절 피할 색 칸의 R-406). 얼굴, 머리, 키는 원문에 없다.</dd>
+    <dt>성격</dt><dd>「한 번만 더」가 입버릇인 아이다. 시키지 않아도 종을 한 번 더 쳐서 늘 꾸중을 듣지만, 그 한 번이 골짜기 끝 마을까지 닿는다고 믿는다. 별뿔족의 말씨는 말끝을 올려 묻는 말씨다(s_a).</dd>
+    <dt>과거</dt><dd>연환 산꼭대기 종탑에서 종지기 아버지 밑에 새벽종을 치며 자랐다. 큰 던지기를 앞둔 봄, 종탑 계단에서 굴러떨어지고도 같은 아침 같은 계단 위에서 다시 깨어나 던지는 자가 된다.</dd>
+    <dt>비틀기</dt><dd>균형형. 라운드마다 무료 추가 차례 1번. 라운드마다 덤으로 한 번 더 굴리는 가장 기본의 비틀기가 「한 번만 더」인 아이와 맞는다.</dd>
+    <dt>이야기 조각</dt><dd>1 종탑의 첫 아침 / 2 줄을 놓친 날 / 3 한 번 더 치면 혼나는 종 / 4 아버지의 쉰 목 / 5 산양을 세는 노래 / 6 사당 계단 아흔아홉 칸 / 7 치지 못한 저녁종 / 8 내 종소리가 닿는 데까지</dd>
+    <dt>일행과</dt><dd>2장에서 강무진이 따라오라는 말도 없이 그 옆에서 걷기 시작한다. 9장에서 같은 별뿔족 부관 가온의 흉터 앞에서 대답하지 못하고 흰별의 그을린 가지만 쓰다듬는다. 14장에서 고향 종탑의 종지기장 울대와 싸우고, 울대에게서 종 치는 줄을 받는다.</dd>
+    <dt>결말 자리</dt><dd>16장에서 깎인 면이 깨져 나간 뒤 종을 치듯 운명주를 다시 던지는 사람이 새벽이다.</dd>
+  </dl>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 연환은 「한 번 울린 것은 멈추지 않는다」는 면이고(N1), 아이가 태어나면 종을 한 번 치고 그 울림이 닿은 봉우리 수를 첫 복으로 센다. 종을 한 번 더 치는 소년이 마지막에 운명주를 종 치듯 던지는 것은 이 나라의 면과 한 줄로 이어진다. 조각 4 「아버지의 쉰 목」과 7 「치지 못한 저녁종」의 내용은 정해지지 않았다.</p>
+
+  <p class="sh" id="c02">c_02 강무진</p>
+  <dl class="kv">
+    <dt>생김새</dt><dd>스물네 살 검객, 가시등족, 일섬 출신. 가시등족 사람 표지는 등딱지, 비늘 갑옷, 가시이고, 민족 차림은 비늘 갑옷과 등딱지 등짐과 가시 박은 장갑이다. 일섬의 옷은 빨강 방향에 소매 짧은 도복, 여러 가닥으로 땋은 칼끈, 붉은 칼집이다. 지휘관 색은 짙은 소나무 초록이다(enemy-identity 7절 R-406). 얼굴, 머리, 키는 원문에 없다.</dd>
+    <dt>성격</dt><dd>가시등족 율법대로 먼저 칼을 뽑지 않는다. 칼은 누구보다 빠른데 가위바위보는 한 번도 이긴 적이 없다(3장에서 세 판을 내리 진다). 가시등족 말씨는 짧고 무뚝뚝하다(s_c). 10장에서 성채 아이의 「먼저 준 거니까 갚아야 해」에 진지하게 고개를 끄덕인다.</dd>
+    <dt>과거</dt><dd>일섬 도장에서 자랐다. 할아버지가 남긴 갚음 장부의 마지막 줄을 긋기 전에는 고향에 돌아가지 않겠다며 떠났다.</dd>
+    <dt>비틀기</dt><dd>정예형. 쌓기 복사 1개 덜 듦, 진형 자리 1칸 적음. 적은 수를 날카롭게 벼리는 비틀기가 「한 칼에 하나」만 베는 그의 검과 맞는다.</dd>
+    <dt>이야기 조각</dt><dd>1 먼저 뽑지 않는 칼 / 2 나무칼 백 자루 / 3 할아버지의 장부 / 4 가위바위보 전패 기록 / 5 한 합에 진 날 / 6 칼끈을 땋아 준 사람 / 7 제자를 두지 않는 이유 / 8 끝내 뽑지 않은 칼</dd>
+    <dt>일행과</dt><dd>2장에서 합류해 끌 자국을 처음 알아본다(「칼이 아니라 끌이다」). 4장에서 다래의 약을 사 마시고 값을 돌려받지 못한다.</dd>
+    <dt>결말 자리</dt><dd>11장에서 할아버지의 빚 줄을 제 손으로 붉게 긋고(「갚을 건 갚는다. 멈추는 건 안 받는다.」), 15장에서 자기 그림자에게 처음으로 먼저 고개를 숙인다. 16장 뒤 그의 자리는 원문에 따로 적혀 있지 않다.</dd>
+  </dl>
+
+  <p class="sh" id="c03">c_03 오다래</p>
+  <dl class="kv">
+    <dt>생김새</dt><dd>열여섯 살 약장수, 홍아족, 2의 나라 잠식에서 자란 숨은 빈 면의 아이. 홍아족 사람 표지는 진홍 생기병과 와인빛 망토 안감이나 박쥐 날개 무늬이고, 민족 차림은 와인빛 안감 망토와 가슴의 진홍 생기병이다. 잠식의 옷은 탁한 초록 방향에 겹겹이 두른 얇은 천, 허리의 약초 주머니, 고무 장화, 손등의 눈 도장이다. 다래의 손등 도장은 가짜이고 13장에서 씻겨 맨살이 드러난다. 얼굴, 머리, 키는 원문에 없다.</dd>
+    <dt>성격</dt><dd>아무 데나 값을 부르고, 값을 깎는 데는 늪 전체에서 당할 사람이 없다. 「쓴맛이 이기는 맛」이라며 값을 돌려주지 않고, 「구경값은 받겠다」며 일행에 붙는다. 5장 처형 광장에서는 처음으로 아무 값도 부르지 않는다.</dd>
+    <dt>과거</dt><dd>늪 장대 마을에서 홍아족 이웃에게 생기 탕약을 팔며 자랐다. 태어날 때 어느 면의 눈도 받지 못했고, 어머니가 약값 대신 산파에게 산 가짜 눈 도장을 봄마다 제 손으로 덧그려 왔다. 잠식에서는 산파가 아이 손등에 늪 먹물로 받은 눈을 찍고, 빈 면의 아이는 안개 속 섬에 두고 돌아보지 않는다(N2).</dd>
+    <dt>비틀기</dt><dd>상인형. 차례마다 다시 굴림 3번, 추가 차례 영혼 3. 한 면에 묶이지 않은 아이라, 한 차례에 여러 번 굴려 보고 값을 따져 고르는 상인형 비틀기와 맞는다.</dd>
+    <dt>이야기 조각</dt><dd>1 쓴 풀물 한 병의 값 / 2 장대 마을의 셈법 / 3 봄마다 덧그리는 도장 / 4 엄마의 약값 장부 / 5 안개 섬 쪽으로 난 창 / 6 깎아 주지 않는 손님 / 7 거울을 보지 않는 아침 / 8 값은 내가 정한다</dd>
+    <dt>일행과</dt><dd>4장 장터에서 합류한다. 같은 장 뒤, 끌 자국을 보자마자 손등을 소매로 덮지만 아무도 보지 못한다. 13장에서 빈 면의 손이 「너희 가운데 하나는 우리와 같은 피다」라며 늪물을 뿌려 정체가 드러나고, 「돌아오면 다시는 숨지 않아도 된다」는 손에 쓴 풀물 한 병을 쥐여 주고 일행 쪽에 선다. 「값은 내가 정해.」</dd>
+    <dt>결말 자리</dt><dd>16장 뒤, 손등에 아무 도장도 그리지 않은 채 장터로 돌아간다.</dd>
+  </dl>
+
+  <p class="sh" id="c04">c_04 도은솔</p>
+  <dl class="kv">
+    <dt>생김새</dt><dd>예순일곱 살 각수, 혼불족, 단련 출신. 혼불족 사람 표지는 청록 넋불과 초롱, 종이, 놋쇠이고, 민족 차림은 창호지 초롱과 놋쇠 등잔이다. 단련의 옷은 주황 방향에 그을린 가죽 앞치마, 팔 토시, 망치 자국 무늬다. 먼저 간 남편의 넋불을 넣은 초롱을 들고 다닌다. 얼굴, 머리, 키는 원문에 없다.</dd>
+    <dt>성격</dt><dd>돈을 더 얹는 손님일수록 새김을 늦게 해 준다. 혼불족 말씨는 끝까지 높임말을 지킨다(s_d).</dd>
+    <dt>과거</dt><dd>단련 각수 길드에서 쉰 해 동안 주사위 면을 새겨 왔다. 여덟 사당의 주사위를 새긴 손이 자기 손이라 지워진 새김을 고치러 길을 나섰다. 끌손과는 같은 작업대에서 젊은 날을 보냈다.</dd>
+    <dt>비틀기</dt><dd>수련형. 새김 비용 절반, 추가 차례를 살 수 없음. 돈으로 차례를 사지 않고 가진 것을 공들여 새기는 비틀기가 한 끌 한 끌 새겨 온 평생과 맞는다.</dd>
+    <dt>이야기 조각</dt><dd>1 끌을 처음 쥔 손 / 2 초롱 속 남편의 불 / 3 더 얹는 손님은 늦게 / 4 여덟 면을 새긴 겨울 / 5 눈이 흐려진 해 / 6 두고 온 동료 / 7 한 해 지나 놓아 보낸 불 / 8 마지막으로 새길 이름</dd>
+    <dt>일행과</dt><dd>6장 눈길에서 일행을 기다려 합류하고 정적 사당 기록을 읽는다. 7장에서 흰 돌을 보고 「운명주도 이렇게 깎을 수 있다」고 말한다. 12장에서 풀려나는 넋불 가운데 옛 동료의 불을 알아보고 오래 서 있고, 구슬해가 딴 땅문서를 그의 초롱에 꽂아 준다. 13장에서 옛 동료 끌손이 쓰러진 연장통에서 찢긴 조각을 찾아 읽는다.</dd>
+    <dt>결말 자리</dt><dd>16장 뒤 정적 사당의 기록에 찢긴 둘째 줄이 다시 적힌다. 원문은 그 줄을 누가 적는지 정하지 않았다.</dd>
+  </dl>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 혼불족은 쓰러진 동료의 넋불을 한 해가 지나면 놓아 보낸다(s_d). 조각 7 「한 해 지나 놓아 보낸 불」은 이 풍습과 이어지지만, 은솔이 남편의 불을 아직 들고 다니는 까닭은 원문에 없다.</p>
+
+  <p class="sh" id="c05">c_05 백두렁</p>
+  <dl class="kv">
+    <dt>생김새</dt><dd>서른여덟 살 거구, 가시등족, 권속 출신. 가시 돋친 등짐을 지고 있고 아이들이 그것을 「가시 언덕」이라 부르며 기어오른다. 가시등족 표지는 등딱지, 비늘 갑옷, 가시다. 권속의 옷은 연두 방향에 털 조끼, 목에 건 휘파람 피리, 짐승 털로 땋은 허리띠다. 얼굴, 머리는 원문에 없다.</dd>
+    <dt>성격</dt><dd>누구 하나 두고 가는 일을 못 견딘다. 「사람은 많을수록 좋다」.</dd>
+    <dt>과거</dt><dd>권속 초원에서 천막 마을 하나를 통째로 이끈다. 제 아이와 주워 기른 아이를 합쳐 아이 일곱에 동무 짐승 열둘까지 데리고 다닌다. 권속에서는 열 살이 되면 들에 나가 처음 따라오는 짐승을 동무로 삼는다(N5).</dd>
+    <dt>비틀기</dt><dd>대군형. 진형 자리 2칸 더, 3성으로 쌓을 수 없음. 하나를 끝까지 키우지 않고 모두를 넓게 데려가는 비틀기가 아무도 두고 가지 않는 사람과 맞는다.</dd>
+    <dt>이야기 조각</dt><dd>1 동무를 고른 열 살 / 2 아이 일곱, 짐승 열둘 / 3 천막째 옮기는 법 / 4 혼자 남은 겨울 / 5 휘파람 가락 스무 개 / 6 셋을 업으면 하나를 놓친다 / 7 무리에서 떨어진 새끼 / 8 모두 데리고 돌아가는 길</dd>
+    <dt>일행과</dt><dd>9장 권속 초원의 천막 마을에서 아이들과 동무 짐승을 데리고 천막째 일행에 붙는다.</dd>
+    <dt>결말 자리</dt><dd>원문은 9장 합류 뒤 그의 장면과 16장 뒤 자리를 따로 적지 않았다.</dd>
+  </dl>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 조각 5 「휘파람 가락 스무 개」는 죽은 동무의 이름을 휘파람 가락으로 지어 남기는 권속 풍습(N5)과 이어지는 제목으로 읽힌다. 원문은 가락 스무 개가 누구의 이름인지 적지 않았다.</p>
+
+  <p class="sh" id="c06">c_06 구슬해</p>
+  <dl class="kv">
+    <dt>생김새</dt><dd>열아홉 살 노름꾼, 홍아족, 결계 성벽 밖 밤의 성채 출신. 홍아족 표지는 진홍 생기병과 와인빛 망토 안감이나 박쥐 날개 무늬다. 결계의 옷은 파랑 방향에 두꺼운 누빔 옷, 방패꼴 가슴판, 겹친 네모 무늬다. 성채 출신인 그가 성벽 안의 옷을 입는지는 원문에 없다. 얼굴, 머리, 키도 원문에 없다.</dd>
+    <dt>성격</dt><dd>가진 것이 없으니 잃을 것도 없다며 판마다 전부를 건다. 「이 판 이기면 묘지는 돌려받는 거다. 지면? 지면 그때 생각하지.」 딴 것을 남에게 주고 판돈은 받지 않는다(12장).</dd>
+    <dt>과거</dt><dd>결계 성벽 밖 밤의 성채에서 구슬치기로 생기병을 따며 자랐다. 성벽 안 사람들과 판을 벌여 성채 땅을 한 뼘씩 넓히는 것이 꿈이다.</dd>
+    <dt>비틀기</dt><dd>승부사형. 보내기 최대 3개, 라운드 영혼 수입 없음, 이길 때마다 영혼 1-6. 모으지 않고 판마다 크게 거는 비틀기가 잃을 것 없는 사람의 배짱과 맞는다.</dd>
+    <dt>이야기 조각</dt><dd>1 밤의 성채의 구슬치기 / 2 다 걸고 다 잃은 날 / 3 모으지 않는 버릇 / 4 생기병을 건 판 / 5 성벽을 넘은 밤 / 6 이긴 돈을 버린 이유 / 7 엄마가 걸었던 것 / 8 마지막 판돈</dd>
+    <dt>일행과</dt><dd>12장 결계 성벽 위에서 혼불족 묘지 땅문서를 걸고 빈 면의 부관과 판을 벌이다 합류한다. 딴 땅문서를 도은솔의 초롱에 꽂아 준다.</dd>
+    <dt>결말 자리</dt><dd>원문은 16장 뒤 그의 자리를 따로 적지 않았다.</dd>
+  </dl>
+
+  <p class="sh" id="c07">c_07 모아름</p>
+  <dl class="kv">
+    <dt>생김새</dt><dd>열두 살 아이, 별뿔족, 정적 출신. 별뿔족 표지는 작은 뿔이나 잎 장식과 별 결정이다. 정적의 옷은 흰빛 청록 방향에 깃이 높은 외투, 회중시계, 시곗바늘 무늬다. 얼굴, 머리, 키는 원문에 없다.</dd>
+    <dt>성격</dt><dd>제 몸을 바꾸는 법은 모르고 물건 이야기는 끝없이 한다.</dd>
+    <dt>과거</dt><dd>정적 시계탑 아래에서 고장 난 시계와 잃어버린 물건을 주워 모은다. 왕실 보물창고에 뿔 사냥 때 빼앗긴 별 결정이 쌓여 있다는 것을 알고, 하나씩 몰래 꺼내 주인 집안에 돌려주고 있다.</dd>
+    <dt>비틀기</dt><dd>수집가형. 증강을 고르지 못함, 유물 선택에서 4개 중 2개. 자기는 바뀌지 않고 모은 물건의 힘을 곱해 가는 비틀기가 모으는 아이와 맞는다.</dd>
+    <dt>이야기 조각</dt><dd>1 고장 난 시계 서른 개 / 2 보물창고의 열쇠 구멍 / 3 돌려주지 못한 별 결정 / 4 훔친 게 아니라 되찾은 것 / 5 할머니의 뿔 자국 / 6 모으면 무거워진다 / 7 진열장을 연 날 / 8 다 돌려주고 남은 하나</dd>
+    <dt>일행과</dt><dd>엔드 콘텐츠(고난도 3단계)에서 얻는 지휘관이라 16장 본편에는 나오지 않는다. 원문에 일행과 마주치는 장면은 없다.</dd>
+    <dt>결말 자리</dt><dd>원문에 없다.</dd>
+  </dl>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 아름이 돌려주는 별 결정은 뿔 사냥 때 빼앗긴 것이고, 9장 부관 가온의 원한도 뿔 사냥이다(s_a 원한). 두 이야기는 같은 상처를 반대쪽에서 다루지만, 원문은 둘을 잇지 않았다.</p>
+
+  <p class="sh" id="c08">c_08 곽한수</p>
+  <dl class="kv">
+    <dt>생김새</dt><dd>마흔다섯 살 노름꾼, 혼불족, 승부 출신. 혼불족 표지는 청록 넋불과 초롱, 종이, 놋쇠다. 승부의 옷은 금빛 남색 방향에 금실 수놓은 조끼, 주사위 눈 단추, 귀에 건 작은 주사위다. 얼굴, 머리, 키는 원문에 없다.</dd>
+    <dt>성격</dt><dd>한 번에 끝내는 사람이다. 다시 던지지 않겠다고 맹세했다.</dd>
+    <dt>과거</dt><dd>승부 운하에서 「한 수 곽」으로 불렸다. 젊을 때 동료들의 넋불을 담은 초롱을 판돈으로 걸었다가 잃었고, 그 뒤로 다시 던지지 않고 한 번에 끝내겠다고 맹세했다. 던지는 자라 쓰러지면 그 장의 처음에서 다시 깨어나지만, 한 판 안에서는 두 번 일으키지 말고 목숨 하나로 끝까지 가게 해 달라고 길잡이 초롱과 약속해 두었다.</dd>
+    <dt>비틀기</dt><dd>외길형. 목숨 1개, 유물과 증강이 항상 한 등급 위. 한 번 지면 끝나는 대신 판돈이 큰 비틀기가 다시 던지기를 거부한 사람과 맞는다.</dd>
+    <dt>이야기 조각</dt><dd>1 운하 최고의 한 수 / 2 초롱을 건 판 / 3 꺼져 버린 동료들의 불 / 4 다시 던지지 않겠다는 맹세 / 5 목숨 하나의 값 / 6 판 안에서는 나를 일으키지 마라 / 7 져 본 적 있는 사람 / 8 한 번뿐인 던지기</dd>
+    <dt>일행과</dt><dd>엔드 콘텐츠(끝없는 모드 라운드 30)에서 얻는 지휘관이라 16장 본편에는 나오지 않는다. 길잡이 초롱과 맺은 약속이 원문에 적힌 유일한 관계다.</dd>
+    <dt>결말 자리</dt><dd>원문에 없다.</dd>
+  </dl>
+</section>
+
+<section id="enemy">
+  <div class="kicker">06 / 적</div>
+  <h2>적</h2>
+  <p class="sh" id="vf">빈 면 세력 (VF)</p>
+  <p>적의 중심은 빈 면이다. 태어날 때 어느 면의 눈도 받지 못한 사람들과 그들을 숨겨 준 사람들, 그리고 저마다의 빚, 원한, 쫓겨난 사연을 파고든 빈 면에게 끌려 넘어간 여덟 나라 사람들로 이루어진다. 우두머리 온새미는 「굴리는 한 누군가는 또 빈 면으로 태어나 버려진다. 멈추면 아무도 버려지지 않는다」고 말한다. 빈 면은 운명주를 깎아 한 면만 나오게 고정하려 한다.</p>
+  <p>부관 넷은 모두 자기 종족의 원한(뿔 사냥, 밤의 성채, 끝나지 않는 갚음, 빼앗긴 묘지)을 운명이 굴러서 생긴 상처로 믿고, 고정된 운명을 그 상처를 끝내는 약으로 받아들인 사람들이다. 빈 면은 여덟 나라가 빈 면의 아이를 죽여 온 법과 종족 사이의 오래된 원한을 지렛대로 쓴다.</p>
+  <p><b>회색 지대</b>: 빈 면이 진짜 적이어도 빈 면의 아이를 태어나는 대로 없애 온 것은 여덟 나라의 법이었고, 5장 처형대의 아이를 데려가 살린 것도 빈 면이었다. 백 년 전 운명주를 다시 던져 세계를 구한 것도 빈 면의 아이였다.</p>
+  <p>그림 규칙(enemy-identity 4-7절): 빈 면 사람은 몸 한 곳에 무늬 없는 흰 사각 판(빈 면 표, 글자와 기호 없음)을 달고 주색은 무채색이다. 나머지는 사람마다 다르게 한다. 빈 면의 팔레트는 무채 4톤(잿빛 회색, 먹색, 철회, 백회)이고 m_1-m_4 가 한 톤씩 나눠 갖는다. 보스는 검은 몸과 둔한 벽돌 줄에 몸 한 곳의 큰 빈 면 표다. 빈 면이 원한을 부추겨 끌어들인 나라 사람은 자기 나라 그림 그대로이고 빈 면 표를 달지 않는다. 편은 위치(적 오른쪽)와 머리 위 막대의 붉은 테로 가른다. 적 쪽 전체에서 사람이 아닌 몸은 0-1이고, 확정 1은 m_4 연기 구슬 속 작은 연기 정령이다. 이 무채색은 「적은 운명 주사위가 없다」(03 541줄)를 「운명을 굴리지 않는 자들」로 설명한다.</p>
+
+  <p class="sh" id="vfpeople">빈 면의 사람들</p>
+  <p class="sub">원문에서 빈 면에 속하거나 빈 면 쪽으로 넘어간 이름 있는 사람을 장 순서로 모았다.</p>
+  <table>
+    <tr><th>사람</th><th>자리</th><th>빈 면에 선 까닭</th></tr>
+    <tr><td>m_4 처형대에서 사라진 아이</td><td>5장 처형대, 데모 적</td><td>정적 광장 처형대에서 빈 면이 데려가 살렸다</td></tr>
+    <tr><td>판주 금말</td><td>7장 보스(승부 사람)</td><td>빈 면에게서 흰 돌 주사위를 산 사람. 빈 면 소속은 아니다</td></tr>
+    <tr><td>사당 판지기 진덕</td><td>8장 보스</td><td>사십 년 숨겨 온 빈 면의 아이, 첫 빈 면 각성자</td></tr>
+    <tr><td>잘린뿔 가온</td><td>9장 부관(별뿔족)</td><td>운명주가 멈추면 다시는 뿔 사냥이 오지 않는다는 말</td></tr>
+    <tr><td>밤잔 주인 시월</td><td>10장 부관(홍아족)</td><td>다시는 성채로 쫓겨나지 않게 운명을 고정해 주겠다는 말</td></tr>
+    <tr><td>장부지기 엄돌</td><td>11장 부관(가시등족)</td><td>운명이 멈추면 아무도 먼저 치지 못해 갚음도 끝난다는 말</td></tr>
+    <tr><td>묘지기 하담</td><td>12장 부관(혼불족)</td><td>운명을 고정하면 묘지를 영원히 돌려받는다는 약속</td></tr>
+    <tr><td>빈 면의 손 끌손</td><td>13장 보스</td><td>빈 면의 아이로 태어난 딸을 정적 광장에서 잃음</td></tr>
+    <tr><td>네 문지기</td><td>14장 보스(시작 네 나라 수호자)</td><td>자기 나라 면이 영원히 위로 오게 고정해 준다는 말</td></tr>
+    <tr><td>온새미</td><td>16장 보스, 우두머리</td><td>백 년 동안 빈 면의 아이들이 죽는 것을 보아 옴</td></tr>
+    <tr><td>철갑의 고로</td><td>막 보스 MB09</td><td>빈 면으로 태어난 손녀를 따라 성문 밖으로 나감</td></tr>
+    <tr><td>정화의 시라누이</td><td>막 보스 MB10</td><td>찢은 둘째 줄을 끌손에게 건네고 넘어감</td></tr>
+  </table>
+
+  <p class="sh" id="demo">데모 적 6종</p>
+  <p>데모 적 6종은 이야기 안에 이렇게 놓인다. m_1-m_4 의 사연은 적 개성표 2차 설계(R-983, 사용자 2차 고르기 대기)를 따랐고, 보스 둘은 1차 확정(R-982)이다. 아래 생김새는 enemy-identity 6절 개성표의 사실이다. 이름은 03 7.1 임시 이름이고 별칭은 후보다.</p>
+  <div class="grid">
+    <div class="pr"><div class="src"><span class="badge guess">2차 고르기 대기</span></div><div class="name">m_1 떠돌이 싸움꾼 「종 없는 사내」</div><p class="gist">연환에서 태어났을 때 종을 치지 않고 이름도 적지 않은 사람(N1). 처음 자리를 준 빈 면에서 어느 빈 자리든 메운다. 40대 남, 보통 키에 통통, 약 6.5 등신. 산 종탑에서 떼어 온 큰 청동 종추 몽둥이를 땅에 세우고 기댄 둥근 등. 잿빛 회색에 녹슨 구리빛. 그을린 황갈 피부, 넓고 둥근 얼굴, 부러진 코, 지친 처진 눈. 울린 적 없는 종을 듣듯 차가운 쇠에 귀를 댄다.</p><div class="use">합류 빈 칸 채움, 스킬 없음</div></div>
+    <div class="pr"><div class="src"><span class="badge guess">2차 고르기 대기</span></div><div class="name">m_2 투석꾼 「꽝 세공사」</div><p class="gist">승부에서 「꽝」으로 섬에 보내졌다 돌아온 늙은 세공사. 7장 노름판의 무늬 없는 흰 돌 주사위를 깎은 손이다(N8, CH07). 60대 여, 작고 마름, 약 6.5 등신. 높은 뾰족 두건과 늘어진 긴 투석끈, 돌은 점 없는 흰 주사위. 먹색에 흐린 장미빛 손뜨개 목도리. 주름진 올리브 피부, 좁고 긴 얼굴, 매부리코. 흰 주사위를 눈앞에 들고 한쪽 눈을 가늘게 떠 살핀다.</p><div class="use">사거리 5, 방어 0</div></div>
+    <div class="pr"><div class="src"><span class="badge guess">2차 고르기 대기</span></div><div class="name">m_3 방패잡이 「칼받이」</div><p class="gist">일섬 결투 도장에서 연습 칼만 받아 온 빈 면의 아이. 결투는 한 합으로 끝나는 나라인데 눈 없는 아이는 칠 수 없어 한 번도 먼저 친 적이 없다(N4). 20대 여, 크고 육중, 약 7 등신, 적 가운데 미형 축. 칼자국 수백 개로 빽빽한 문짝만 한 나무 칼받이 판 방패. 철회에 바랜 연두 땀받이 머릿수건. 짙은 갈색 피부, 갸름한 계란형, 짧은 허쉬컷. 새 칼자국을 엄지로 차분히 쓸어 본다.</p><div class="use">체력 650, 방어 35</div></div>
+    <div class="pr"><div class="src"><span class="badge guess">2차 고르기 대기</span></div><div class="name">m_4 주술 견습 「처형대에서 사라진 아이」</div><p class="gist">5장 정적 광장 처형대에서 빈 면이 데려간 바로 그 아이다(CH05). 출신 나라 없는 빈 면의 아이, 9세 남, 작고 통통, 약 4.5 등신. 머리 두 배만 한 연기 구슬과 그 속 작은 연기 정령(적 쪽 특수 예외, 빛 점 눈). 백회에 빈 면 표 흰색뿐. 창백한 크림 피부, 주근깨. 두 손목에 잘린 처형 끈 끝이 늘어진 채 구슬을 끌어안고, 하나뿐인 친구인 연기 정령에게 이마를 대고 속삭인다.</p><div class="use">마나 60, 주술탄 200%</div></div>
+    <div class="pr"><div class="src"><span class="badge">확정 R-982</span></div><div class="name">boss_1 철갑의 고로 (MB09)</div><p class="gist">결계의 옛 성문지기 장군. 50대 남, 아주 크고 육중, 약 7.5 등신(덩치는 어깨와 상체 너비로). 위가 무거운 역삼각 판금, 머리만 한 두 건틀릿, 검정과 둔한 벽돌 줄, 가슴에 큰 빈 면 표. 붉은 구릿빛 피부, 아주 넓은 각진 턱, 흰 섞인 짧은 수염. 사연은 <a href="#mb">막 보스</a>에 있다.</p><div class="use">데모 b01 라운드 5</div></div>
+    <div class="pr"><div class="src"><span class="badge">확정 R-982</span></div><div class="name">boss_2 정화의 시라누이 (MB10)</div><p class="gist">정적 왕정의 옛 정화 사제. 70대 여, 크고 마름, 약 7.5 등신. 종처럼 퍼진 로브와 등 뒤 어깨보다 넓은 무늬 없는 원반(지워진 주사위 면). 검정과 흰, 둔한 벽돌 줄, 깃에 빈 면 표. 잿빛 창백 피부, 긴 달걀형 얼굴, 깊은 주름, 높은 광대. 체력 14000이 마른 노인 몸과 덜 맞는 것은 원반이 막아 준다는 사연으로 둔다.</p><div class="use">데모 b02 라운드 10</div></div>
+  </div>
+
+  <p class="sh" id="mb">막 보스 10종</p>
+  <p>막 보스는 라운드 5와 10에 무작위로 나온다(01:419). 나라 여덟마다 하나, 빈 면 둘이다. 모두 사람이다. 견제는 막 보스가 플레이어의 판을 어떻게 누르는지를 적은 것이다.</p>
+  <dl class="kv">
+    <dt>MB01</dt><dd><b>종장 울쇠</b>(1의 나라 연환). 큰 종을 껍질처럼 뒤집어쓰고 싸우는 늙은 종지기다. 귀가 먹어 종소리 대신 발바닥 떨림으로 적을 안다. 견제: 광역 피해를 절반만 받는 껍질.</dd>
+    <dt>MB02</dt><dd><b>안개 의원 무름</b>(2의 나라 잠식). 늪 안개에 약 기운을 삭히는 가루를 섞는 의원이다. 약값을 떼먹은 자들에게만 약이 듣지 않게 해 왔다. 견제: 주변의 회복 효과 감소.</dd>
+    <dt>MB03</dt><dd><b>잿날개</b>(3의 나라 결계, 밤의 성채). 잿빛 박쥐 날개 무늬 망토를 두른 홍아족 늙은 곡예사다. 성채 지붕에서 밤마다 줄에 매단 곡예단원을 성벽 안 먼 지붕으로 떨어뜨려 온 쫓겨난 옛 단장이다. 초안에서는 밤박쥐 특수 캐릭터였으나 사람으로 바꿨다. 견제: 먼 열에 부하를 떨어뜨림.</dd>
+    <dt>MB04</dt><dd><b>결투 청부꾼 홍단</b>(4의 나라 일섬). 상대 진영에서 가장 센 자 하나를 지목해 동그라미 결투장에 가두는 청부 검객이다. 이긴 상대의 칼끈만 모은다. 일섬에서는 진 쪽이 칼끈 한 가닥을 이긴 쪽에 준다. 견제: 가장 강한 아군 1기를 일정 시간 봉인.</dd>
+    <dt>MB05</dt><dd><b>뼈피리 오한</b>(5의 나라 권속). 쓰러진 동무 짐승의 숨을 뼈피리로 빨아들여 제 힘으로 삼는 떠돌이 몰이꾼이다. 권속 사람들도 그의 천막 근처에는 가지 않는다. 견제: 죽은 소환수를 흡수해 강해짐.</dd>
+    <dt>MB06</dt><dd><b>담금장 숯돌</b>(6의 나라 단련). 백 번 벼린 등딱지 갑옷을 입은 가시등족 담금질 장인이다. 갑옷에 떨어진 망치질을 하나하나 세며 자기를 칠 수 있는 쇠를 아직 못 만났다고 말한다. 초안의 바우를 빼고 새로 지은 사람이다. 견제: 광역 피해를 절반만 받는 껍질.</dd>
+    <dt>MB07</dt><dd><b>시종장 거꿀</b>(7의 나라 정적). 왕의 회중시계를 되감아 상처의 시간을 되돌리는 시종장이다. 되감을 때마다 제 머리가 한 올씩 하얗게 센다. 견제: 주기적으로 지속 피해 중첩 제거.</dd>
+    <dt>MB08</dt><dd><b>빚놀이꾼 금새</b>(8의 나라 승부). 상대의 가장 센 자를 빚 담보로 잡아 두는 운하의 빚놀이꾼이다. 담보를 돌려줄 때는 반드시 웃는다. 견제: 가장 강한 아군 1기를 일정 시간 봉인.</dd>
+    <dt>MB09</dt><dd><b>철갑의 고로</b>(빈 면, 3의 나라 결계 출신). 결계의 옛 성문지기 장군이다. 빈 면의 아이를 성문 밖으로 내보내고 문을 닫는 일을 서른 해 맡았는데, 손녀가 빈 면으로 태어나자 그 아이를 따라 성문 밖으로 나갔다. 그가 버리고 떠난 성문 자리를 옛 부관 겹돌이 이었고, 겹돌은 14장 네 문지기의 하나다. 위가 무거운 역삼각 판금과 머리만 한 두 건틀릿, 가슴에 큰 빈 면 표. 견제: 대상 지정 없는 피해 절반(무작위로 날아든 것이 고정된 갑옷에 미끄러짐), 지진.</dd>
+    <dt>MB10</dt><dd><b>정화의 시라누이</b>(빈 면, 7의 나라 정적 출신). 정적 왕정의 옛 정화 사제다. 처형 앞에 아이 이마를 흰 천으로 닦아 「정화」하는 일을 사십 년 했고, 사십 년 전 젊은 사제 시절 왕정의 명으로 처형 법 원본의 둘째 줄을 찢은 손이다. 그 줄을 끌손에게 건네고 빈 면으로 넘어갔다. 6장 찢긴 자리 옆의 정화 사제 인장이 그의 실마리다. 등 뒤의 무늬 없는 큰 원반(지워진 주사위 면)이 마른 몸을 막아 준다. 견제: 8초마다 독 지움, 봉인.</dd>
+  </dl>
+</section>
+
+<section id="nation">
+  <div class="kicker">07 / 나라 8개</div>
+  <h2>나라 8개</h2>
+  <p>종족은 모든 나라에 섞여 산다(WD-1 6장). 나라는 무늬, 소재, 옷으로 읽히고, 같은 나라 사람끼리는 「사람 개성 규칙」의 다섯 가지(실루엣, 체형과 나이, 간판 하나 과장, 주색과 포인트 색, 피부와 얼굴)로 가른다. 색은 방향만 적고 값은 그림 단위가 정한다. 너울족과 깃바람족은 5-8의 나라에만 산다. 나라 이름은 한자어 두 글자 묶음이고 모두 임시다.</p>
+
+  <p class="sh" id="n1">N1 연환 (1의 면)</p>
+  <dl class="kv">
+    <dt>면과 기제</dt><dd>1의 면, 연쇄(튕김). 한 번 울린 것은 멈추지 않는다.</dd>
+    <dt>땅과 생활</dt><dd>봉우리마다 종탑이 선 산악국이다. 소식은 종소리로 봉우리에서 봉우리로 하루 만에 나라 끝까지 가고, 광산과 산양 치기로 먹고산다.</dd>
+    <dt>관습</dt><dd>아이가 태어나면 종을 한 번 치고 그 울림이 닿은 봉우리 수를 아이의 첫 복으로 센다. 빈 면의 아이에게는 종을 치지 않고 이름도 적지 않는다.</dd>
+    <dt>옷과 색</dt><dd>노랑 방향. 고리가 이어진 사슬 무늬, 놋쇠 방울 단추, 산바람 막는 두꺼운 어깨 망토.</dd>
+    <dt>다른 나라와</dt><dd>잠식과는 쇠와 약초를 바꾸는 오랜 이웃이고, 일섬과는 해마다 종 하나 칼 하나로 겨루는 결투 축제를 연다.</dd>
+    <dt>이야기 자리</dt><dd>한새벽의 고향, 1장 앞 장면, 14장 종지기장 울대, 막 보스 MB01 종장 울쇠. 데모 적 m_1 「종 없는 사내」가 이 나라에서 종을 받지 못한 사람이다.</dd>
+  </dl>
+
+  <p class="sh" id="n2">N2 잠식 (2의 면)</p>
+  <dl class="kv">
+    <dt>면과 기제</dt><dd>2의 면, 지속 피해(독 중첩). 천천히 스미는 것이 끝내 이긴다.</dd>
+    <dt>땅과 생활</dt><dd>안개 늪 위 장대 마을의 약초국이다. 길은 아침마다 물높이에 따라 바뀌어 배로 다니고, 약초와 버섯을 길러 약을 판다.</dd>
+    <dt>관습</dt><dd>산파가 아이 손등에 늪 먹물로 받은 눈을 찍는다. 약값은 늦게 갚을수록 조금씩 불어난다는 「스밈 셈」을 믿고, 빈 면의 아이는 안개 속 섬에 두고 돌아보지 않는다.</dd>
+    <dt>옷과 색</dt><dd>탁한 초록 방향. 겹겹이 두른 얇은 천, 허리의 약초 주머니, 고무 장화, 손등의 눈 도장.</dd>
+    <dt>다른 나라와</dt><dd>홍아족 이웃에게 생기 탕약을 팔아 밤의 성채와 사이가 좋고, 결계와는 약값 빚으로 늘 말다툼을 한다.</dd>
+    <dt>이야기 자리</dt><dd>오다래가 자란 곳, 13장 손등 도장(늪물로 씻김), 14장 약당 할미 이끼네, 막 보스 MB02 안개 의원 무름.</dd>
+  </dl>
+
+  <p class="sh" id="n3">N3 결계 (3의 면)</p>
+  <dl class="kv">
+    <dt>면과 기제</dt><dd>3의 면, 보호막. 지킨 만큼 칠 수 있다.</dd>
+    <dt>땅과 생활</dt><dd>성벽이 세 겹인 요새국이다. 집도 벽 안의 벽에 지어 이웃과 벽을 나눠 쓰고, 성벽 밖 밤 땅에는 홍아족이 가장 많이 모여 사는 밤의 성채가 있다.</dd>
+    <dt>관습</dt><dd>문지방을 넘을 때 손바닥으로 벽을 두 번 두드린다. 성년식에 제 손으로 다듬은 돌 하나를 성벽에 끼우고, 빈 면의 아이는 성문 밖으로 내보내고 문을 닫는다.</dd>
+    <dt>옷과 색</dt><dd>파랑 방향. 두꺼운 누빔 옷, 방패꼴 가슴판, 겹친 네모 무늬.</dd>
+    <dt>다른 나라와</dt><dd>일섬과는 서로 「창과 방패」라 놀리며 결투가 잦고, 밤의 성채 일로 홍아족과 원한이 깊다.</dd>
+    <dt>이야기 자리</dt><dd>구슬해의 고향, 10장 밤의 성채, 12장 성벽 위 판, 14장 성문장 겹돌, 막 보스 MB03 잿날개, 빈 면 막 보스 MB09 철갑의 고로의 옛 성문.</dd>
+  </dl>
+
+  <p class="sh" id="n4">N4 일섬 (4의 면)</p>
+  <dl class="kv">
+    <dt>면과 기제</dt><dd>4의 면, 치명타. 단 한 번이면 된다.</dd>
+    <dt>땅과 생활</dt><dd>대나무 숲과 바닷가 절벽의 무사국이다. 마을마다 도장이 있고 아이들은 나무칼을 휘두르며 아침을 연다.</dd>
+    <dt>관습</dt><dd>결투는 한 합으로 끝내고, 진 쪽은 칼끈 한 가닥을 이긴 쪽에 준다. 칼끈을 많이 땋은 사람이 어른 대접을 받고, 결투 심판은 대대로 가시등족이 맡는다.</dd>
+    <dt>옷과 색</dt><dd>빨강 방향. 소매 짧은 도복, 여러 가닥으로 땋은 칼끈, 붉은 칼집.</dd>
+    <dt>다른 나라와</dt><dd>연환 결투 축제의 맞수이고, 결계와는 창과 방패.</dd>
+    <dt>이야기 자리</dt><dd>강무진의 고향, 11장 결투장, 14장 칼집지기 홍매, 막 보스 MB04 결투 청부꾼 홍단. 데모 적 m_3 「칼받이」가 이 나라 도장에서 자랐다.</dd>
+  </dl>
+
+  <p class="sh" id="n5">N5 권속 (5의 면)</p>
+  <dl class="kv">
+    <dt>면과 기제</dt><dd>5의 면, 소환. 혼자가 아니다.</dd>
+    <dt>땅과 생활</dt><dd>끝없는 초원의 유목국이다. 천막 마을이 철마다 옮겨 다니고 사람마다 평생을 함께하는 짐승 동무가 하나씩 있다.</dd>
+    <dt>관습</dt><dd>열 살이 되면 들에 나가 처음 따라오는 짐승을 동무로 삼는다. 죽은 동무의 이름은 휘파람 가락으로 지어 불러 남긴다.</dd>
+    <dt>옷과 색</dt><dd>연두 방향. 털 조끼, 목에 건 휘파람 피리, 짐승 털로 땋은 허리띠.</dd>
+    <dt>다른 나라와</dt><dd>사당 새김이 지워진 것을 남의 짓으로 알고 시작 네 나라로 사냥을 내려와 1부의 적이 된다.</dd>
+    <dt>너울과 깃바람</dt><dd>깃바람족은 철새 길을 따라 천막 마을과 함께 옮겨 다니며 연을 날려 날씨를 읽고, 너울족은 초원 한가운데 소금 호수에 배를 띄우고 산다.</dd>
+    <dt>이야기 자리</dt><dd>1-2장 영입, 백두렁의 고향(9장 천막 마을), 막 보스 MB05 뼈피리 오한.</dd>
+  </dl>
+
+  <p class="sh" id="n6">N6 단련 (6의 면)</p>
+  <dl class="kv">
+    <dt>면과 기제</dt><dd>6의 면, 성장. 오늘보다 내일.</dd>
+    <dt>땅과 생활</dt><dd>용광로가 쉬지 않는 대장간 골짜기다. 집마다 화덕과 모루가 있고, 여덟 사당의 주사위를 모두 이 나라 각수 길드가 새겼다.</dd>
+    <dt>관습</dt><dd>해마다 같은 날 같은 칼을 다시 벼려 얼마나 늘었는지 잰다. 새김을 맡긴 사람은 각수 앞에서 제 이름을 세 번 말한다.</dd>
+    <dt>옷과 색</dt><dd>주황 방향. 그을린 가죽 앞치마, 팔 토시, 망치 자국 무늬.</dd>
+    <dt>다른 나라와</dt><dd>모든 나라에 쇠를 팔아 어느 편에도 서지 않아 왔다.</dd>
+    <dt>너울과 깃바람</dt><dd>너울족은 담금질 물을 다루는 물 장인으로 살고, 깃바람족은 풀무와 바람 굴뚝을 맡는다.</dd>
+    <dt>이야기 자리</dt><dd>3-4장 영입, 도은솔의 고향, 3장 바우, 13장 끌손의 옛 길드, 막 보스 MB06 담금장 숯돌.</dd>
+  </dl>
+
+  <p class="sh" id="n7">N7 정적 (7의 면)</p>
+  <dl class="kv">
+    <dt>면과 기제</dt><dd>7의 면, 제어. 흐름을 쥔 자가 이긴다.</dd>
+    <dt>땅과 생활</dt><dd>서리 내린 북쪽 왕정이다. 수도 한가운데 시계탑이 서 있고 사람들의 하루는 왕이 정한 시각표대로 움직인다.</dd>
+    <dt>관습</dt><dd>정오 종이 울리면 모두 함께 숨을 멈추는 「멈춤의 한 숨」을 지킨다. 빈 면의 아이 처형도 정한 날 정한 시각에 광장에서 하고, 처형 앞에는 정화 사제가 아이 이마를 흰 천으로 닦는다.</dd>
+    <dt>옷과 색</dt><dd>흰빛 청록 방향. 깃이 높은 외투, 회중시계, 시곗바늘 무늬.</dd>
+    <dt>다른 나라와</dt><dd>다른 나라들을 시각과 법으로 묶으려 해 연합을 자주 이끌고, 처형 법을 가장 굳게 지킨다. 처형 법의 원본이 백 년 전 이 나라 사당에 처음 적혔고, 사십 년 전 이 나라 왕정의 명으로 그 둘째 줄이 찢겼다(1절).</dd>
+    <dt>너울과 깃바람</dt><dd>너울족은 얼어붙은 항구에서 얼음 밑 고기를 잡고, 깃바람족은 시계탑 꼭대기의 바람 깃발을 지키다 밀려났다.</dd>
+    <dt>이야기 자리</dt><dd>5-6장 영입, 모아름의 고향, 5장 광장 처형, 6장 찢긴 기록, 막 보스 MB07 시종장 거꿀, 빈 면 막 보스 MB10 정화의 시라누이의 옛 사제직. 끌손이 딸을 잃은 광장도 이 나라에 있다.</dd>
+  </dl>
+
+  <p class="sh" id="n8">N8 승부 (8의 면)</p>
+  <dl class="kv">
+    <dt>면과 기제</dt><dd>8의 면, 도박. 크게 걸어 크게 딴다.</dd>
+    <dt>땅과 생활</dt><dd>가장 큰 눈을 받드는 항구 도시국이다. 운하마다 노름판이 서고 나라 살림의 큰일도 판돈으로 정한다.</dd>
+    <dt>관습</dt><dd>아이 이름을 주사위로 고르고 혼인 약속도 내기로 맺는다. 빈 면의 아이는 판에 걸 수 없는 「꽝」이라 부르며 섬으로 가는 배에 태워 보낸다.</dd>
+    <dt>옷과 색</dt><dd>금빛 남색 방향. 금실 수놓은 조끼, 주사위 눈 단추, 귀에 건 작은 주사위.</dd>
+    <dt>다른 나라와</dt><dd>모든 나라와 빚과 내기로 얽혀 있어 임시 동맹의 회의 자리가 된다.</dd>
+    <dt>너울과 깃바람</dt><dd>너울족은 운하 뱃사공과 진주 노름꾼으로 살고, 깃바람족은 높은 지붕에서 내기 연싸움을 한다.</dd>
+    <dt>이야기 자리</dt><dd>7-8장 영입, 곽한수의 고향, 7장 몽돌, 8장 첫 빈 면 각성자, 막 보스 MB08 빚놀이꾼 금새. 데모 적 m_2 「꽝 세공사」가 이 나라에서 섬으로 보내졌다 돌아왔다.</dd>
+  </dl>
+</section>
+
+<section id="race">
+  <div class="kicker">08 / 종족 6</div>
+  <h2>종족 6</h2>
+  <p>종족은 나라를 가로지르는 민족과 문화다. 유닛 대부분은 사람이고, 동물과 정령 모습은 종족마다 1-2명인 특수 캐릭터뿐이다. 별뿔족, 홍아족, 가시등족, 혼불족의 특수 캐릭터는 CI-5 확정 명단의 특수 그림을 쓴다. 길잡이 초롱(혼불족)과 너울족, 깃바람족의 특수 캐릭터는 그림이 아직 없다. 3부 9-12장은 앞의 네 종족의 원한을 하나씩 되짚는다. 종족 안 주색 팔레트(char-identity CI-5 2차)는 종족 공통 표지 색을 그대로 두고 몸의 주색을 캐릭터마다 네 갈래 가운데 하나로 나눠 준다.</p>
+
+  <p class="sh" id="sa">s_a 별뿔족</p>
+  <dl class="kv">
+    <dt>민족으로서</dt><dd>별을 읽는 사람들이다. 말끝을 올려 묻는 말씨, 별자리를 수놓은 띠와 머리의 작은 뿔이나 별 결정 장식, 별 관측과 약초 채집으로 살고, 뿔은 큰 던지기 때 흩어진 빛 조각이라는 믿음을 지닌다.</dd>
+    <dt>사는 곳</dt><dd>여덟 나라 모두. 연환의 산 마을과 정적의 별 관측소에 많다.</dd>
+    <dt>관습</dt><dd>아이가 태어난 밤 별 하나에 이름을 붙이고, 그 별이 지는 계절마다 결정 장식을 새로 단다.</dd>
+    <dt>원한</dt><dd>뿔이 값비싼 마력 결정이라 대대로 다른 종족에게 사냥당했다(R-204). 9장 부관 잘린뿔 가온의 상처다.</dd>
+    <dt>특수 캐릭터</dt><dd>흰별(이끼나무지기, ci5c_a3): 등에 이끼 정원을 지고 가지 뿔에 별 열매를 단 늙은 나무 짐승, 별 관측소 숲을 지켜 온 조력자. 9장 앞 장면.</dd>
+    <dt>색</dt><dd>공통 표지 색은 하늘색 별 결정과 흰 별점. 주색 갈래는 녹슨 주황과 가을 빨강, 이끼 녹과 회록, 밤하늘 남보라, 꿀빛 금색과 크림.</dd>
+    <dt>사람</dt><dd>지휘관 한새벽(연환), 모아름(정적), 부관 가온.</dd>
+  </dl>
+
+  <p class="sh" id="sb">s_b 홍아족</p>
+  <dl class="kv">
+    <dt>민족으로서</dt><dd>밤의 사람들이다. 낮게 깔린 목소리와 「좋은 밤」 인사, 와인빛 안감 망토와 가슴의 진홍 생기병, 밤 장터와 곡예단과 떠돌이 악사로 살고, 생기 탕약을 이웃에게서 사서 몸이 식지 않게 한다.</dd>
+    <dt>사는 곳</dt><dd>여덟 나라의 밤 거리. 가장 큰 무리는 결계 성벽 밖 밤의 성채.</dd>
+    <dt>관습</dt><dd>해 질 녘 잔을 들어 「오늘 밤도 따뜻하게」라고 말하고, 생기를 나눠 준 사람의 이름을 병에 새긴다.</dd>
+    <dt>원한</dt><dd>남의 생기를 마셔야 몸이 식지 않아, 빼앗길까 두려워한 다른 종족이 그들을 밤의 성채로 몰아냈다(R-205). 10장 부관 시월의 상처다.</dd>
+    <dt>특수 캐릭터</dt><dd>달무리(부엉이단장, ci5c_b3): 밤의 성채 곡예단의 단장, 10장 앞 장면. 몽실(풍선 박쥐, ci5i_bt3): 달무리 곡예단의 막내, 10장 앞 장면.</dd>
+    <dt>색</dt><dd>공통 표지 색은 진홍 생기병, 와인빛 막과 안감. 주색 갈래는 먹색과 은, 남보라와 은청, 크림과 금, 짙은 청록과 겨자 금.</dd>
+    <dt>사람</dt><dd>지휘관 오다래(잠식), 구슬해(밤의 성채), 부관 시월, 막 보스 잿날개.</dd>
+  </dl>
+
+  <p class="sh" id="sc">s_c 가시등족</p>
+  <dl class="kv">
+    <dt>민족으로서</dt><dd>다부진 사람들이다. 짧고 무뚝뚝한 말씨, 비늘 갑옷과 등딱지 등짐과 가시 박은 장갑, 결투 심판과 문지기와 짐꾼으로 살고, 갚음 장부를 집안마다 대대로 물려받는다.</dd>
+    <dt>사는 곳</dt><dd>여덟 나라 모두. 일섬과 결계의 결투장 둘레에 많다.</dd>
+    <dt>관습</dt><dd>갚은 날에 장부의 그 줄을 붉게 긋고, 다 그은 장부는 아이 첫돌에 태워 새 장부를 편다.</dd>
+    <dt>원한</dt><dd>「먼저 치지 않되 맞으면 반드시 갚는다」는 율법 때문에 받은 상처를 대를 이어 갚는 싸움이 끊이지 않는다(R-206). 11장 부관 엄돌의 상처다.</dd>
+    <dt>특수 캐릭터</dt><dd>바우(가시성채 짐승, ci5d_c3): 단련 대장간 거리에서 백 년 동안 모루 노릇을 해 온 늙은 짐승, 등에 떨어진 망치질을 하나하나 기억한다. 3장 앞 장면.</dd>
+    <dt>색</dt><dd>공통 표지는 몸 절반 이상의 등딱지, 비늘, 가시. 주색 갈래는 이끼 녹과 청동, 사암 금빛과 황토, 청회 돌빛과 녹청, 적토 테라코타.</dd>
+    <dt>사람</dt><dd>지휘관 강무진(일섬), 백두렁(권속), 부관 엄돌, 막 보스 담금장 숯돌.</dd>
+  </dl>
+
+  <p class="sh" id="sd">s_d 혼불족</p>
+  <dl class="kv">
+    <dt>민족으로서</dt><dd>조용한 사람들이다. 끝까지 높임말을 지키는 말씨, 창호지 초롱과 놋쇠 등잔, 장례를 돕고 밤길을 안내하는 일로 살고, 넋불이 다시 던지기의 길잡이가 된다고 믿는다.</dd>
+    <dt>사는 곳</dt><dd>여덟 나라 모두. 땅을 빼앗겨 대부분 셋방과 길 위에서 산다.</dd>
+    <dt>관습</dt><dd>쓰러진 동료의 넋불을 초롱에 거두어 함께 걷고, 한 해가 지나면 바람 좋은 날 놓아 보낸다.</dd>
+    <dt>원한</dt><dd>죽은 이의 넋을 거둔다고 꺼린 다른 종족이 그들의 묘지와 땅을 빼앗아 왔다(R-207). 12장 부관 하담의 상처다.</dd>
+    <dt>특수 캐릭터</dt><dd>길잡이 초롱(등불 정령): 던지는 자가 쓰러질 때마다 그 장의 처음 자리를 비추는 조력자, 15장 앞 장면에서 말한다. 그림은 아직 없다. 돌등(석등 거인, ci5c_d3): 빼앗긴 묘지 어귀를 지키던 석등, 12장.</dd>
+    <dt>색</dt><dd>공통 표지 색은 청록 넋불. 주색 갈래는 먹 남색, 바랜 크림 종이와 주홍, 이끼 낀 회색 돌, 놋쇠 금빛.</dd>
+    <dt>사람</dt><dd>지휘관 도은솔(단련), 곽한수(승부), 부관 하담.</dd>
+  </dl>
+
+  <p class="sh" id="se">s_e 너울족</p>
+  <dl class="kv">
+    <dt>민족으로서</dt><dd>바다 사람들이다. 끝말을 한 번 되풀이하는 말씨, 진주 장식과 물방울을 담은 유리 목걸이, 뱃일과 잠수와 진주 캐기로 살고, 쌍둥이를 큰 복으로 여긴다.</dd>
+    <dt>사는 곳</dt><dd>5-8의 나라 물가. 권속의 소금 호수, 단련의 담금질 물터, 정적의 언 항구, 승부의 운하.</dd>
+    <dt>관습</dt><dd>아이가 태어나면 태어난 날의 물 한 방울을 유리병에 담아 평생 목에 건다.</dd>
+    <dt>원한</dt><dd>진주를 노린 승부의 노름꾼들에게 바닷가 마을을 빚 담보로 잃었다. 초안 후보를 그대로 썼다.</dd>
+    <dt>특수 캐릭터</dt><dd>몽돌(해달): 승부 운하의 뱃사공 조력자, 7장 앞 장면. 그림은 아직 없다.</dd>
+    <dt>이름</dt><dd>초안의 물방울족을 CI-4 확정 이름 너울족으로 바꿨다(2026-12-10).</dd>
+  </dl>
+
+  <p class="sh" id="sf">s_f 깃바람족</p>
+  <dl class="kv">
+    <dt>민족으로서</dt><dd>하늘 사람들이다. 휘파람이 섞인 말씨, 머리의 긴 깃 장식 한 쌍과 바람 소용돌이 무늬 천, 연과 풍차와 날씨 읽기로 살고, 웅크렸다 활짝 펴는 바람맞이 춤을 춘다.</dd>
+    <dt>사는 곳</dt><dd>5-8의 나라 높은 곳. 권속의 철새 길, 단련의 바람 굴뚝, 정적의 시계탑 꼭대기, 승부의 높은 지붕.</dd>
+    <dt>관습</dt><dd>성년이 되면 제 손으로 만든 연을 처음 바람에 띄우고 줄을 끊어 보낸다.</dd>
+    <dt>원한</dt><dd>정적 왕정이 바람 깃발 탑을 시계탑으로 바꾸며 높은 곳에서 밀려났다. 초안 후보를 그대로 썼다.</dd>
+    <dt>특수 캐릭터</dt><dd>높새(바람 새): 빈 면이 모이는 곳을 알려 주는 조력자, 8장 뒤 장면. 그림은 아직 없다.</dd>
+  </dl>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 너울족과 깃바람족의 원한은 3부 9-12장처럼 부관 한 명의 장으로 되짚어지지 않는다. 두 종족은 영입할 네 나라에만 살고, 본편에서는 7장 몽돌과 8장 높새가 조력자로 나올 뿐이다. 초안에는 두 종족을 모든 나라에 두면 원한을 13장 앞 장면에 한 줄씩 넣는 갈래가 있었으나 완성본은 그 갈래를 고르지 않았다.</p>
+</section>
+
+<section id="ending">
+  <div class="kicker">09 / 결말</div>
+  <h2>결말: 큰 던지기의 날과 그 뒤</h2>
+  <p class="sh">운명주 위의 온새미</p>
+  <p>큰 던지기의 날, 운명주는 한 면만 남기고 모두 하얗게 깎여 있다. 7장 노름판 주사위의 무게추 자리에 박혀 있던 무늬 없는 흰 돌처럼, 운명주도 끌손의 끌로 같은 방식으로 깎여 온 것이다. 온새미가 그 위에 앉아 있고, 여덟 나라의 사신들이 사당 계단 아래에서 숨을 죽이고 올려다본다. 8장에서 큰 던지기까지만 임시 동맹을 맺은 그 사신들이다.</p>
+  <p>온새미가 말한다. 「백 년 전 이걸 다시 던진 게 나였다. 그 값으로 너희는 우리를 죽였지.」 그는 백 년 전 멈춘 운명주를 다시 던진 첫 던지는 자가 자기였고, 그 대가로 여덟 나라가 빈 면의 아이를 죽이는 법을 만들었다고 말한다. 그리고 빈 면의 말을 되풀이한다. 「한 번만 멈추면 아무도 버려지지 않는다.」</p>
+  <p class="sh">다시 던지기</p>
+  <p>던지는 자들은 깎인 면을 깨고 운명주를 다시 던진다. 깎인 면이 깨져 나가고 새벽이 종을 치듯 운명주를 다시 던진다. 주사위가 구르는 동안 여덟 나라 사람들과 빈 면의 아이들이 같은 하늘을 올려다보고, 온새미의 손에 남은 흰 조각 위로 처음으로 그림자가 진다.</p>
+  <p>주사위가 멈춘 뒤 어느 면이 위로 왔는지는 아무도 말하지 않는다.</p>
+  <p class="sh">여덟 나라가 바꾸는 것</p>
+  <p>여덟 나라는 큰 던지기를 백 년에 한 번이 아니라 해마다 열기로 한다. 빈 면의 아이를 「아직 던지지 않은 아이」로 부르며 처형 법을 거둔다. 정적 사당의 기록에는 찢긴 둘째 줄이 다시 적힌다.</p>
+  <p class="sh">남은 두 사람</p>
+  <p>온새미는 깨진 흰 조각 하나를 쥔 채 백 년 만에 처음으로 나이를 먹기 시작한다. 다래는 손등에 아무 도장도 그리지 않은 채 장터로 돌아간다.</p>
+  <p class="sh">이 결말을 고른 까닭</p>
+  <p>원문 10절은 희망 결말(처형 법을 거둠)을 골랐다. 07:11 「세계는 어둡고 손맛은 가볍다」와 소년만화 결(01:687)에 맞고, 반복 플레이(다시 던지기)가 이기는 이야기로 닫히기 때문이다. 초안에 있던 쓴 결말은 처형 법이 남고 던지는 자들이 빈 면의 아이들을 데리고 여덟 나라의 지도 밖으로 떠나는 것이었고, 완성본에서는 뺐다.</p>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 결말의 몇 장면은 앞의 장과 짝을 이룬다. 해마다 여는 큰 던지기는 「멈추면 아무도 버려지지 않는다」는 빈 면의 말에, 멈추지 않고 더 자주 던지는 쪽으로 답하는 것으로 읽힌다. 「아직 던지지 않은 아이」라는 새 이름은 눈이 없는 아이를 버려진 아이가 아니라 아직 굴리지 않은 아이로 바꿔 부르는 말이다. 흰 조각 위로 처음 그림자가 지는 장면과 온새미가 처음 나이를 먹는 장면은, 늙지 않던 그의 몸이 다시 구르는 시간 안으로 돌아오는 것으로 읽힌다. 원문은 이 짝들을 설명하지 않고 장면만 적었다.</p>
+</section>
+
+<section id="truth">
+  <div class="kicker">10 / 숨은 진실</div>
+  <h2>숨은 진실: 찢긴 둘째 줄과 온새미의 정체</h2>
+  <p class="sh">처형 법의 두 줄</p>
+  <p>처형 법의 원본은 백 년 전 정적 사당에 처음 적혔다. 첫 줄은 「빈 면의 아이가 주사위를 멈추었다」이고, 다음 줄은 「멈춘 주사위를 다시 던진 것도 빈 면의 아이였다」이다. 다른 일곱 나라는 첫 줄만 옮겨 적어 저마다의 법을 세웠다. 그래서 여덟 나라가 배운 이야기는 첫 줄 한 줄뿐이다. 원문 10절은 이것을 처형 법의 반쪽 진실(R-381)이라 부른다. 07-world의 옛 설정에서도 처형 법은 「반쪽짜리 진실」이었다(07 1절).</p>
+  <p class="sh">둘째 줄이 지나온 길</p>
+  <table>
+    <tr><th>때</th><th>일</th><th>원문 자리</th></tr>
+    <tr><td>백 년 전</td><td>운명주가 멈춘다. 빈 면의 아이 온새미가 멈춘 운명주를 다시 던져 세계를 구하고, 그날 처형을 피한다. 처형 법 원본이 정적 사당에 두 줄로 적히고, 일곱 나라는 첫 줄만 옮긴다.</td><td>1절, 5.1 회색 지대, CH16</td></tr>
+    <tr><td>사십 년 전</td><td>정적 왕정의 명으로 젊은 정화 사제 시라누이가 원본의 둘째 줄을 찢는다. 그 뒤로 그 줄을 읽은 사람은 없다.</td><td>1절, MB10</td></tr>
+    <tr><td>그 뒤</td><td>시라누이는 처형 앞에 아이 이마를 닦는 일을 사십 년 하다가, 찢은 줄을 끌손에게 건네고 빈 면으로 넘어간다.</td><td>MB10, CH13</td></tr>
+    <tr><td>열 해 전</td><td>단련 각수 길드의 끌 하나가 사라진다. 끌손은 딸을 정적 광장에서 잃은 뒤 그 끌로 운명주를 깎아 왔다.</td><td>CH03, CH13</td></tr>
+    <tr><td>6장</td><td>일행이 정적 사당 기록에서 첫 문장 다음 줄이 찢겨 나간 것을 보고, 찢긴 자리 옆의 정화 사제 인장을 본다.</td><td>CH06</td></tr>
+    <tr><td>13장</td><td>끌손이 쓰러진 자리의 연장통에서 도은솔이 찢긴 조각을 찾아 읽는다: 「멈춘 주사위를 다시 던진 것도 빈 면의 아이였다.」</td><td>CH13</td></tr>
+    <tr><td>16장</td><td>온새미가 그 아이가 자기였다고 밝힌다.</td><td>CH16</td></tr>
+    <tr><td>결말</td><td>정적 사당의 기록에 찢긴 둘째 줄이 다시 적힌다.</td><td>2.5</td></tr>
+  </table>
+  <p class="sh">온새미의 정체</p>
+  <p>온새미는 빈 면의 우두머리다. 백 년 전 멈춘 운명주를 다시 던진 첫 던지는 자이자 그날 처형을 피한 빈 면의 아이다. 늙지 않는 몸으로 백 년 동안 빈 면의 아이들이 죽는 것을 보아 와 이번에는 운명을 멈추려 한다. 세계를 구한 사람이 자기와 같은 아이들을 죽이는 법의 까닭이 되었고, 그 법을 끝내려고 이번에는 자기가 다시 던졌던 운명주를 멈추려 하는 것이다.</p>
+  <p>원문 10절은 이 설정을 고른 까닭을 이렇게 적었다. 초안은 「다음 줄이 찢겨 나갔다」에서 끝나 줄거리가 닫히지 않았다. 둘째 줄을 13장에서 되찾고 16장에서 온새미가 그 아이였다고 밝혀, 처형 법의 반쪽 진실(R-381)과 던지는 자의 기원이 한 번에 닫힌다. 또 「늙지 않는 몸」과 「깨진 조각을 쥐고 나이를 먹기 시작함」의 까닭이 선다. 초안의 온새미는 「백 년 전 운명주를 멈춰 세우려다 재앙을 부른 빈 면 무리의 마지막 사람이자 그날 처형을 피한 아이, 늙지 않는 몸으로 운명이 멈출 날만 기다려 왔다」였고, 완성본은 그를 첫 던지는 자로 바꿨다.</p>
+  <p><span class="badge guess">(풀어 쓴 부분)</span> 온새미가 첫 던지는 자라면, 쓰러져도 그 장의 처음에서 다시 깨어나는 던지는 자들의 힘이 그에게서 시작되었다고 읽을 수 있다. 원문은 「던지는 자의 기원이 닫힌다」고만 적었고, 그 힘이 어떻게 다른 사람에게 이어지는지, 온새미가 왜 늙지 않는지, 백 년 전 운명주가 왜 멈추었는지는 적지 않았다.</p>
+</section>
+
+<section id="art">
+  <div class="kicker">11 / 부록</div>
+  <h2>그림과 맞물림</h2>
+  <p>지휘관 8명과 막 보스 10명은 모두 사람이다. 장 보스 16(14장 네 문지기 포함 19명)은 15장 버린 판(던지는 자들의 그림자)만 빼고 모두 사람이다. 이름 있는 특수 캐릭터 8명(흰별, 달무리, 몽실, 바우, 길잡이 초롱, 돌등, 몽돌, 높새)은 모두 조력자나 배경이다. 적 쪽 사람이 아닌 몸은 버린 판과 enemy-identity 5절의 특수 예외(m_4 구슬 속 연기 정령, 확정 1)뿐이고, 1-2장 들개 떼처럼 이름 없는 짐승 무리는 사람이 부리는 배경이다.</p>
+  <p>사람 일러스트 비율은 약 3-7.5 등신이고, 적 일러스트는 4.5-7.5 등신이다(R-957). 모든 인물은 일러스트(카드, 초상, 도감, 이야기 그림)와 판 위 3D 모형을 따로 둔다. 판 위 3D 와 3면도는 SD 약 2.5 등신이고 얼굴과 간판을 둘이 같게 한다(R-957, R-38). 일러스트는 나중 작업일 수 있다.</p>
+  <p>흔한 NPC 금지(CI-5 14차): 장 보스와 막 보스를 그릴 때 직업과 체형만으로 끝내지 않고 이야기의 사연에서 나온 간판 한 방(노가람의 휘파람과 들개 떼, 고단의 회중시계, 끌손의 끌, 시라누이의 원반)을 행동으로 보인다.</p>
+  <p>이야기 그림 수량 근거는 장 앞뒤 장면 32(16장 x 2)와 이야기 조각 64(8명 x 8)다.</p>
+</section>
+
+<section id="names">
+  <div class="kicker">12 / 부록</div>
+  <h2>이름</h2>
+  <p>모든 이름은 임시다. 나라는 한자어 두 글자 묶음, 사람은 우리말 이름이다. 예외로 철갑의 고로와 정화의 시라누이는 03 7.1 임시 이름을 그대로 둔다(적 개성표 답). 완성본에서 새로 지은 이름은 달무리, 몽실, 돌등, 숯돌이고 저장소 안 겹침은 없다(<code>grep -rl</code> docs, crates). 나머지 이름의 출처와 겹침 확인은 초안 8.1절을 따른다. 유명 작품과의 겹침은 아직 확인하지 않았다. 종족 이름 가운데 별뿔족, 홍아족, 가시등족, 혼불족은 R-204부터 R-207 사용자 확정이고, 너울족과 깃바람족은 CI-4 확정이다. 세계 이름 팔면계, 큰 주사위 운명주, 적 세력 빈 면, 지휘관을 부르는 말 던지는 자는 WD-1 8장 후보 그대로다.</p>
+</section>
+
+<section id="picks">
+  <div class="kicker">13 / 부록</div>
+  <h2>고른 권장과 이유 (59항목)</h2>
+  <p>초안 59항목(전제 갈래 P1-P5, 줄거리 S1-S5, 16장, 지휘관 8, 적 VF와 MB01-MB10, 나라 8, 종족 6)의 고름이다. 「초안 그대로」는 초안 본문 갈래를 골랐다는 뜻이다. 원문 10절 표를 그대로 옮겼다.</p>
+  <table>
+    <tr><th>항목</th><th>고름</th><th>이유</th></tr>
+    <tr><td>P1 왕국 수</td><td>8</td><td>R-377(왕국 8)과 WD-1 1안, 주사위 여덟 면과 나라가 하나씩 맞는다</td></tr>
+    <tr><td>P2 종족 수</td><td>넷에 너울족, 깃바람족을 5-8의 나라에만</td><td>CI-4 사용자 위임 확정(2026-12-10, 이름과 5-8 배치). 시작 네 나라 이야기를 그대로 두고 영입 나라에만 새 문화가 생긴다</td></tr>
+    <tr><td>P3 영입 장</td><td>1-8장에 나라 넷, 두 장에 하나</td><td>P1 과 함께 간다(R-60)</td></tr>
+    <tr><td>P4 이름의 결</td><td>나라 한자어, 사람 우리말</td><td>names-candidates 5절 권장. 보스 둘만 사용자 답대로 03 임시 이름 유지</td></tr>
+    <tr><td>P5 특수 캐릭터 수</td><td>종족마다 1-2명</td><td>char-identity 「CI-5 확정 명단」이 종족마다 특수를 센다(별뿔 1, 홍아 2, 가시등 1, 혼불 1). 그 그림을 그대로 이야기 자리에 앉혔다</td></tr>
+    <tr><td>S1 한 단락</td><td>초안 그대로에 찢긴 둘째 줄의 답을 더함</td><td>초안은 「다음 줄이 찢겨 나갔다」에서 끝나 줄거리가 닫히지 않았다. 둘째 줄을 13장에서 되찾고 16장에서 온새미가 그 아이였다고 밝혀, 처형 법의 반쪽 진실(R-381)과 던지는 자의 기원이 한 번에 닫힌다</td></tr>
+    <tr><td>S2 1부</td><td>초안 그대로</td><td>다른 갈래 없음</td></tr>
+    <tr><td>S3 2부</td><td>초안 그대로</td><td>다른 갈래 없음</td></tr>
+    <tr><td>S4 3부</td><td>초안 그대로에 13장 찢긴 줄 발견을 더함</td><td>S1 과 같다</td></tr>
+    <tr><td>S5 결말</td><td>희망 결말(처형 법을 거둠)</td><td>07:11 과 소년만화 결(01:687)에 맞고, 반복 플레이(다시 던지기)가 이기는 이야기로 닫힌다. 쓴 결말(지도 밖으로 떠남)은 뺐다</td></tr>
+    <tr><td>CH01, CH02, CH04, CH05</td><td>초안 그대로</td><td>다른 갈래 없음</td></tr>
+    <tr><td>CH03</td><td>초안 그대로에 바우를 배경으로 더함</td><td>가시등족 특수 캐릭터를 막 보스에서 조력자로 옮기며 고향 단련 거리에 앉혔다. 장 뒤 장면의 「끌 날 폭을 재 본다」를 바우가 발소리를 기억하는 문장으로 바꿨다</td></tr>
+    <tr><td>CH06</td><td>초안 그대로에 정화 사제 인장 한 줄</td><td>MB10 시라누이를 찢긴 줄과 잇는 실마리</td></tr>
+    <tr><td>CH07</td><td>몽돌 유지(너울족)</td><td>P2 본문 갈래</td></tr>
+    <tr><td>CH08</td><td>높새 유지(깃바람족)</td><td>P2 본문 갈래</td></tr>
+    <tr><td>CH09</td><td>흰별을 이끼나무지기로</td><td>P1 8이라 9국 갈래는 빠짐. 별사슴 흰별은 CI-5 확정 명단에 없고 별뿔족 특수 확정 그림은 이끼나무지기다</td></tr>
+    <tr><td>CH10</td><td>달무리, 몽실을 앞 장면에</td><td>홍아족 특수 확정 그림 둘(부엉이단장, 풍선 박쥐)을 곡예단 장면에 앉혔다. 9국 갈래는 빠짐</td></tr>
+    <tr><td>CH11</td><td>초안 그대로</td><td>9국 갈래는 P1 로 빠짐</td></tr>
+    <tr><td>CH12</td><td>구슬해 밤의 성채 출신 유지, 돌등 더함</td><td>c_06, c_08 출신 맞바꿈 갈래보다 3의 나라 결계와 10장 밤의 성채가 이어지는 초안 쪽이 낫다. 혼불족 특수 확정 그림 석등 거인을 묘지 장면에 앉혔다</td></tr>
+    <tr><td>CH13</td><td>초안 그대로에 찢긴 줄 발견, 끌손과 은솔, 시라누이의 이음을 더함</td><td>S1 과 같다. P2 여섯 갈래가 아니라 원한 줄은 넣지 않는다</td></tr>
+    <tr><td>CH14</td><td>시작 네 나라 수호자를 14장 보스로(초안)</td><td>WD-1:123 의 「사당 이야기는 조각으로」보다 시작 나라에 본편 보상(14장 뒤 장면 종소리)이 생긴다. 4.1 에 조각으로 넣지 않는다고 적었다. 겹돌을 고로의 옛 부관으로 이었다</td></tr>
+    <tr><td>CH15</td><td>초안 그대로</td><td>다른 갈래 없음</td></tr>
+    <tr><td>CH16</td><td>온새미를 첫 던지는 자로</td><td>S1 과 같다. 「늙지 않는 몸」과 「깨진 조각을 쥐고 나이를 먹기 시작함」의 까닭이 선다</td></tr>
+    <tr><td>c_01, c_02, c_03, c_05, c_07, c_08</td><td>초안 그대로</td><td>다른 갈래 없음. 모두 사람(R-715)</td></tr>
+    <tr><td>c_04</td><td>초안 그대로에 끌손과의 옛 인연 한 줄</td><td>13장 찢긴 줄을 은솔이 읽는 까닭</td></tr>
+    <tr><td>c_06</td><td>3의 나라 결계 출신 유지</td><td>CH12 와 같다</td></tr>
+    <tr><td>VF 빈 면 세력</td><td>적 개성표 4절 A안(빈 면 핵심 세력)</td><td>사용자 답(R-982). m_4 는 5장의 사라진 아이와 같은 아이로 두었다(적 개성표 M8 권장 쪽). 데모 적 6종을 이야기 자리에 앉히고 빈 면 표와 무채 주색 규칙을 옮겼다. 회색 지대에 백 년 전 다시 던지기 한 줄을 더함</td></tr>
+    <tr><td>MB01, MB02, MB04, MB05, MB07, MB08</td><td>초안 그대로</td><td>다른 갈래 없음</td></tr>
+    <tr><td>MB03 잿날개</td><td>밤박쥐 특수 캐릭터에서 사람(홍아족 늙은 곡예사)으로</td><td>적 쪽 사람이 아닌 몸 0-1(적 개성표 5절)과 맞추고, 밤박쥐는 CI-5 확정 명단에 없다. 견제와 이름은 그대로</td></tr>
+    <tr><td>MB06</td><td>바우를 빼고 사람 막 보스 담금장 숯돌로</td><td>MB03 과 같은 까닭. 바우는 가시성채 짐승 조력자로 3장에 남는다. 견제(껍질)는 그대로</td></tr>
+    <tr><td>MB09</td><td>해오를 빼고 철갑의 고로</td><td>사용자 답(적 개성표 M3, 보스 둘을 빈 면 막 보스 둘로). 데모 b01 라운드 5 와 막 보스 자리가 맞는다. 결계 출신은 적 개성표 6절 그대로이고 14장 겹돌과 이었다</td></tr>
+    <tr><td>MB10</td><td>여일을 빼고 정화의 시라누이</td><td>같은 답. 적 개성표 M4 의 5장 처형관 고단과의 겹침은 다른 사람(처형관과 정화 사제)으로 가르고, 찢긴 줄을 찢은 손으로 이야기에 이었다. 독 지움은 초안 MB10 견제와 같다</td></tr>
+    <tr><td>N1-N8</td><td>초안 그대로, 너울족과 깃바람족 줄은 5-8의 나라에만</td><td>P2 본문 갈래. 더한 것: N3, N7 이야기 자리에 빈 면 막 보스 출신, N6 이야기 자리에 3장 바우, N7 관습에 정화 사제, 이야기 자리에 6장 찢긴 기록, 깃바람족 줄에 「밀려났다」, N8 이야기 자리에 7장 몽돌</td></tr>
+    <tr><td>s_a</td><td>흰별을 이끼나무지기로</td><td>CI-5 확정 명단. R-806 수인 갈래는 R-715 로 빠짐</td></tr>
+    <tr><td>s_b</td><td>잿날개를 빼고 달무리, 몽실</td><td>CI-5 확정 명단 특수 둘</td></tr>
+    <tr><td>s_c</td><td>바우를 가시성채 짐승 조력자로</td><td>CI-5 확정 명단</td></tr>
+    <tr><td>s_d</td><td>길잡이 초롱에 돌등을 더해 둘</td><td>CI-5 확정 명단의 석등 거인. 종족마다 1-2명 안. 길잡이 초롱은 CI-5 명단에 없는 초안 인물이라 그림이 아직 없다</td></tr>
+    <tr><td>s_e</td><td>물방울족을 너울족으로, 원한은 초안 후보를 씀</td><td>CI-4 확정 이름(메인 세션 전달, 02 R-711 행 고침은 다른 단위). 원한은 초안 후보 외에 다른 안이 없었다</td></tr>
+    <tr><td>s_f</td><td>깃바람족, 원한은 초안 후보를 씀</td><td>같다</td></tr>
+  </table>
+</section>
+
+<section id="open">
+  <div class="kicker">14 / 미정과 확인 필요</div>
+  <h2>미정과 확인 필요</h2>
+  <div class="ev">
+    <div><span class="badge guess">미확인</span><span>스토리 완성본 전체가 권장안이고 사용자 확인 전이다(원문 상태 줄). 이 문서의 모든 줄거리와 설정은 사용자가 고르기 전까지 바뀔 수 있다.</span></div>
+    <div><span class="badge guess">미정</span><span>이름은 모두 임시다. 유명 작품과의 겹침은 아직 확인하지 않았다(9절).</span></div>
+    <div><span class="badge guess">미정</span><span>데모 적 m_1-m_4 의 사연과 그림은 적 개성표 2차 고르기 대기다(R-983).</span></div>
+    <div><span class="badge guess">미정</span><span>이야기 조각 64개는 제목만 있고 본문이 없다. 지휘관 얼굴, 머리, 키도 원문에 없다.</span></div>
+    <div><span class="badge guess">미정</span><span>길잡이 초롱, 몽돌, 높새는 그림이 아직 없다(7절).</span></div>
+    <div><span class="badge guess">미정</span><span>백두렁, 구슬해, 강무진의 16장 뒤 자리, 모아름과 곽한수의 본편 자리, 찢긴 둘째 줄을 다시 적는 사람, 정적과 결계 사신의 불화 까닭, 백 년 전 운명주가 멈춘 까닭은 원문에 없다.</span></div>
+    <div><span class="badge bad">맞춰 볼 곳</span><span>혼불족 말씨는 「끝까지 높임말을 지킨다」(s_d)인데, 혼불족 도은솔의 6장 대사 「지워진 것도 내 손으로 고쳐야지.」는 반말이다. 원문 두 자리가 서로 맞는지 확인이 필요하다.</span></div>
+    <div><span class="badge bad">맞춰 볼 곳</span><span><code>docs/07-world.md</code> 는 아직 세계관 Ninefold, 왕국 9, 옛 「공허」 가칭으로 적혀 있고 WD-1 에서 다시 정한다고 적었다(07 상태 줄, enemy-identity M6). 완성본은 왕국 8, 빈 면이다.</span></div>
+  </div>
+</section>
+</main>
+</body>
+</html>
