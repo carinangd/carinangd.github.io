@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- title: 2-6단어 이름. 목록 페이지가 읽는다. description: 결론 첫 줄. 목록 페이지가 부제로 읽는다. -->
+<title>Muse 베스트 활용 사례 20</title>
+<meta name="description" content="Muse가 가장 잘하는 일은 쇼핑, 구독 정리, 메일과 일정이고 돈 아끼는 사례가 가장 많이 보고된다">
+<!-- 작성 세션 출처. report.mjs new, fill 이 채운다(지휘 세션 번호, 출처 줄, 세션 id). 고치거나 지우지 않는다(check 가 본다). -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* ── 표준 스타일. 이 블록은 고치지 않는다(정본: refs/report/procedure.md) ──────────────
+   값의 정본: refs/design/standard.md(T3, T6, T7, T9, 문서 배치)
+   색은 둘뿐이다. 형광 라임(#d4f527)은 강조, 코랄 레드는 주의. 주의 강도는 코랄 진하기 두 단계로만 나눈다.
+   라임 면은 두 모드 모두 같은 형광색에 어두운 글자를 얹는다. 라이트 모드 글자색 강조는 형광이 흰 바탕에서
+   읽히지 않으므로 같은 계열의 어두운 올리브를 쓴다. 중립색은 라임 쪽으로 아주 조금 따뜻하게 맞춘다.
+   모든 글자/배경 쌍은 WCAG AA 이상이다. */
+:root {
+  --bg: #f6f6f1; --surface: #ffffff; --surface-2: #efeee8; --line: #e0ded3;
+  --fg: #1a1a17; --fg-2: #3b3b36; --muted: #62625a;
+  --hl: #d4f527; --hl-fg: #1a1a17; --accent: #556300; --key-bg: #f9fde6;
+  --warn-bg: #ffe7e4; --bad-bg: #ffccc6; --warn: #9e2a22; --bad: #9e2a22;
+  --scroll: #8e8e84; --scroll-hover: #7a7a71;
+  --measure: 50em;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0a0a; --surface: #141414; --surface-2: #1c1c1c; --line: #2a2a2a;
+    --fg: #fafafa; --fg-2: #cccccc; --muted: #a1a1a1;
+    --hl: #d4f527; --hl-fg: #0a0a0a; --accent: #d4f527; --key-bg: #1d2210;
+    --warn-bg: #3a1517; --bad-bg: #5c1f22; --warn: #ffa29f; --bad: #ffa29f;
+    --scroll: #646464; --scroll-hover: #737373;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+/* 스크롤바(standard F4): Chromium 은 ::-webkit-scrollbar 규칙(화살표 버튼 없음)을 쓴다. scrollbar-width, scrollbar-color 가 있는 칸은 Chrome 이 웹킷 규칙을 무시하므로 웹킷 의사 요소가 없는 브라우저용 블록 안에만 둔다. */
+::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--scroll-hover); }
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; } }
+@media screen { html { font-size: clamp(100%, 0.6rem + 0.4vw, 120%); } }
+body { margin: 0; background: var(--bg); color: var(--fg-2);
+  font: 1.0625rem/1.75 "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, .step .t, .layer .t, .pr .name { text-wrap: balance; }
+b, strong { color: var(--fg); font-weight: 650; }
+code { font-family: "JetBrains Mono", "Pretendard", monospace; font-size: .86em; background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+pre { font-family: "JetBrains Mono", "Pretendard", monospace; font-size: 0.875rem; line-height: 1.6; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; }
+.hl { background: var(--hl); color: var(--hl-fg); padding: 0 .08em; border-radius: 3px;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.em { color: var(--accent); }
+
+nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+nav .in { max-width: calc(var(--measure) + 48px); margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 24px; }
+nav .brand { font-weight: 700; color: var(--fg); font-size: 0.9375rem; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+/* 브랜드 표지는 mercedes 아이콘(assets/brand/mercedes-256.png 를 48px 로 줄인 것). 외부 파일을 부르지 않으려 data URI 로 둔다. */
+nav .brand::before { content: ""; width: 22px; height: 22px; flex: none; background: url("data:image/png;base64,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") center / contain no-repeat; }
+.pill.on::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+nav .links { margin-left: auto; display: flex; gap: 22px; font-size: 0.9375rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--fg); }
+
+/* 글 단 하나: 제목, 문단, 카드, 표, 그림이 모두 같은 50em 단(standard T3, DL1 단일 단). 문단만 좁히면 오른쪽 빈 띠 때문에 일찍 끊겨 보인다. */
+main { max-width: calc(var(--measure) + 48px); margin: 0 auto; padding: 0 24px 120px; }
+.kicker { font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+/* 작성 세션 출처 줄. report.mjs new, fill 이 채운다 - 사용자가 이 문서를 지휘한 세션을 찾아 다시 일을 시킨다. */
+.sess { margin: 0 0 1.5rem; font-size: 0.8125rem; color: var(--muted); }
+
+.hero { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; padding: 72px 0 48px; }
+h1 { color: var(--fg); font-size: 2.875rem; line-height: 1.28; letter-spacing: -.02em; font-weight: 750; margin: 14px 0 22px; }
+.lead { font-size: 1.0625rem; margin: 0 0 22px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px 12px; color: var(--fg-2); }
+.pill.on { border-color: var(--accent); color: var(--accent); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+.card .head { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--muted); margin-bottom: 14px; }
+.bluf { list-style: none; margin: 0; padding: 0; counter-reset: b; }
+.bluf li { counter-increment: b; display: grid; grid-template-columns: 30px 1fr; padding: 12px 0; border-top: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.65; }
+.bluf li:first-child { border-top: 0; padding-top: 0; }
+.bluf li::before { content: "0" counter(b); font-size: 0.8125rem; font-weight: 700; color: var(--accent); padding-top: 2px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.stat { padding: 26px 22px; border-left: 1px solid var(--line); }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat .n { color: var(--fg); font-size: 2.875rem; font-weight: 750; letter-spacing: -.03em; line-height: 1; }
+.stat .n small { font-size: 1.0625rem; font-weight: 600; color: var(--muted); margin-left: 4px; }
+.stat .d { font-size: 0.9375rem; color: var(--fg-2); margin-top: 10px; line-height: 1.5; }
+.stat .d span { color: var(--muted); }
+
+section { padding: 64px 0 8px; scroll-margin-top: 60px; }
+h2 { color: var(--fg); font-size: 1.875rem; line-height: 1.35; letter-spacing: -.015em; font-weight: 700; margin: 10px 0 12px; }
+.sub { font-size: 1.0625rem; margin: 0 0 28px; }
+
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.step.key, .layer.key { background: var(--key-bg); border: 1.5px solid var(--accent); }
+.step .no { font-size: 0.8125rem; font-weight: 700; color: var(--accent); }
+.step .t { color: var(--fg); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; margin: 4px 0 10px; }
+.step .why { font-size: 0.9375rem; color: var(--fg-2); line-height: 1.6; border-top: 1px solid var(--line); padding-top: 10px; }
+
+/* 층 구조: 위에서 아래로 쌓인 층과 층 사이 연결. 연결선은 가운데로 내려와 다음 층에 화살촉으로 닿고, 라벨은
+   선 오른쪽에 둔다. 한 층에 나란한 상자가 여럿이면 .row 로 묶는다 - 각 칸의 선이 가로선으로 모이고, 그 뒤의
+   .link 하나가 합류한 선을 다음 층으로 내린다. 선 색 --wire 는 비텍스트 대비 3:1 을 넘기려고 --muted 쪽으로 섞는다.
+   라임은 .key 테두리에만 쓴다. 화살촉은 요청이 가는 방향이다 - 방향이 없는 연결(붙어 있음, 대등한 양방향)은
+   .link.plain 으로 화살촉을 뺀다. */
+.stack { --wire: color-mix(in srgb, var(--muted) 85%, var(--line)); display: grid; max-width: 51.25rem; }
+.stack .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; grid-template-rows: 1fr auto; gap: 0 12px; }
+.stack .row > div { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+.layer { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.layer .t { color: var(--fg); font-weight: 700; font-size: 1.0625rem; line-height: 1.4; }
+.layer .t small { font-size: 0.9375rem; font-weight: 400; color: var(--muted); margin-left: 4px; }
+.layer .why { font-size: 0.9375rem; color: var(--fg-2); line-height: 1.6; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+.link { position: relative; min-height: 44px; padding: 11px 0 11px calc(50% + 14px);
+  font-size: 0.875rem; line-height: 1.5; color: var(--fg-2); }
+.link::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 7px; width: 2px; background: var(--wire); }
+.link::after { content: ""; position: absolute; left: calc(50% - 6px); bottom: 0; width: 0; height: 0;
+  border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid var(--wire); }
+.link:empty { min-height: 16px; padding: 0; }
+.row .link { min-height: 36px; padding-top: 7px; padding-bottom: 7px; }
+.link .addr { white-space: nowrap; }
+.row .link::before, .link.plain::before { bottom: 0; }
+.row .link::after, .link.plain::after { display: none; }
+.stack .row > div::after { content: ""; position: absolute; bottom: 0; left: -6px; right: -6px; height: 2px; background: var(--wire); }
+.stack .row > div:first-child::after { left: calc(50% - 1px); }
+.stack .row > div:last-child::after { right: calc(50% - 1px); }
+/* 도식 그림(SVG) 그릇(standard DL8): 그림은 단 폭을 따라 줄되 540px 아래로는 줄지 않고 그릇 안에서 가로로 민다.
+   viewBox 폭 720 이하, 글자 12 이상이면 좁은 화면에서도 글자가 9px 아래로 내려가지 않는다. 작성 틀은 refs/diagram/svg.md. */
+.svgfig { margin: 0; overflow-x: auto; }
+.svgfig > svg { display: block; width: 100%; min-width: 540px; height: auto; font-family: inherit; }
+
+/* 표: 열 폭은 내용 길이로 나뉜다(고정 폭 없음). 글자 칸은 9em 아래로 줄지 않는다 - render FACT=table 이 7em 미만 3줄 이상 칸을 잡는다(standard DL1 (나)). */
+table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+th { text-align: left; font-size: 0.8125rem; color: var(--muted); font-weight: 600; padding: 0 16px 12px 0; border-bottom: 1px solid var(--line); }
+td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; min-width: 9em; }
+td:first-child { color: var(--fg); font-weight: 700; }
+td.old { color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.pr { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.pr .src { font-size: 0.8125rem; color: var(--muted); }
+.pr .name { color: var(--fg); font-weight: 700; font-size: 1.0625rem; margin: 4px 0 6px; }
+.pr .gist { font-size: 0.9375rem; line-height: 1.6; margin: 0 0 12px; }
+.pr .use { font-size: 0.9375rem; color: var(--accent); font-weight: 600; }
+.pr .use::before { content: "→ "; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+.bar { display: grid; height: 46px; border-radius: 8px; overflow: hidden; font-size: 0.9375rem; font-weight: 600; }
+.bar > div { display: flex; align-items: center; padding: 0 14px; }
+.bar .a { background: var(--surface-2); color: var(--fg-2); }
+.bar .b { background: var(--warn-bg); color: var(--warn); }
+.bar .c { background: var(--bad-bg); color: var(--bad); justify-content: center; }
+.ticks { display: grid; font-size: 0.8125rem; color: var(--muted); margin-top: 8px; }
+.kv { display: grid; grid-template-columns: 96px 1fr; gap: 0 16px; align-items: baseline; margin-top: 20px; font-size: 0.9375rem; }
+.kv dt { font-size: 0.8125rem; font-weight: 600; color: var(--muted); padding: 12px 0; border-top: 1px solid var(--line); }
+.kv dd { margin: 0; padding: 12px 0; border-top: 1px solid var(--line); }
+
+details { margin-top: 16px; }
+summary { cursor: pointer; font-size: 0.9375rem; color: var(--muted); }
+
+.ev { display: grid; gap: 10px; }
+.ev div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; font-size: 0.9375rem; }
+.badge { justify-self: start; font: 600 0.8125rem/1.4 "Pretendard", sans-serif; padding: 3px 10px; border-radius: 6px;
+  background: var(--surface-2); color: var(--fg-2); white-space: nowrap; }
+.badge.guess { background: var(--warn-bg); color: var(--warn); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); }
+
+@media (max-width: 900px) {
+  .hero { padding-top: 40px; }
+  h1 { font-size: 2.125rem; }
+  .flow, .grid { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  nav .links { display: none; }
+  .row .link { padding-left: calc(50% + 8px); }
+}
+@media (max-width: 560px) {
+  main, nav .in { padding-left: 16px; padding-right: 16px; }
+  .grid, .flow { grid-template-columns: 1fr; }
+  /* 좁은 폭: 나란한 상자를 따로 세로로 쌓고 칸별 선 대신 왼쪽 레일 하나로 묶는다 - 레일이 그대로 다음 .link 선이 된다. 칸 라벨은 "연결" 말머리를 단 상자 맨 아래 줄이
+     되어 상자 사이에는 진짜 층간 연결만 남는다. 아래를 가리키는 표시는 묶음 뒤 .link 하나뿐이다. */
+  .stack .row { grid-auto-flow: row; grid-template-rows: none; gap: 8px; margin-left: 23px; padding: 12px 0 0 12px; border-left: 2px solid var(--wire); }
+  .stack .row > div { display: block; grid-row: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .stack .row > div > .layer { border: 0; background: transparent; }
+  .stack .row > div::after { display: none; }
+  .row .link { min-height: 0; margin-top: -8px; padding: 0 20px 16px; }
+  .link:empty { min-height: 32px; }
+  .row .link::before { content: "연결 "; position: static; background: none; width: auto; color: var(--muted); font-size: 0.8125rem; }
+  .layer .t small { display: block; margin-left: 0; }
+  .link { padding-left: 42px; }
+  .link::before { left: 23px; }
+  .link::after { left: 18px; }
+  .kv, .ev div { grid-template-columns: 1fr; gap: 6px; }
+  .kv dd { border-top: 0; padding-top: 0; }
+}
+/* 표가 단보다 넓으면 표를 담은 부모가 가로 스크롤을 맡는다 - 칸은 9em 아래로 줄지 않고 문서는 넘치지 않는다. 표 자신을 display: block 으로 바꾸면
+   짧은 표의 행이 내용 폭으로 줄어 단을 잃는다(2026-11-27 리뷰 실측). 폭 분기가 없어 몇 칸 표든 같은 규칙이다. */
+:where(*):has(> table) { overflow-x: auto; }
+@page { size: A4; margin: 18mm; }
+@media print {
+  :root { --bg: #fff; --surface: #fff; --surface-2: #f2f2f2; --line: #ccc; --fg: #000; --fg-2: #1a1a1a; --muted: #444; }
+  body { font-size: 10.5pt; line-height: 1.6; }
+  nav { display: none; }
+  main { max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; overflow: visible; }
+  :where(*):has(> table) { overflow: visible; }
+  td { min-width: 0; }
+  .card, .flow, .stack, tr, pre, .panel, .svgfig { break-inside: avoid; }
+  .svgfig { overflow: visible; }
+  .svgfig > svg { min-width: 0; }
+  h2 { break-after: avoid; }
+}
+/* ── 표준 스타일 끝 ── */
+</style>
+</head>
+<body>
+<!-- 섹션 앵커는 실제 섹션 id 와 맞춘다. 목록 링크는 같은 폴더 구조상 ../index.html 이다. -->
+<nav><div class="in">
+  <a class="brand" href="/">carinangd</a>
+  <span class="links"><a href="#s1">1-10위</a><a href="#s2">11-20위</a><a href="#s3">운영 팁</a><a href="#check">확인 수준</a></span>
+</div></nav>
+
+<main>
+<div class="hero">
+  <div>
+    <div class="kicker">REPORT / 2026-12-10 / Muse 활용 사례 20</div>
+    <h1>Muse가 가장 잘하는 일은 <span class="hl">쇼핑, 구독 정리, 메일과 일정</span>이고, 돈 아끼는 사례가 가장 많이 보고됩니다</h1>
+    <p class="lead">한국과 해외 자료 14곳을 읽어 실사용 사례를 모으고, <b>언급 빈도, 실제 효과, 한국에서 바로 쓸 수 있는지</b> 세 가지로 순위를 매겼습니다. 순위는 이 기준으로 제가 판단한 것이며 공식 통계 순위가 아닙니다.</p>
+    <div class="pills"><span class="pill on">자료 14곳</span><span class="pill">한국 적용 표시</span><span class="pill">순위는 판단</span></div>
+  </div>
+  <div class="card">
+    <div class="head"><span>결론 3줄</span><span>채팅에도 같은 내용</span></div>
+    <ol class="bluf">
+      <li><span><b>1-4위는 확실합니다.</b> 메타 자체 집계와 사용자 분석 모두 쇼핑이 1위이고, 커넥터는 Gmail(21%)과 구글 캘린더(18%)가 거의 전부입니다.</span></li>
+      <li><span><b>돈 아끼는 사례가 가장 많이 보고됩니다.</b> 보험 재견적, 요금 협상, 환불이 많지만 전화 대행과 금융 연결은 미국 전용이라 한국에서는 일부만 됩니다.</span></li>
+      <li><span><b>잘 쓰는 사람의 공통점.</b> 메인 채팅은 지시용으로만 쓰고 일은 사이드 채팅에 나누며, 반복할 일은 예약 작업과 Spaces로 만듭니다.</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="n">1,000<small>만+</small></div><div class="d">6주 만에 Muse를 만든 사람<br><span>그중 25%가 매일 사용(메타 3분기 실적)</span></div></div>
+  <div class="stat"><div class="n">25<small>%+</small></div><div class="d">쇼핑에 쓰는 주간 사용자<br><span>평균 구매액 200달러 이상(메타)</span></div></div>
+  <div class="stat"><div class="n">21<small>%</small></div><div class="d">Gmail 연결 제안 비율<br><span>구글 캘린더 18%, 그다음 Plaid 0.5%</span></div></div>
+  <div class="stat"><div class="n">520<small>+</small></div><div class="d">X에 올라온 실사용 사례<br><span>musecases 모음 기준</span></div></div>
+</div>
+
+<section id="s1">
+  <div class="kicker">01 / 1-10위</div>
+  <h2>상위 10개는 <span class="em">매일 쓰는 생활 잡무와 돈 관리</span>입니다</h2>
+  <p class="sub">한국 열은 "가능"(오늘 확인한 기능과 파트너로 바로 됨), "일부"(일부 서비스만 됨), "미국"(미국 전용 기능 필요)으로 나눴습니다.</p>
+  <table>
+    <thead><tr><th>순위와 사례</th><th>어떻게 쓰나 (자세한 설명)</th><th>근거, 한국</th></tr></thead>
+    <tbody>
+      <tr><td>1. 가격 비교와 구매</td><td>"이 상품 최저가 찾아서 표로 비교해 줘, 사도 되면 결제 승인 요청해"처럼 맡깁니다. Muse가 자기 브라우저로 여러 쇼핑몰을 돌아 비교하고, 결제 직전에 상품, 금액, 배송지를 승인 카드로 보여 줍니다. 사진 한 장으로 비슷한 옷을 찾아 코디와 가격대를 비교한 사례도 있습니다.</td><td>메타: 가장 흔한 용도, 주간 사용자 25% 이상. 한국: 가능(11번가, G마켓, 무신사, 29CM, CJ온스타일, 올리브영 파트너)</td></tr>
+      <tr><td>2. 잊은 구독 찾아 해지</td><td>Gmail을 연결하고 "내가 내는 구독 전부 목록으로 만들고 사용 빈도 순으로 정리, 해지 메시지 초안까지"라고 지시합니다. 결제 메일을 근거로 목록을 만들고, 근거가 없는 항목은 "확인 불가"로 따로 표시합니다. 해지는 사람 인증(체크박스)에서 막히는 경우가 많아 마지막 단계는 직접 하는 일이 잦습니다.</td><td>GPTers 한 달 후기: 잊은 구독 약 20만 원 해지. NYT 기자: 중복 구독 2개 해지. 한국: 가능, 카드 내역과 대조 필수</td></tr>
+      <tr><td>3. 아침 메일 요약과 정리</td><td>메일 전용 사이드 채팅을 만들고 "매일 아침 24시간치 메일을 요약하고, 프로모션은 구독 취소 후보로 모아"라고 예약합니다. 보안 알림과 기한 있는 메일은 지우지 말고 메인으로 올리라는 규칙을 꼭 넣습니다. 처음에는 읽기 전용으로 연결하고, 잘 돌면 쓰기를 엽니다.</td><td>Profound 분석: 커넥터 제안의 대부분이 Gmail(21%). 한국: 가능</td></tr>
+      <tr><td>4. 일정 브리핑과 일정 잡기</td><td>구글 캘린더를 연결하면 "매일 7시에 오늘 일정과 이동 시간 알려 줘", "다음 주 화요일 오후에 치과 넣어 줘"가 됩니다. 메일 속 예약 확인서를 찾아 캘린더에 자동으로 넣는 조합이 많이 쓰입니다.</td><td>캘린더 18%. 한국: 가능</td></tr>
+      <tr><td>5. 업무 산출물 만들기</td><td>"30일 SNS 콘텐츠 캘린더", "타깃 고객사 50곳 CSV와 접촉 메일 초안"처럼 결과물 형태를 정해 맡깁니다. 앱을 닫아도 VM에서 계속 조사하고 파일로 돌려줍니다. musecases 520건 중 가장 많은 분류가 업무입니다.</td><td>musecases: 업무 약 30건으로 1위 분류. 한국: 가능</td></tr>
+      <tr><td>6. 가격 추적 알림</td><td>"이 상품이 15% 이상 떨어지면 알려 줘", "이 항공권 매일 확인해"처럼 예약 작업으로 겁니다. 품절 상품 재입고 감시에도 씁니다. 정가에 사지 않고 할인 큰 날 산 후기가 있습니다.</td><td>GPTers: XR 글라스를 할인일에 구매. 한국: 가능</td></tr>
+      <tr><td>7. 여행 계획과 예약</td><td>날짜, 예산, 취향을 주면 항공, 숙소, 일정표를 짜고 Spaces에 날짜별 일정 화면을 만들어 둡니다. 자는 동안 새벽 4시 15분 온라인 체크인을 대신한 사례, 3일 여행을 처음부터 끝까지 예약한 사례가 있습니다.</td><td>musecases 여행 약 20건. 한국: 가능(마이리얼트립 파트너), 해외 항공사는 사이트마다 다름</td></tr>
+      <tr><td>8. 요금 협상과 보험 재견적</td><td>"인터넷 요금 낮출 수 있는지 통신사와 협상해", "자동차 보험 다른 곳 견적 받아 비교해"라고 맡깁니다. 상담 채팅이나 전화로 협상하고, 결과를 보고한 뒤 승인을 받습니다.</td><td>보고 사례: 보험 연 3,500달러, 통신 월 80→30달러. 한국: 미국(전화 대행은 미국 전용), 웹 상담 채팅만 일부</td></tr>
+      <tr><td>9. 환불과 청구 오류 찾기</td><td>"최근 3개월 결제 내역에서 중복 청구나 가격 인하 환불 받을 것 찾아 줘"라고 지시합니다. 산 물건이 싸지면 가격 맞춤 환불을 요청한 사례가 대표적입니다. 매장이 거절하는 경우도 있습니다.</td><td>NPR: 가격 맞춤 환불 54.11달러. 관리비 중복 청구 1,900달러 사례는 미검증. 한국: 일부</td></tr>
+      <tr><td>10. Spaces 개인 대시보드</td><td>"구독 관리 보드 만들어 줘"처럼 말로 앱 같은 화면을 만듭니다. 대화로 칸을 고치고, 사이드바에 꽂고, 연결 앱으로 자동 갱신합니다. 실시간이 아니라 스냅샷이라 갱신 예약을 함께 겁니다.</td><td>메타 예시 9종(쇼핑 허브, 여행 플래너, 고객 관리 등). 한국: 가능, 공유 기능은 아직 없음</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="s2">
+  <div class="kicker">02 / 11-20위</div>
+  <h2>11-20위는 <span class="em">한 번 세팅해 두면 계속 도는 일</span>이 많습니다</h2>
+  <p class="sub">정기 브리핑, 예약 재시도, 가족 일정처럼 예약 작업과 목표 기능을 쓰는 사례입니다.</p>
+  <table>
+    <thead><tr><th>순위와 사례</th><th>어떻게 쓰나 (자세한 설명)</th><th>근거, 한국</th></tr></thead>
+    <tbody>
+      <tr><td>11. 정기 리서치 브리핑</td><td>"평일 하루 4번, 내 관심 종목 공시와 지표 요약", "매주 업계 소식 보고서"처럼 주기와 형식을 정해 둡니다. 유튜브 새 영상, 부동산 매물, 쿠폰 일정 알림도 같은 방식입니다.</td><td>GPTers: 한일 23개 종목 하루 4회 브리핑. 한국: 가능</td></tr>
+      <tr><td>12. 장보기와 배달 주문</td><td>냉장고 화이트보드를 찍어 보내면 장보기 주문까지 이어 간 사례가 있습니다. 인스타그램에 저장한 레시피로 장보기 목록과 저녁 메뉴를 짜는 것은 메타가 소개한 예시입니다.</td><td>보고 사례: Sam's Club, Instacart. 한국: 일부(요기요, 올리브영 파트너)</td></tr>
+      <tr><td>13. 예약 대기와 재시도</td><td>인기 식당 빈자리, 놓친 예약을 "자리 나면 잡아 줘"라고 목표로 맡깁니다. 사용자가 말하지 않아도 며칠 뒤 다시 확인하는 흐름이 보고됐습니다.</td><td>브런치 후기: 화담숲 재예약 시도. 한국: 일부, 사람 인증에서 막힐 수 있음</td></tr>
+      <tr><td>14. 문서, 표, 발표 자료</td><td>첫 장을 직접 만들어 보여 주면 나머지를 같은 형식으로 채우는 방식이 잘 됩니다. 엑셀 정리와 시세 조사처럼 반복이 많은 표 작업에 강합니다. 토큰을 많이 써서 사용량을 먼저 봐야 합니다.</td><td>GPTers: 재고 252개 엑셀 정리, PPT 5장에 주간 사용량 약 5%. 한국: 가능</td></tr>
+      <tr><td>15. 행정 예약과 양식 입력</td><td>운전면허 관련 예약, 병원 사전 접수를 약 5분 만에 끝낸 사례가 있습니다. 개인 정보를 많이 넣는 일이라 필요한 정보만 그때그때 줍니다.</td><td>musecases 행정 약 20건. 한국: 미확인(공공 사이트 인증이 걸림)</td></tr>
+      <tr><td>16. 숨은 돈 찾기</td><td>"내 이름으로 된 미청구 재산이나 환급금 찾아 줘"라고 맡겨 800달러 넘게 찾았다는 사례가 있습니다.</td><td>미국 미청구 재산 제도 기준. 한국: 미국</td></tr>
+      <tr><td>17. 중고 거래 매물 찾기</td><td>원하는 조건의 중고 매물을 매일 훑어 알려 주게 합니다. 판매를 맡겼더니 너무 싸게 팔고 집 주소까지 넘긴 사고가 있어, 판매는 맡기지 않는 편이 안전합니다.</td><td>Facebook Marketplace 사례, NPR 주소 공유 사고. 한국: 미확인</td></tr>
+      <tr><td>18. 건강과 가족 일정</td><td>"아이 운동 일정 매일 아침 알려 줘", "혈당과 식사 기록 아침에 요약해 줘"처럼 가족 단위로 씁니다.</td><td>musecases 건강, 가족 각 4-7건. 한국: 가능(일정 알림 기준)</td></tr>
+      <tr><td>19. 소상공인과 SNS 운영</td><td>인스타그램 계정 분석, 광고비 점검, 광고 문구 만들기, 예약 페이지와 재고 관리 화면 만들기를 맡깁니다. 게시, 발송, 결제는 승인 뒤에만 합니다.</td><td>메타 Muse for Small Business(2026-09-29). 한국: 미확인(사업자 대상)</td></tr>
+      <tr><td>20. 일 종류별 사이드 채팅 운영</td><td>메인 채팅은 지시용으로만 두고 "메일방", "쇼핑방"처럼 사이드 채팅을 나눕니다. 방마다 규칙 파일을 두고, 매일 밤 정리 작업과 매주 백업을 예약합니다. 다른 사례를 오래 굴리는 바탕이 되는 사용법입니다.</td><td>xiaohu 12가지 팁. 한국: 가능(사이드 채팅 화면 확인)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="s3">
+  <div class="kicker">03 / 운영 팁</div>
+  <h2>잘 쓰는 사람들은 <span class="em">권한을 좁게 시작해 넓혀 갑니다</span></h2>
+  <p class="sub">사례보다 운영 습관이 결과를 더 크게 바꿉니다. 여러 출처에서 반복된 것만 골랐습니다.</p>
+  <div class="grid">
+    <div class="pr"><div class="src">권한</div><div class="name">읽기 전용부터</div><p class="gist">커넥터는 읽기만 먼저 열고, 시험해 본 뒤에 보내기와 구매를 엽니다. 설정 > 권한에서 "항상 묻기"로 두는 것을 권합니다.</p><div class="use">승인 카드의 "항상 허용"은 신중히</div></div>
+    <div class="pr"><div class="src">지시</div><div class="name">계획부터 보여 달라</div><p class="gist">큰 목표는 "계획 먼저 보여 줘"로 시작합니다. 대화로 "매번 물어봐"라고 해도 권한 설정은 바뀌지 않으니 승인 창에서 직접 정합니다.</p><div class="use">작업, 범위, 멈출 조건, 결과물을 적기</div></div>
+    <div class="pr"><div class="src">검증</div><div class="name">결과는 원본과 대조</div><p class="gist">구독 목록은 카드 내역, 가격 비교는 판매 페이지와 맞춰 봅니다. 이미 보낸 메일과 끝난 구매는 자동으로 취소되지 않습니다.</p><div class="use">활동 목록에서 진행 상태 확인</div></div>
+    <div class="pr"><div class="src">기억</div><div class="name">한 달에 한 번 청소</div><p class="gist">목표, 예약 작업, 메모리를 매달 점검해 끝난 것을 지웁니다. 메타는 잊기를 "최선의 노력"으로만 약속합니다.</p><div class="use">AI 학습 이용은 설정에서 끄기</div></div>
+    <div class="pr"><div class="src">사용량</div><div class="name">토큰 확인</div><p class="gist">문서와 발표 자료 작업은 토큰을 많이 씁니다. 무료 요금제는 주간 한도가 있고 매주 재설정됩니다.</p><div class="use">설정 > 일반 > 사용량</div></div>
+    <div class="pr"><div class="src">하지 않음</div><div class="name">판매와 금융</div><p class="gist">중고 판매 대행, 은행 연결, 회사 계정은 맡기지 않습니다. 사고 보고가 가장 많은 영역입니다.</p><div class="use">보조 이메일 사용 권장</div></div>
+  </div>
+</section>
+
+<section id="check">
+  <div class="kicker">04 / 확인 수준</div>
+  <h2>메타 수치와 사용자 분석은 원문으로 읽었고, 개별 절약 금액은 본인 보고입니다</h2>
+  <div class="ev">
+    <div><span class="badge">확인</span><span>쇼핑 1위, Gmail 21%, 캘린더 18%, 6주 1,000만 명: tryprofound.com 분석 원문(2026-10-13부터 20일까지 사용자 2,221명)과 NPR 기사(KUOW 사본)를 읽음</span></div>
+    <div><span class="badge">확인</span><span>한국 후기 사례: GPTers 한 달 실사용기, 브런치, DeepdAive, 준이아빠 블로그 원문을 읽음</span></div>
+    <div><span class="badge">확인</span><span>한국 파트너 9곳, 사이드 채팅: GeekNews 출시 기사와 muse.ai 화면에서 확인</span></div>
+    <div><span class="badge guess">추정</span><span>순위: 언급 빈도, 효과, 한국 적용성으로 제가 매긴 것이며 공식 순위가 아닙니다</span></div>
+    <div><span class="badge guess">추정</span><span>절약 금액(보험 3,500달러, 관리비 1,900달러 등): X 게시물과 블로그의 본인 보고이며, 초기 사례 상당수가 메타 직원 게시물이라는 지적도 있습니다(TechRadar 기자 직접 시험은 35달러 절약)</span></div>
+    <div><span class="badge guess">추정</span><span>한국 적용 열의 "일부", "미확인": 직접 실행해 보지 않았습니다. Tom's Guide와 TechTwitter 사례 글은 본문이 막혀 읽지 못했습니다</span></div>
+    <div><span class="badge bad">위험</span><span>GPTers 글이 소개하는 VPN 가입 방식은 약관 위반 가능성이 있다고 다른 두 출처가 경고합니다. 이제 한국 정식 출시라 필요 없습니다</span></div>
+  </div>
+</section>
+</main>
+</body>
+</html>
